@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nazir Abdulkareem — Integrated Marketing Professional specializing in campaign strategy, content marketing, brand storytelling and creative direction.">
+  <title>Nazir Abdulkareem | Integrated Marketing</title>
+
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --text: #22231f;
+      --muted: #77776f;
+      --accent: #a58b68;
+      --line: #e4e1da;
+      --dark: #242720;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 88%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 125px 0 115px;
+      max-width: 900px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(46px, 7vw, 83px);
+      font-weight: 400;
+      letter-spacing: -3px;
+      line-height: 1.08;
+      margin-bottom: 28px;
+    }
+
+    h1 em {
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 24px;
+      background: var(--dark);
+      color: white;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: 0.25s;
+    }
+
+    .button:hover {
+      background: var(--accent);
+    }
+
+    .text-link {
+      margin-left: 22px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 4px;
+    }
+
+    /* SECTION STYLING */
+
+    section {
+      padding: 90px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(34px, 5vw, 48px);
+      font-weight: 400;
+      letter-spacing: -1px;
+      margin-bottom: 25px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 45px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+    }
+
+    .about-text {
+      color: #66665f;
+      font-size: 15px;
+    }
+
+    .about-text p {
+      margin-bottom: 18px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .skill {
+      border: 1px solid var(--line);
+      padding: 10px 15px;
+      font-size: 12px;
+      background: var(--white);
+    }
+
+    /* RESULTS */
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 25px;
+    }
+
+    .metric {
+      padding: 30px 20px;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .metric-number {
+      font-family: Georgia, serif;
+      font-size: 38px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .metric-description {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* PROJECTS */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .project {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 35px;
+      transition: transform 0.25s;
+    }
+
+    .project:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-number {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+
+    .project h3 {
+      font-family: Georgia, serif;
+      font-size: 29px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .project-type {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .project-result {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* EXPERIENCE */
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 35px;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .experience-date {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .experience-item h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .experience-company {
+      color: var(--accent);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .experience-item p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* EDUCATION */
+
+    .education {
+      padding: 30px;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .education h3 {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: 400;
+    }
+
+    .education p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: var(--dark);
+      color: var(--white);
+      padding: 85px 0;
+      margin-top: 30px;
+    }
+
+    .contact h2 {
+      max-width: 650px;
+    }
+
+    .contact p {
+      color: #c4c4bc;
+      margin-bottom: 30px;
+    }
+
+    .contact .button {
+      background: var(--accent);
+    }
+
+    footer {
+      padding: 25px 0;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 9px;
+      }
+
+      .hero {
+        padding: 85px 0;
+      }
+
+      h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .about-grid,
+      .project-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .text-link {
+        display: inline-block;
+        margin: 18px 0 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- NAVIGATION -->
+
+    <nav>
+      <a href="#" class="logo">NA.</a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+
+    <header class="hero">
+      <div class="eyebrow">Integrated Marketing Professional</div>
+
+      <h1>
+        Strategy meets<br>
+        <em>storytelling.</em>
+      </h1>
+
+      <p class="hero-description">
+        I'm Nazir Abdulkareem, an integrated marketing professional
+        interested in the intersection of campaign strategy, content,
+        creative direction, and meaningful brand experiences.
+        I develop ideas that connect people, communicate purpose,
+        and create measurable impact.
+      </p>
+
+      <a href="#work" class="button">Explore My Work</a>
+
+      <a href="https://www.linkedin.com/in/nazirabdulkareem/"
+         target="_blank" rel="noopener noreferrer"
+         class="text-link">LinkedIn ↗</a>
+    </header>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+      <div class="section-label">01 / About</div>
+
+      <div class="about-grid">
+
+        <div>
+          <h2>Creative thinking.<br>Strategic execution.</h2>
+
+          <div class="about-text">
+            <p>
+              My work brings together marketing strategy, communication,
+              creative development, and audience engagement.
+              I enjoy translating ideas into thoughtful campaigns
+              and experiences that resonate with people.
+            </p>
+
+            <p>
+              Through nonprofit initiatives, community organizations,
+              and creative projects, I've developed experience in
+              brand development, content marketing, campaign execution,
+              event coordination, and performance analysis.
+            </p>
+
+            <p>
+              I approach marketing with an appreciation for both
+              the creative process and the strategy behind it.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">Core Capabilities</div>
+
+          <div class="skills">
+            <span class="skill">Integrated Marketing</span>
+            <span class="skill">Campaign Strategy</span>
+            <span class="skill">Content Marketing</span>
+            <span class="skill">Brand Development</span>
+            <span class="skill">Creative Direction</span>
+            <span class="skill">Copywriting</span>
+            <span class="skill">Audience Research</span>
+            <span class="skill">Social Media Strategy</span>
+            <span class="skill">Performance Analytics</span>
+            <span class="skill">Event Marketing</span>
+            <span class="skill">Campaign Optimization</span>
+            <span class="skill">Project Management</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+
+    <section>
+      <div class="section-label">02 / Selected Results</div>
+      <h2>Work that makes an impact.</h2>
+
+      <div class="metrics">
+
+        <div class="metric">
+          <div class="metric-number">84K+</div>
+          <div class="metric-description">
+            Content views generated through Furaha NYC campaigns
+          </div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-number">3,100+</div>
+          <div class="metric-description">
+            Audience interactions across Furaha NYC campaigns
+          </div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-number">$80K+</div>
+          <div class="metric-description">
+            Funds raised through We Must Plant / Hope For Sudan
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+
+    <section id="work">
+      <div class="section-label">03 / Selected Work</div>
+
+      <h2>Projects & Campaigns.</h2>
+
+      <p class="section-intro">
+        A selection of projects spanning integrated marketing,
+        brand development, creative strategy, communications,
+        and community engagement.
+      </p>
+
+      <div class="project-grid">
+
+        <article class="project">
+          <div class="project-number">PROJECT 01</div>
+
+          <div class="project-type">
+            Integrated Marketing / Content Strategy
+          </div>
+
+          <h3>Furaha NYC</h3>
+
+          <p>
+            Developing social and editorial content, event marketing
+            campaigns, and digital storytelling for a community collective
+            focused on personal growth and meaningful connections.
+          </p>
+
+          <div class="project-result">
+            84,000+ views · 3,100+ interactions
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-number">PROJECT 02</div>
+
+          <div class="project-type">
+            Brand Strategy / Fundraising Communications
+          </div>
+
+          <h3>We Must Plant / Hope For Sudan</h3>
+
+          <p>
+            Contributing to brand identity, campaign copywriting,
+            fundraising communications, and creative direction
+            supporting humanitarian and agricultural initiatives
+            in Sudan.
+          </p>
+
+          <div class="project-result">
+            $80,100+ raised
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-number">PROJECT 03</div>
+
+          <div class="project-type">
+            Creative Direction / Event Marketing
+          </div>
+
+          <h3>Harlem 2032</h3>
+
+          <p>
+            Supporting a community-centered initiative through
+            creative direction, promotional content, event coordination,
+            and project management in collaboration with CCNY
+            and the Greater Harlem Chamber of Commerce.
+          </p>
+
+          <div class="project-result">
+            53 attendees · 281 new Instagram followers
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-number">PROJECT 04</div>
+
+          <div class="project-type">
+            Campaign Development / Creative Strategy
+          </div>
+
+          <h3>More Coming Soon</h3>
+
+          <p>
+            Additional campaign concepts, creative work,
+            writing samples, and marketing projects will be
+            featured here.
+          </p>
+
+          <div class="project-result">
+            Portfolio in development
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+
+    <section id="experience">
+      <div class="section-label">04 / Experience</div>
+
+      <h2>Professional Experience.</h2>
+
+      <div class="experience-item">
+        <div class="experience-date">Jan 2026 – Present</div>
+
+        <div>
+          <h3>Content Strategist & Event Coordinator</h3>
+          <div class="experience-company">Furaha NYC</div>
+          <p>
+            Develop integrated content and event marketing initiatives,
+            manage social and editorial communications, create digital
+            content, and support audience engagement and brand growth.
+          </p>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-date">Aug 2024 – Present</div>
+
+        <div>
+          <h3>Copywriter & Art Director</h3>
+          <div class="experience-company">
+            We Must Plant / Hope For Sudan
+          </div>
+          <p>
+            Contribute to brand identity, fundraising communications,
+            campaign copywriting, creative development, and reporting
+            for humanitarian initiatives.
+          </p>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="experience-date">Aug 2023 – Jan 2025</div>
+
+        <div>
+          <h3>Art Director | Content Strategist | Project Manager</h3>
+          <div class="experience-company">Harlem 2032</div>
+          <p>
+            Supported creative development, event communications,
+            promotional strategy, and project coordination for
+            a community engagement initiative.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- EDUCATION -->
+
+    <section>
+      <div class="section-label">05 / Education & Credentials</div>
+
+      <h2>Education.</h2>
+
+      <div class="education">
+        <h3>City College of New York</h3>
+        <p>Bachelor of Arts · Advertising & Public Relations</p>
+        <p>Conferred June 2026 · Dean's List, Fall 2025 · 4.0 Term GPA</p>
+      </div>
+
+      <div style="margin-top: 35px;">
+        <div class="section-label">Certifications</div>
+
+        <div class="skills">
+          <span class="skill">Google Ads Search</span>
+          <span class="skill">Google Ads Display</span>
+          <span class="skill">Google Analytics 4</span>
+          <span class="skill">Google AI-Powered Performance</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CONTACT -->
+
+  <div class="contact" id="contact">
+    <div class="container">
+
+      <div class="section-label">06 / Get In Touch</div>
+
+      <h2>Let's create something meaningful.</h2>
+
+      <p>
+        Interested in connecting, discussing opportunities,
+        or learning more about my work?
+      </p>
+
+      <a href="https://www.linkedin.com/in/nazirabdulkareem/"
+         target="_blank" rel="noopener noreferrer"
+         class="button">Connect on LinkedIn ↗</a>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+
+  <div class="container">
+    <footer>
+      <span>© 2026 Nazir Abdulkareem</span>
+      <span>Integrated Marketing · Strategy · Storytelling</span>
+    </footer>
+  </div>
+
+</body>
+</html>
