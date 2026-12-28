@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A project case study by Nazir Abdulkareem.">
+  <title>Project Title | Nazir Abdulkareem</title>
+  <style>
+    :root {
+      --paper: #f5f2eb;
+      --ink: #24231f;
+      --muted: #77736b;
+      --accent: #b18b4a;
+      --line: rgba(36,35,31,.17);
+      --display: Georgia, "Times New Roman", serif;
+      --body: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.65; }
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin: 0 auto; }
+    header { padding: 25px 0; border-bottom: 1px solid var(--line); }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .brand { text-decoration:none; font-size:.82rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .back { color:var(--muted); text-decoration:none; font-size:.82rem; }
+    .back:hover { color:var(--ink); }
+    .eyebrow { color:var(--accent); font-size:.72rem; font-weight:700; letter-spacing:.17em; text-transform:uppercase; }
+    .hero { padding: clamp(65px, 10vw, 125px) 0 55px; }
+    h1 { max-width:900px; margin:15px 0 22px; font: 400 clamp(3rem, 8vw, 6.7rem)/.98 var(--display); letter-spacing:-.055em; }
+    .intro { max-width:690px; color:var(--muted); font-size:1.12rem; }
+    .hero-art { min-height:330px; margin: 25px 0 75px; display:grid; place-items:center; padding:35px; background:#ded9ce; color:#69645a; text-align:center; }
+    .hero-art span { max-width:360px; font-size:.85rem; }
+    .facts { display:grid; grid-template-columns:repeat(3,1fr); gap:25px; padding:28px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .fact-label { display:block; margin-bottom:7px; color:var(--muted); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; }
+    .fact-value { font-size:.92rem; }
+    section.content { display:grid; grid-template-columns: minmax(150px, .7fr) 2fr; gap:45px; padding:62px 0; border-bottom:1px solid var(--line); }
+    h2 { margin:0; font:400 clamp(1.8rem,3vw,2.7rem)/1.1 var(--display); letter-spacing:-.035em; }
+    .copy { max-width:700px; }
+    .copy p { margin:0 0 18px; }
+    .copy ul { padding-left:20px; }
+    .sample-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px; }
+    .sample { min-height:230px; display:grid; place-items:center; padding:22px; background:#e5e0d6; color:#77736b; text-align:center; font-size:.82rem; }
+    .sample.wide { grid-column:1/-1; min-height:300px; }
+    .results { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px; }
+    .result { padding:20px; border:1px solid var(--line); }
+    .result strong { display:block; font:400 clamp(1.8rem,4vw,2.8rem)/1.1 var(--display); }
+    .result span { color:var(--muted); font-size:.78rem; }
+    footer { padding:35px 0 55px; display:flex; justify-content:space-between; gap:20px; color:var(--muted); font-size:.8rem; }
+    @media (max-width:700px) {
+      .facts, .results { grid-template-columns:1fr; gap:18px; }
+      section.content { grid-template-columns:1fr; gap:18px; padding:42px 0; }
+      .sample-grid { grid-template-columns:1fr; }
+      .sample.wide { grid-column:auto; }
+      .hero-art { min-height:230px; margin-bottom:45px; }
+      footer { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">Nazir Abdulkareem</a>
+      <a class="back" href="../index.html#projects">← Back to selected work</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Case Study · [Project Category]</div>
+      <h1>[Project Title]</h1>
+      <p class="intro">[Write a concise, two- or three-sentence introduction explaining the project, its purpose, and the central idea.]</p>
+    </div>
+
+    <div class="hero-art">
+      <span>Replace this area with the project's strongest image, campaign graphic, event photograph, or video still.</span>
+    </div>
+
+    <div class="facts">
+      <div><span class="fact-label">Role</span><span class="fact-value">[Your role]</span></div>
+      <div><span class="fact-label">Focus</span><span class="fact-value">[Strategy, content, art direction, etc.]</span></div>
+      <div><span class="fact-label">Timeline</span><span class="fact-value">[Month Year – Month Year]</span></div>
+    </div>
+
+    <section class="content">
+      <h2>The brief</h2>
+      <div class="copy">
+        <p>[Explain the organization, audience, challenge, and project objective. Keep the context clear and specific.]</p>
+      </div>
+    </section>
+
+    <section class="content">
+      <h2>My contribution</h2>
+      <div class="copy">
+        <p>[Describe what you personally led, created, coordinated, or supported. Be precise about your responsibilities.]</p>
+        <ul>
+          <li>[Contribution or responsibility]</li>
+          <li>[Contribution or responsibility]</li>
+          <li>[Contribution or responsibility]</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content">
+      <h2>Strategy &amp; execution</h2>
+      <div class="copy">
+        <p>[Explain the thinking behind the work and how the idea was brought to life across channels, formats, or touchpoints.]</p>
+        <div class="sample-grid">
+          <div class="sample">Work sample 01<br>Replace with an image</div>
+          <div class="sample">Work sample 02<br>Replace with an image</div>
+          <div class="sample wide">Additional campaign asset, event photo, or video still</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <h2>Results &amp; impact</h2>
+      <div class="copy">
+        <p>[Summarize the outcome. Use only figures that can be supported and clearly explain what each metric measures.]</p>
+        <div class="results">
+          <div class="result"><strong>[00,000]</strong><span>[Metric and measurement period]</span></div>
+          <div class="result"><strong>[0,000]</strong><span>[Metric and measurement period]</span></div>
+          <div class="result"><strong>[00%]</strong><span>[Metric and measurement period]</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Nazir Abdulkareem</span>
+    <a href="../index.html#projects">Explore more work ↗</a>
+  </footer>
+</body>
+</html>
