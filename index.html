@@ -2,1487 +2,1550 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111820">
-  <meta name="description" content="Nazir Abdulkareem is an Integrated Marketing Professional working across campaign strategy, content marketing, brand storytelling, and creative direction.">
-  <title>Nazir Abdulkareem — Integrated Marketing</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --ink: #111820;
-      --ink-soft: #19232e;
-      --ink-light: #253342;
-      --paper: #f0f1ed;
-      --white: #fafaf7;
-      --muted: #a7b0b8;
-      --line: rgba(255,255,255,.16);
-      --blue: #6686b8;
-      --teal: #497f7b;
-      --burgundy: #713e50;
-      --yellow: #f0d64b;
-      --red: #df373b;
-      --green: #557b58;
-      --purple: #67518b;
-      --max: 1440px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-      background: var(--ink);
-    }
-
-    body {
-      margin: 0;
-      color: var(--white);
-      background: var(--ink);
-      font-family: "DM Sans", sans-serif;
-      overflow-x: hidden;
-    }
-
-    body::selection {
-      background: var(--yellow);
-      color: var(--ink);
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    button, a { -webkit-tap-highlight-color: transparent; }
-
-    button { font: inherit; }
-
-    .mono, .eyebrow, .project-number, .nav-index, .meta {
-      font-family: "DM Mono", monospace;
-      text-transform: uppercase;
-      letter-spacing: .11em;
-    }
-
-    .eyebrow {
-      font-size: 10px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    .wrap {
-      width: min(var(--max), calc(100% - 100px));
-      margin: 0 auto;
-    }
-
-    .site-nav {
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 100;
-      height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 5vw;
-      border-bottom: 1px solid rgba(255,255,255,.09);
-      background: rgba(17,24,32,.84);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    .brand {
-      font-family: "Manrope", sans-serif;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: -.04em;
-    }
-
-    .brand span { color: var(--blue); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 34px;
-    }
-
-    .nav-links a {
-      color: #c3cbd1;
-      font-size: 11px;
-      transition: color .25s ease;
-    }
-
-    .nav-links a:hover { color: white; }
-
-    .nav-contact {
-      border: 1px solid rgba(255,255,255,.35);
-      padding: 11px 17px;
-      border-radius: 30px;
-    }
-
-    .menu-toggle {
-      display: none;
-      border: 0;
-      background: none;
-      color: white;
-      font-size: 25px;
-      cursor: pointer;
-    }
-
-    /* INTRO */
-
-    .hero {
-      min-height: 100svh;
-      position: relative;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      padding: 145px 0 90px;
-      background:
-        radial-gradient(ellipse at 76% 40%, rgba(66,94,131,.25), transparent 36%),
-        radial-gradient(ellipse at 12% 90%, rgba(49,89,91,.14), transparent 32%),
-        var(--ink);
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 56vw;
-      height: 56vw;
-      right: -25vw;
-      top: 5%;
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 50%;
-      box-shadow:
-        0 0 0 70px rgba(255,255,255,.018),
-        0 0 0 140px rgba(255,255,255,.014);
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      width: min(var(--max), calc(100% - 100px));
-      margin: auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-topline {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 48px;
-      color: var(--muted);
-    }
-
-    .hero-topline .availability {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .availability::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      background: #8da88d;
-      border-radius: 50%;
-      box-shadow: 0 0 14px rgba(141,168,141,.6);
-    }
-
-    .hero h1 {
-      max-width: 1150px;
-      margin: 0;
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(66px, 10.5vw, 158px);
-      font-weight: 600;
-      letter-spacing: -.095em;
-      line-height: .91;
-    }
-
-    .hero h1 .line-two {
-      display: block;
-      padding-left: clamp(25px, 13vw, 190px);
-      color: #8299b6;
-    }
-
-    .hero-bottom {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-      align-items: end;
-      margin-top: 65px;
-    }
-
-    .hero-intro {
-      max-width: 410px;
-      color: #c1c9cf;
-      font-size: 16px;
-      line-height: 1.8;
-    }
-
-    .hero-intro strong {
-      color: white;
-      font-weight: 600;
-    }
-
-    .hero-action {
-      justify-self: end;
-      display: inline-flex;
-      align-items: center;
-      gap: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255,255,255,.45);
-      font-size: 12px;
-      letter-spacing: .04em;
-    }
-
-    .hero-action span {
-      font-size: 22px;
-      transition: transform .3s ease;
-    }
-
-    .hero-action:hover span { transform: translate(5px,5px); }
-
-    .hero-side-note {
-      position: absolute;
-      right: 5vw;
-      top: 48%;
-      writing-mode: vertical-rl;
-      color: rgba(255,255,255,.35);
-      font: 10px "DM Mono", monospace;
-      letter-spacing: .16em;
-    }
-
-    .scroll-cue {
-      position: absolute;
-      left: 5vw;
-      bottom: 30px;
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      color: var(--muted);
-      font: 9px "DM Mono", monospace;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-
-    .scroll-cue::before {
-      content: "";
-      width: 42px;
-      height: 1px;
-      background: var(--blue);
-    }
-
-    /* STATEMENT */
-
-    .statement {
-      position: relative;
-      padding: 130px 0 145px;
-      color: var(--ink);
-      background: var(--paper);
-      overflow: hidden;
-    }
-
-    .statement::after {
-      content: "STRATEGY / STORY / IMPACT";
-      position: absolute;
-      right: -35px;
-      bottom: 22px;
-      color: rgba(17,24,32,.055);
-      font: 800 clamp(30px, 7vw, 100px) "Manrope", sans-serif;
-      white-space: nowrap;
-      letter-spacing: -.06em;
-    }
-
-    .statement-grid {
-      display: grid;
-      grid-template-columns: 1fr 2.2fr;
-      gap: 70px;
-      align-items: start;
-    }
-
-    .statement .eyebrow { color: #64717b; }
-
-    .statement-copy {
-      max-width: 920px;
-      font: 500 clamp(28px, 4.1vw, 58px)/1.2 "Manrope", sans-serif;
-      letter-spacing: -.055em;
-    }
-
-    .statement-copy em {
-      color: #627d9f;
-      font-style: normal;
-    }
-
-    /* SECTION HEADERS */
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 25px;
-      margin-bottom: 60px;
-    }
-
-    .section-heading h2 {
-      margin: 12px 0 0;
-      font: 600 clamp(42px, 6vw, 78px)/.98 "Manrope", sans-serif;
-      letter-spacing: -.075em;
-    }
-
-    .section-heading p {
-      max-width: 260px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    /* FEATURED WORK */
-
-    .work {
-      padding: 130px 0 150px;
-      background: var(--ink);
-    }
-
-    .work-intro {
-      display: flex;
-      justify-content: space-between;
-      gap: 40px;
-      align-items: end;
-      margin-bottom: 75px;
-    }
-
-    .work-intro h2 {
-      margin: 14px 0 0;
-      font: 600 clamp(54px, 8vw, 112px)/.92 "Manrope", sans-serif;
-      letter-spacing: -.09em;
-    }
-
-    .work-intro p {
-      max-width: 280px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .project-list {
-      display: flex;
-      flex-direction: column;
-      gap: 100px;
-    }
-
-    .project {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(260px, .75fr);
-      gap: clamp(35px, 7vw, 105px);
-      align-items: center;
-      min-height: 470px;
-    }
-
-    .project:nth-child(even) {
-      grid-template-columns: minmax(260px, .75fr) minmax(0, 1.4fr);
-    }
-
-    .project:nth-child(even) .project-art { order: 2; }
-    .project:nth-child(even) .project-info { order: 1; }
-
-    .project-art {
-      min-height: 450px;
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform .65s cubic-bezier(.2,.75,.25,1);
-    }
-
-    .project:hover .project-art { transform: scale(.985); }
-
-    .project-art::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border: 1px solid rgba(255,255,255,.12);
-      pointer-events: none;
-    }
-
-    .project-info { padding: 25px 0; }
-
-    .project-number {
-      display: block;
-      color: var(--muted);
-      font-size: 10px;
-      margin-bottom: 28px;
-    }
-
-    .project-info h3 {
-      margin: 0 0 18px;
-      font: 600 clamp(38px, 5vw, 65px)/.98 "Manrope", sans-serif;
-      letter-spacing: -.075em;
-    }
-
-    .project-info .project-type {
-      margin: 0 0 22px;
-      font: 10px "DM Mono", monospace;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: #aab6c0;
-    }
-
-    .project-info .description {
-      max-width: 390px;
-      color: #b6c0c8;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 20px;
-      margin-top: 24px;
-      padding-bottom: 9px;
-      border-bottom: 1px solid rgba(255,255,255,.4);
-      font-size: 11px;
-      letter-spacing: .05em;
-    }
-
-    .project-link span {
-      font-size: 18px;
-      transition: transform .25s ease;
-    }
-
-    .project-link:hover span { transform: translate(4px,-4px); }
-
-    /* FURAHA */
-
-    .furaha-art {
-      background: #111;
-      color: #f4df50;
-      min-height: 500px;
-    }
-
-    .furaha-art::before {
-      content: "";
-      position: absolute;
-      width: 70%;
-      height: 70%;
-      border: 1px solid rgba(244,223,80,.35);
-      border-radius: 50%;
-      transform: rotate(-28deg) scaleX(1.35);
-    }
-
-    .furaha-word {
-      position: relative;
-      z-index: 2;
-      font: 800 clamp(70px, 11vw, 155px)/.8 "Manrope", sans-serif;
-      letter-spacing: -.11em;
-      text-align: center;
-      transform: rotate(-8deg);
-    }
-
-    .furaha-word small {
-      display: block;
-      margin-top: 22px;
-      font: 10px "DM Mono", monospace;
-      letter-spacing: .3em;
-      text-align: center;
-    }
-
-    .furaha-stamp {
-      position: absolute;
-      right: 8%;
-      bottom: 9%;
-      font: 10px "DM Mono", monospace;
-      letter-spacing: .13em;
-      transform: rotate(90deg);
-      transform-origin: right;
-    }
-
-    /* WE MUST PLANT */
-
-    .plant-art {
-      min-height: 520px;
-      background:
-        radial-gradient(ellipse at 50% 100%, rgba(179,147,92,.42), transparent 55%),
-        linear-gradient(145deg, #253e32, #172c26 65%, #101e1b);
-      color: #e5d7b5;
-    }
-
-    .plant-art::before {
-      content: "";
-      position: absolute;
-      inset: 9% 13%;
-      border: 1px solid rgba(229,215,181,.24);
-      transform: rotate(-7deg);
-    }
-
-    .plant-title {
-      position: relative;
-      z-index: 2;
-      width: 80%;
-      font: 700 clamp(47px, 7vw, 92px)/.82 "Manrope", sans-serif;
-      letter-spacing: -.09em;
-      text-align: left;
-    }
-
-    .plant-title span {
-      display: block;
-      padding-left: 15%;
-      color: #c1a66f;
-    }
-
-    .plant-caption {
-      position: absolute;
-      bottom: 8%;
-      right: 9%;
-      font: 9px "DM Mono", monospace;
-      letter-spacing: .16em;
-    }
-
-    /* HARLEM */
-
-    .harlem-art {
-      min-height: 440px;
-      color: #f1eafa;
-      background:
-        linear-gradient(115deg, rgba(28,18,50,.3), rgba(39,29,66,.8)),
-        #463667;
-    }
-
-    .harlem-art::before {
-      content: "2032";
-      position: absolute;
-      left: 5%;
-      top: 3%;
-      font: 800 clamp(100px, 17vw, 225px)/1 "Manrope", sans-serif;
-      letter-spacing: -.12em;
-      color: rgba(255,255,255,.08);
-    }
-
-    .harlem-title {
-      position: relative;
-      z-index: 2;
-      font: 800 clamp(50px, 8vw, 108px)/.83 "Manrope", sans-serif;
-      letter-spacing: -.09em;
-      text-align: center;
-    }
-
-    .harlem-title span {
-      display: block;
-      font-size: .34em;
-      letter-spacing: .3em;
-      margin-top: 25px;
-    }
-
-    /* RED BULL */
-
-    .redbull-art {
-      min-height: 500px;
-      background: #174b83;
-      color: white;
-    }
-
-    .redbull-art::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        135deg,
-        transparent 0 34px,
-        rgba(255,255,255,.055) 35px 36px
-      );
-    }
-
-    .redbull-title {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      font: 800 clamp(64px, 10vw, 132px)/.82 "Manrope", sans-serif;
-      letter-spacing: -.1em;
-    }
-
-    .redbull-title span {
-      display: block;
-      color: #e24a4d;
-      font-size: .48em;
-      letter-spacing: .08em;
-      margin-top: 20px;
-    }
-
-    .redbull-circle {
-      position: absolute;
-      width: 230px;
-      height: 230px;
-      border: 2px solid rgba(255,255,255,.25);
-      border-radius: 50%;
-      right: -70px;
-      bottom: -80px;
-    }
-
-    /* PRET */
-
-    .pret-art {
-      min-height: 440px;
-      background: #315846;
-      color: #f1ead9;
-    }
-
-    .pret-art::before {
-      content: "";
-      position: absolute;
-      width: 260px;
-      height: 260px;
-      border: 1px solid rgba(241,234,217,.35);
-      border-radius: 50%;
-      transform: scaleX(1.45);
-    }
-
-    .pret-title {
-      position: relative;
-      z-index: 2;
-      font: 800 clamp(62px, 10vw, 135px)/.8 "Manrope", sans-serif;
-      letter-spacing: -.11em;
-      text-align: center;
-    }
-
-    .pret-title span {
-      display: block;
-      font: 10px "DM Mono", monospace;
-      letter-spacing: .3em;
-      margin-top: 24px;
-    }
-
-    /* IMPACT */
-
-    .impact {
-      padding: 125px 0;
-      background: #e9eceb;
-      color: var(--ink);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .impact-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: start;
-      gap: 30px;
-      margin-bottom: 75px;
-    }
-
-    .impact-heading h2 {
-      max-width: 650px;
-      margin: 12px 0 0;
-      font: 600 clamp(48px, 7vw, 92px)/.95 "Manrope", sans-serif;
-      letter-spacing: -.085em;
-    }
-
-    .impact-heading .eyebrow { color: #64717b; }
-
-    .impact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid rgba(17,24,32,.25);
-      border-bottom: 1px solid rgba(17,24,32,.25);
-    }
-
-    .impact-stat {
-      padding: 38px 30px 38px 0;
-    }
-
-    .impact-stat + .impact-stat {
-      border-left: 1px solid rgba(17,24,32,.2);
-      padding-left: 35px;
-    }
-
-    .impact-stat strong {
-      display: block;
-      font: 600 clamp(48px, 7vw, 88px)/1 "Manrope", sans-serif;
-      letter-spacing: -.09em;
-    }
-
-    .impact-stat span {
-      display: block;
-      margin-top: 16px;
-      color: #52616b;
-      font: 10px "DM Mono", monospace;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .impact-note {
-      max-width: 500px;
-      margin: 28px 0 0 auto;
-      color: #52616b;
-      font-size: 12px;
-      line-height: 1.7;
-    }
-
-    /* CAPABILITIES */
-
-    .capabilities {
-      padding: 135px 0;
-      background: #18232e;
-    }
-
-    .capability-layout {
-      display: grid;
-      grid-template-columns: .9fr 1.1fr;
-      gap: 100px;
-    }
-
-    .capability-heading h2 {
-      margin: 16px 0 25px;
-      font: 600 clamp(48px, 7vw, 88px)/.94 "Manrope", sans-serif;
-      letter-spacing: -.085em;
-    }
-
-    .capability-heading p {
-      max-width: 340px;
-      color: #aeb9c2;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .capability-groups {
-      border-top: 1px solid var(--line);
-    }
-
-    .capability-row {
-      display: grid;
-      grid-template-columns: 145px 1fr;
-      gap: 25px;
-      padding: 25px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .capability-row h3 {
-      margin: 2px 0 0;
-      color: #8fa5bd;
-      font: 10px "DM Mono", monospace;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .capability-row p {
-      margin: 0;
-      color: #e3e7e9;
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    /* PROFILE */
-
-    .profile {
-      padding: 130px 0;
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    .profile-layout {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 100px;
-      align-items: start;
-    }
-
-    .profile-title h2 {
-      margin: 14px 0 0;
-      font: 600 clamp(50px, 7vw, 90px)/.92 "Manrope", sans-serif;
-      letter-spacing: -.085em;
-    }
-
-    .profile-copy p {
-      max-width: 650px;
-      margin: 0 0 22px;
-      color: #46535c;
-      font-size: 16px;
-      line-height: 1.9;
-    }
-
-    .profile-copy strong { color: var(--ink); }
-
-    .profile-details {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-      margin-top: 50px;
-      padding-top: 25px;
-      border-top: 1px solid rgba(17,24,32,.22);
-    }
-
-    .profile-details h3 {
-      margin: 0 0 10px;
-      font: 10px "DM Mono", monospace;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: #6d7880;
-    }
-
-    .profile-details p {
-      margin: 0;
-      color: #253342;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    /* EXPERIENCE STRIP */
-
-    .experience {
-      padding: 90px 0;
-      background: #dce2e4;
-      color: var(--ink);
-    }
-
-    .experience-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 25px;
-      margin-bottom: 38px;
-    }
-
-    .experience-top h2 {
-      margin: 12px 0 0;
-      font: 600 clamp(40px, 5vw, 65px)/1 "Manrope", sans-serif;
-      letter-spacing: -.07em;
-    }
-
-    .experience-list {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid rgba(17,24,32,.25);
-    }
-
-    .experience-item {
-      padding: 25px 20px 0 0;
-    }
-
-    .experience-item + .experience-item {
-      border-left: 1px solid rgba(17,24,32,.2);
-      padding-left: 20px;
-    }
-
-    .experience-item h3 {
-      margin: 0 0 8px;
-      font: 600 17px "Manrope", sans-serif;
-      letter-spacing: -.04em;
-    }
-
-    .experience-item p {
-      margin: 0;
-      color: #59666e;
-      font-size: 11px;
-      line-height: 1.7;
-    }
-
-    /* CONTACT */
-
-    .contact {
-      position: relative;
-      padding: 140px 0 50px;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 80% 35%, rgba(76,104,145,.28), transparent 40%),
-        #111820;
-    }
-
-    .contact::before {
-      content: "HELLO";
-      position: absolute;
-      right: -3%;
-      bottom: 2%;
-      color: rgba(255,255,255,.035);
-      font: 800 clamp(150px, 30vw, 420px)/.8 "Manrope", sans-serif;
-      letter-spacing: -.12em;
-      pointer-events: none;
-    }
-
-    .contact-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .contact h2 {
-      max-width: 950px;
-      margin: 20px 0 30px;
-      font: 600 clamp(62px, 10vw, 140px)/.9 "Manrope", sans-serif;
-      letter-spacing: -.095em;
-    }
-
-    .contact h2 span { color: #8299b6; }
-
-    .contact-intro {
-      max-width: 390px;
-      color: #b7c1c9;
-      font-size: 15px;
-      line-height: 1.8;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-top: 45px;
-    }
-
-    .contact-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      padding: 16px 23px;
-      border: 1px solid rgba(255,255,255,.45);
-      border-radius: 40px;
-      font-size: 12px;
-      transition: background .25s, color .25s, border-color .25s;
-    }
-
-    .contact-button.primary {
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--paper);
-    }
-
-    .contact-button:hover {
-      background: #8299b6;
-      border-color: #8299b6;
-      color: var(--ink);
-    }
-
-    .contact-footer {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      margin-top: 150px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255,255,255,.18);
-      color: #8996a1;
-      font: 9px "DM Mono", monospace;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    /* MOTION */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px);
-      transition:
-        opacity .85s cubic-bezier(.2,.7,.2,1),
-        transform .85s cubic-bezier(.2,.7,.2,1);
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .project-art .art-inner {
-      transition: transform 1s cubic-bezier(.2,.7,.2,1);
-    }
-
-    .project:hover .art-inner { transform: scale(1.06) rotate(-1deg); }
-
-    .hero h1 .word {
-      display: inline-block;
-      animation: rise-in 1s cubic-bezier(.2,.7,.2,1) both;
-    }
-
-    .hero h1 .line-two .word { animation-delay: .15s; }
-
-    @keyframes rise-in {
-      from { opacity: 0; transform: translateY(55px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 850px) {
-      .wrap, .hero-inner { width: min(100% - 48px, var(--max)); }
-      .site-nav { padding: 0 24px; }
-      .nav-links { gap: 18px; }
-      .statement-grid { grid-template-columns: 1fr; gap: 28px; }
-      .project, .project:nth-child(even) {
-        grid-template-columns: 1fr;
-        gap: 22px;
-        min-height: auto;
-      }
-      .project:nth-child(even) .project-art,
-      .project:nth-child(even) .project-info { order: initial; }
-      .project-art { min-height: 420px; }
-      .project-list { gap: 85px; }
-      .capability-layout, .profile-layout { grid-template-columns: 1fr; gap: 55px; }
-      .experience-list { grid-template-columns: 1fr 1fr; row-gap: 35px; }
-      .experience-item:nth-child(3) { border-left: 0; padding-left: 0; }
-    }
-
-    @media (max-width: 600px) {
-      .site-nav { height: 66px; }
-      .menu-toggle { display: block; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 66px;
-        left: 0;
-        right: 0;
-        padding: 25px 24px 30px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 23px;
-        background: rgba(17,24,32,.98);
-        border-bottom: 1px solid var(--line);
-      }
-      .nav-links.open { display: flex; }
-      .hero { min-height: 850px; padding: 125px 0 110px; }
-      .hero-topline { margin-bottom: 40px; }
-      .hero-topline .eyebrow:last-child { display: none; }
-      .hero h1 { font-size: clamp(62px, 15vw, 92px); }
-      .hero h1 .line-two { padding-left: 6vw; }
-      .hero-bottom { grid-template-columns: 1fr; margin-top: 45px; }
-      .hero-action { justify-self: start; }
-      .hero-side-note { display: none; }
-      .statement, .work, .impact, .capabilities, .profile { padding: 90px 0; }
-      .statement-grid { gap: 22px; }
-      .statement-copy { font-size: 32px; }
-      .work-intro, .section-heading, .impact-heading, .experience-top {
-        display: block;
-      }
-      .work-intro p, .section-heading p { margin-top: 25px; }
-      .work-intro h2 { font-size: 65px; }
-      .project-art { min-height: 330px; }
-      .furaha-art, .plant-art, .redbull-art { min-height: 360px; }
-      .impact-grid { grid-template-columns: 1fr; }
-      .impact-stat { padding: 25px 0; }
-      .impact-stat + .impact-stat {
-        border-left: 0;
-        border-top: 1px solid rgba(17,24,32,.2);
-        padding-left: 0;
-      }
-      .impact-note { margin-left: 0; }
-      .capability-row { grid-template-columns: 1fr; gap: 12px; }
-      .profile-details { grid-template-columns: 1fr; }
-      .experience-list { grid-template-columns: 1fr; }
-      .experience-item, .experience-item + .experience-item {
-        border-left: 0;
-        border-bottom: 1px solid rgba(17,24,32,.18);
-        padding: 20px 0;
-      }
-      .contact { padding: 100px 0 35px; }
-      .contact h2 { font-size: clamp(62px, 16vw, 95px); }
-      .contact-footer { margin-top: 95px; flex-direction: column; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151c25">
+<meta name="description" content="Nazir Abdulkareem — Integrated Marketing Professional. Campaign strategy, content marketing, brand storytelling and creative direction.">
+<title>Nazir Abdulkareem — Ideas with Purpose</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #151c25;
+  --bg2: #1d2834;
+  --white: #f2f3ef;
+  --muted: #a5afb9;
+  --blue: #7892b5;
+  --line: rgba(255,255,255,.18);
+  --mono: "DM Mono", monospace;
+  --sans: "DM Sans", sans-serif;
+  --display: "Manrope", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+body::selection {
+  background: #d5dced;
+  color: #151c25;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; }
+
+.mono {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.container {
+  width: min(1400px, calc(100% - 100px));
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+.nav {
+  height: 72px;
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+  background: rgba(21,28,37,.82);
+  border-bottom: 1px solid rgba(255,255,255,.09);
+  backdrop-filter: blur(18px);
+}
+
+.logo {
+  font: 800 15px var(--display);
+  letter-spacing: -.06em;
+}
+
+.logo span { color: #8ca5c5; }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 11px;
+  color: #c4cbd1;
+  transition: color .2s;
+}
+
+.nav-links a:hover { color: white; }
+
+.nav-links .contact-link {
+  padding: 10px 17px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 30px;
+}
+
+.menu {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 25px;
+}
+
+/* OPENING SCENE */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 43%, rgba(80,111,150,.24), transparent 36%),
+    radial-gradient(ellipse at 14% 85%, rgba(63,105,102,.15), transparent 32%),
+    var(--bg);
+}
+
+.hero-orbit {
+  position: absolute;
+  width: 66vw;
+  height: 66vw;
+  min-width: 600px;
+  min-height: 600px;
+  right: -28vw;
+  top: 4%;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 70px rgba(255,255,255,.018),
+    0 0 0 145px rgba(255,255,255,.014),
+    0 0 0 220px rgba(255,255,255,.01);
+  animation: orbit-in 1.7s ease both;
+}
+
+@keyframes orbit-in {
+  from { opacity: 0; transform: scale(.82) rotate(-20deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.hero-content {
+  width: min(1400px, calc(100% - 100px));
+  margin: 100px auto 65px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  margin-bottom: 55px;
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 1200px;
+  font: 600 clamp(66px, 10.8vw, 158px)/.88 var(--display);
+  letter-spacing: -.095em;
+}
+
+.hero h1 .offset {
+  display: block;
+  margin-left: 13vw;
+  color: #8ba2bf;
+}
+
+.hero h1 .last {
+  display: block;
+  margin-left: 3vw;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 35px;
+  margin-top: 65px;
+}
+
+.hero-description {
+  max-width: 430px;
+  color: #bdc6ce;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.hero-description strong { color: white; }
+
+.discover {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.5);
+  font-size: 11px;
+  letter-spacing: .07em;
+}
+
+.discover span {
+  font-size: 20px;
+  transition: transform .3s;
+}
+
+.discover:hover span { transform: translate(5px,5px); }
+
+.hero-index {
+  position: absolute;
+  right: 5vw;
+  top: 48%;
+  writing-mode: vertical-rl;
+  color: rgba(255,255,255,.38);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 28px;
+  left: 5vw;
+  color: #a9b3bc;
+}
+
+/* INTRODUCTION */
+
+.introduction {
+  padding: 130px 0 150px;
+  background: #edf0ef;
+  color: #17212a;
+  position: relative;
+  overflow: hidden;
+}
+
+.introduction::after {
+  content: "STRATEGY / STORY / IMPACT";
+  position: absolute;
+  right: -35px;
+  bottom: 18px;
+  white-space: nowrap;
+  color: rgba(23,33,42,.045);
+  font: 800 clamp(45px,8vw,110px) var(--display);
+  letter-spacing: -.08em;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: .55fr 2fr;
+  gap: 70px;
+}
+
+.intro-grid .mono { color: #6d7a83; }
+
+.intro-copy {
+  max-width: 1000px;
+  font: 500 clamp(30px,4.5vw,63px)/1.2 var(--display);
+  letter-spacing: -.06em;
+}
+
+.intro-copy em {
+  color: #6683a7;
+  font-style: normal;
+}
+
+/* WORK INTRO */
+
+.work-intro {
+  padding: 115px 0 80px;
+  background: var(--bg);
+}
+
+.work-intro-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+}
+
+.work-intro h2 {
+  margin: 18px 0 0;
+  font: 600 clamp(57px,9vw,120px)/.87 var(--display);
+  letter-spacing: -.09em;
+}
+
+.work-intro p {
+  max-width: 300px;
+  color: #aeb8c1;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* CINEMATIC PROJECT SEQUENCE */
+
+.story {
+  position: relative;
+  height: 500vh;
+  background: var(--bg);
+}
+
+.story-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 650px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.story-progress {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  right: 4vw;
+  width: 2px;
+  height: 150px;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,.2);
+}
+
+.story-progress-fill {
+  width: 100%;
+  height: 20%;
+  background: white;
+  transform-origin: top;
+}
+
+.story-count {
+  position: absolute;
+  z-index: 20;
+  right: calc(4vw + 14px);
+  top: calc(50% - 78px);
+  font: 10px var(--mono);
+  color: white;
+}
+
+.chapter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  align-items: center;
+  padding: 95px 9vw 65px 8vw;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.055);
+  transition:
+    opacity .65s ease,
+    transform 1s cubic-bezier(.2,.7,.2,1),
+    visibility .65s;
+  overflow: hidden;
+}
+
+.chapter.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.chapter-art {
+  position: relative;
+  min-height: min(65vh,650px);
+  height: 100%;
+  max-height: 720px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.chapter-copy {
+  position: relative;
+  z-index: 4;
+  padding: 25px 0 25px clamp(25px,5vw,75px);
+}
+
+.chapter-copy .number {
+  display: block;
+  margin-bottom: 35px;
+  opacity: .7;
+}
+
+.chapter-copy h3 {
+  margin: 0;
+  font: 600 clamp(44px,6.5vw,92px)/.91 var(--display);
+  letter-spacing: -.085em;
+}
+
+.chapter-copy .discipline {
+  margin: 23px 0;
+  font: 10px var(--mono);
+  letter-spacing: .12em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.chapter-copy .summary {
+  max-width: 390px;
+  font-size: 13px;
+  line-height: 1.9;
+  opacity: .82;
+}
+
+.chapter-copy .chapter-link {
+  display: inline-flex;
+  gap: 22px;
+  align-items: center;
+  margin-top: 27px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid currentColor;
+  font-size: 11px;
+  letter-spacing: .05em;
+}
+
+.chapter-link span {
+  font-size: 19px;
+  transition: transform .25s;
+}
+
+.chapter-link:hover span { transform: translate(5px,-4px); }
+
+.chapter-art-inner {
+  position: relative;
+  z-index: 2;
+  transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+}
+
+.chapter.active .chapter-art-inner {
+  animation: art-arrive 1.1s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes art-arrive {
+  from { transform: scale(.82) translateY(35px); opacity: .2; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* FURAHA SCENE */
+
+.furaha {
+  background: #111311;
+  color: #f2df53;
+}
+
+.furaha .chapter-art {
+  background:
+    radial-gradient(ellipse at center, rgba(238,217,73,.13), transparent 52%),
+    #111311;
+}
+
+.furaha .chapter-art::before {
+  content: "";
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  border: 1px solid rgba(242,223,83,.38);
+  border-radius: 50%;
+  transform: rotate(-28deg) scaleX(1.25);
+}
+
+.furaha .chapter-art::after {
+  content: "";
+  position: absolute;
+  width: 65%;
+  height: 65%;
+  border: 1px solid rgba(242,223,83,.18);
+  border-radius: 50%;
+  transform: rotate(40deg) scaleX(.72);
+}
+
+.furaha-art-title {
+  font: 800 clamp(68px,10vw,145px)/.8 var(--display);
+  letter-spacing: -.12em;
+  text-align: center;
+  transform: rotate(-8deg);
+}
+
+.furaha-art-title small {
+  display: block;
+  margin-top: 25px;
+  font: 9px var(--mono);
+  letter-spacing: .25em;
+}
+
+/* WE MUST PLANT SCENE */
+
+.plant {
+  background: #293e31;
+  color: #eee1c5;
+}
+
+.plant .chapter-art {
+  background:
+    radial-gradient(ellipse at 48% 95%, rgba(205,169,112,.4), transparent 48%),
+    linear-gradient(145deg,#435b3d,#1d3026 70%);
+}
+
+.plant .chapter-art::before {
+  content: "";
+  position: absolute;
+  inset: -15% 20% -10%;
+  border-left: 1px solid rgba(232,215,181,.3);
+  border-right: 1px solid rgba(232,215,181,.2);
+  border-radius: 50%;
+  transform: rotate(25deg);
+}
+
+.plant .chapter-art::after {
+  content: "";
+  position: absolute;
+  bottom: -12%;
+  width: 110%;
+  height: 48%;
+  border-top: 1px solid rgba(232,215,181,.35);
+  border-radius: 50%;
+  box-shadow: 0 -25px 0 -24px rgba(232,215,181,.35),
+              0 -55px 0 -54px rgba(232,215,181,.25);
+}
+
+.plant-art-title {
+  font: 800 clamp(57px,8.7vw,120px)/.78 var(--display);
+  letter-spacing: -.105em;
+  text-align: left;
+}
+
+.plant-art-title span {
+  display: block;
+  color: #c8aa72;
+  margin-left: 15%;
+}
+
+/* HARLEM SCENE */
+
+.harlem {
+  background: #4b3c70;
+  color: #f1eaf8;
+}
+
+.harlem .chapter-art {
+  background:
+    linear-gradient(140deg,rgba(30,20,51,.35),rgba(55,42,86,.6)),
+    #57467d;
+}
+
+.harlem .chapter-art::before {
+  content: "2032";
+  position: absolute;
+  font: 800 clamp(130px,20vw,270px)/1 var(--display);
+  letter-spacing: -.12em;
+  color: rgba(255,255,255,.09);
+  transform: rotate(-9deg);
+}
+
+.harlem .chapter-art::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(255,255,255,.24);
+  transform: rotate(7deg);
+}
+
+.harlem-art-title {
+  position: relative;
+  font: 800 clamp(55px,8.7vw,120px)/.8 var(--display);
+  letter-spacing: -.1em;
+  text-align: center;
+}
+
+.harlem-art-title small {
+  display: block;
+  margin-top: 30px;
+  font: 9px var(--mono);
+  letter-spacing: .27em;
+}
+
+/* RED BULL SCENE */
+
+.redbull {
+  background: #174b83;
+  color: white;
+}
+
+.redbull .chapter-art {
+  background:
+    repeating-linear-gradient(135deg,transparent 0 42px,rgba(255,255,255,.055) 43px 44px),
+    #174b83;
+}
+
+.redbull .chapter-art::before {
+  content: "";
+  position: absolute;
+  width: 65%;
+  aspect-ratio: 1;
+  border: 2px solid rgba(255,255,255,.23);
+  border-radius: 50%;
+}
+
+.redbull .chapter-art::after {
+  content: "";
+  position: absolute;
+  width: 75%;
+  height: 1px;
+  background: rgba(255,255,255,.3);
+  transform: rotate(-35deg);
+}
+
+.redbull-art-title {
+  font: 800 clamp(66px,10vw,140px)/.78 var(--display);
+  letter-spacing: -.11em;
+  text-align: center;
+}
+
+.redbull-art-title span {
+  display: block;
+  margin-top: 23px;
+  color: #f0d6cf;
+  font-size: .38em;
+  letter-spacing: .08em;
+}
+
+/* PRET SCENE */
+
+.pret {
+  background: #315947;
+  color: #f1ead9;
+}
+
+.pret .chapter-art {
+  background:
+    radial-gradient(ellipse at center,rgba(234,223,192,.13),transparent 58%),
+    #315947;
+}
+
+.pret .chapter-art::before {
+  content: "";
+  position: absolute;
+  width: 65%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(241,234,217,.4);
+  border-radius: 50%;
+  transform: scaleX(1.4);
+}
+
+.pret .chapter-art::after {
+  content: "";
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(241,234,217,.2);
+  border-radius: 50%;
+  transform: scaleX(.7) rotate(45deg);
+}
+
+.pret-art-title {
+  font: 800 clamp(75px,11vw,155px)/.8 var(--display);
+  letter-spacing: -.13em;
+  text-align: center;
+}
+
+.pret-art-title small {
+  display: block;
+  margin-top: 25px;
+  font: 9px var(--mono);
+  letter-spacing: .3em;
+}
+
+/* PROJECT FOOTER */
+
+.work-end {
+  padding: 65px 0 100px;
+  background: var(--bg);
+  text-align: center;
+}
+
+.work-end p {
+  color: #aeb8c1;
+  font-size: 13px;
+}
+
+.work-end a {
+  display: inline-block;
+  margin-top: 14px;
+  border-bottom: 1px solid white;
+  padding-bottom: 8px;
+  font-size: 11px;
+}
+
+/* IMPACT */
+
+.impact {
+  padding: 125px 0;
+  background: #e9edeb;
+  color: #17212a;
+}
+
+.impact-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 70px;
+}
+
+.impact-heading h2 {
+  margin: 15px 0 0;
+  font: 600 clamp(50px,7vw,94px)/.92 var(--display);
+  letter-spacing: -.085em;
+}
+
+.impact-heading .mono { color: #697680; }
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  border-top: 1px solid rgba(23,33,42,.25);
+  border-bottom: 1px solid rgba(23,33,42,.25);
+}
+
+.impact-item { padding: 35px 25px 35px 0; }
+
+.impact-item + .impact-item {
+  border-left: 1px solid rgba(23,33,42,.2);
+  padding-left: 30px;
+}
+
+.impact-item strong {
+  display: block;
+  font: 600 clamp(48px,7vw,88px)/1 var(--display);
+  letter-spacing: -.09em;
+}
+
+.impact-item span {
+  display: block;
+  margin-top: 15px;
+  color: #56636d;
+  font: 10px var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.impact-note {
+  max-width: 510px;
+  margin: 25px 0 0 auto;
+  color: #65717a;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* CAPABILITIES */
+
+.capabilities {
+  padding: 130px 0;
+  background: #202d39;
+}
+
+.cap-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 100px;
+}
+
+.cap-title h2 {
+  margin: 17px 0 25px;
+  font: 600 clamp(52px,7vw,92px)/.93 var(--display);
+  letter-spacing: -.085em;
+}
+
+.cap-title p {
+  max-width: 340px;
+  color: #b5c0c8;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.cap-list { border-top: 1px solid var(--line); }
+
+.cap-row {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 25px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cap-row h3 {
+  margin: 3px 0 0;
+  color: #92a9c4;
+  font: 10px var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.cap-row p {
+  margin: 0;
+  color: #e1e7eb;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* ABOUT */
+
+.about {
+  padding: 130px 0;
+  background: #edf0ef;
+  color: #17212a;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 100px;
+}
+
+.about-title h2 {
+  margin: 16px 0;
+  font: 600 clamp(52px,7vw,92px)/.92 var(--display);
+  letter-spacing: -.085em;
+}
+
+.about-copy p {
+  margin: 0 0 22px;
+  max-width: 680px;
+  color: #4e5b64;
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.about-copy strong { color: #17212a; }
+
+.about-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 48px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(23,33,42,.22);
+}
+
+.about-details h3 {
+  margin: 0 0 10px;
+  color: #6b7780;
+  font: 10px var(--mono);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.about-details p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* EXPERIENCE */
+
+.experience {
+  padding: 90px 0;
+  background: #dce2e3;
+  color: #17212a;
+}
+
+.experience h2 {
+  margin: 15px 0 45px;
+  font: 600 clamp(44px,6vw,75px)/1 var(--display);
+  letter-spacing: -.075em;
+}
+
+.experience-list {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  border-top: 1px solid rgba(23,33,42,.24);
+}
+
+.experience-item { padding: 25px 20px 0 0; }
+
+.experience-item + .experience-item {
+  border-left: 1px solid rgba(23,33,42,.2);
+  padding-left: 22px;
+}
+
+.experience-item h3 {
+  margin: 0 0 9px;
+  font: 600 17px var(--display);
+}
+
+.experience-item p {
+  margin: 0;
+  color: #5b6870;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+  position: relative;
+  padding: 135px 0 35px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 35%,rgba(76,108,150,.25),transparent 40%),
+    #151c25;
+}
+
+.contact::after {
+  content: "HELLO";
+  position: absolute;
+  right: -4%;
+  bottom: 3%;
+  color: rgba(255,255,255,.035);
+  font: 800 clamp(150px,29vw,410px)/.8 var(--display);
+  letter-spacing: -.13em;
+}
+
+.contact-content { position: relative; z-index: 2; }
+
+.contact h2 {
+  margin: 22px 0 28px;
+  font: 600 clamp(65px,10vw,140px)/.88 var(--display);
+  letter-spacing: -.095em;
+}
+
+.contact h2 span { color: #879fbd; }
+
+.contact-description {
+  max-width: 400px;
+  color: #b8c2ca;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.contact-actions a {
+  padding: 15px 23px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 40px;
+  font-size: 11px;
+  transition: background .25s,color .25s;
+}
+
+.contact-actions a.primary {
+  background: #edf0ef;
+  color: #17212a;
+  border-color: #edf0ef;
+}
+
+.contact-actions a:hover {
+  background: #829bb9;
+  color: #17212a;
+  border-color: #829bb9;
+}
+
+.footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 140px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.18);
+  color: #9ba6b0;
+}
+
+/* GENERAL REVEALS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  .container,.hero-content { width: calc(100% - 48px); }
+
+  .intro-grid { grid-template-columns: 1fr; gap: 25px; }
+
+  .chapter {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    padding: 90px 8vw 45px;
+  }
+
+  .chapter-art {
+    min-height: 0;
+    height: 100%;
+    max-height: none;
+  }
+
+  .chapter-copy {
+    padding: 15px 0 0;
+  }
+
+  .chapter-copy .number { margin-bottom: 12px; }
+  .chapter-copy h3 { font-size: 48px; }
+  .chapter-copy .discipline { margin: 10px 0; }
+  .chapter-copy .summary { display: none; }
+  .chapter-copy .chapter-link { margin-top: 10px; }
+
+  .cap-layout,.about-grid { grid-template-columns: 1fr; gap: 55px; }
+  .experience-list { grid-template-columns: 1fr 1fr; row-gap: 35px; }
+  .experience-item:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+
+@media(max-width:600px) {
+  .nav { height: 64px; padding: 0 23px; }
+  .menu { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    padding: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    background: #151c25;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .hero { min-height: 850px; }
+  .hero-content { margin-top: 100px; }
+  .hero-meta { margin-bottom: 42px; }
+  .hero-meta span:last-child { display: none; }
+  .hero h1 { font-size: clamp(61px,15vw,91px); }
+  .hero h1 .offset { margin-left: 7vw; }
+  .hero h1 .last { margin-left: 2vw; }
+  .hero-bottom { display: block; margin-top: 45px; }
+  .discover { margin-top: 23px; }
+  .hero-index { display: none; }
+
+  .introduction,.impact,.capabilities,.about { padding: 90px 0; }
+  .intro-copy { font-size: 32px; }
+
+  .work-intro { padding: 90px 0 45px; }
+  .work-intro-row { display: block; }
+  .work-intro h2 { font-size: 66px; }
+  .work-intro p { margin-top: 25px; }
+
+  .story { height: 500vh; }
+  .story-stage { min-height: 690px; }
+  .chapter {
+    padding: 78px 25px 38px;
+    grid-template-rows: minmax(0,1fr) auto;
+  }
+
+  .chapter-art { min-height: 0; }
+  .chapter-copy h3 { font-size: 43px; }
+  .chapter-copy .discipline { font-size: 9px; }
+  .story-progress { right: 12px; height: 110px; }
+  .story-count { right: 23px; }
+
+  .impact-heading { display: block; }
+  .impact-grid { grid-template-columns: 1fr; }
+  .impact-item { padding: 25px 0; }
+  .impact-item + .impact-item {
+    border-left: 0;
+    border-top: 1px solid rgba(23,33,42,.2);
+    padding-left: 0;
+  }
+
+  .cap-row { grid-template-columns: 1fr; gap: 10px; }
+  .about-details { grid-template-columns: 1fr; }
+
+  .experience-list { grid-template-columns: 1fr; }
+  .experience-item,.experience-item + .experience-item {
+    border-left: 0;
+    border-bottom: 1px solid rgba(23,33,42,.2);
+    padding: 20px 0;
+  }
+
+  .contact { padding: 95px 0 30px; }
+  .contact h2 { font-size: 65px; }
+  .footer { flex-direction: column; margin-top: 95px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
 </head>
 
 <body>
 
-  <nav class="site-nav">
-    <a class="brand" href="#home">NA<span>.</span></a>
+<nav class="nav">
+  <a href="#home" class="logo">NA<span>.</span></a>
+  <button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#work">Selected work</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#about">About</a>
+    <a href="resume.html">Resume / CV</a>
+    <a href="#contact" class="contact-link">Let's talk ↗</a>
+  </div>
+</nav>
 
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<main>
 
-    <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#work">Selected work</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#about">About</a>
-      <a href="resume.html">Resume / CV</a>
-      <a class="nav-contact" href="#contact">Let's talk ↗</a>
+<!-- OPENING -->
+
+<section class="hero" id="home">
+  <div class="hero-orbit"></div>
+  <div class="hero-content">
+    <div class="hero-meta mono">
+      <span>Integrated marketing professional</span>
+      <span>New York City · 2026</span>
     </div>
-  </nav>
 
-  <main>
+    <h1>
+      Ideas with
+      <span class="offset">purpose.</span>
+      <span class="last">Stories that</span>
+      <span class="offset">move.</span>
+    </h1>
 
-    <!-- OPENING -->
+    <div class="hero-bottom">
+      <p class="hero-description">
+        I work where <strong>strategy, creativity, and connection</strong> meet.
+        Developing campaigns, shaping stories, and building meaningful experiences across brands, communities, and platforms.
+      </p>
+      <a href="#work" class="discover">Discover the work <span>↘</span></a>
+    </div>
+  </div>
+  <div class="hero-index mono">Strategy · Content · Creative direction</div>
+  <div class="hero-scroll mono">Scroll to explore ↓</div>
+</section>
 
-    <section class="hero" id="home">
-      <div class="hero-inner">
-        <div class="hero-topline">
-          <span class="eyebrow">Independent perspective. Integrated thinking.</span>
-          <span class="eyebrow availability">New York City · 2026</span>
-        </div>
+<!-- POINT OF VIEW -->
 
-        <h1>
-          <span class="word">Ideas with</span>
-          <span class="line-two"><span class="word">purpose.</span></span>
-          <span class="word">Stories that</span>
-          <span class="line-two"><span class="word">move.</span></span>
-        </h1>
+<section class="introduction">
+  <div class="container intro-grid reveal">
+    <div class="mono">01 / Point of view</div>
+    <div class="intro-copy">
+      Good marketing starts with understanding people.
+      The strongest work connects <em>clear thinking, creative expression, and a reason to matter.</em>
+    </div>
+  </div>
+</section>
 
-        <div class="hero-bottom">
-          <p class="hero-intro">
-            I'm an <strong>Integrated Marketing Professional</strong> working across campaign strategy, content marketing, brand storytelling, and creative direction.
-            I bring ideas together, build meaningful connections, and turn strategy into work that resonates.
-          </p>
+<!-- WORK INTRO -->
 
-          <a class="hero-action" href="#work">
-            Explore selected work <span>↘</span>
-          </a>
-        </div>
-      </div>
+<section class="work-intro" id="work">
+  <div class="container work-intro-row reveal">
+    <div>
+      <div class="mono">02 / Selected work · 2024—2026</div>
+      <h2>Different worlds.<br>One perspective.</h2>
+    </div>
+    <p>
+      Five projects across community, advocacy, civic engagement, and consumer brands.
+      Each with its own audience, challenge, and creative language.
+    </p>
+  </div>
+</section>
 
-      <div class="hero-side-note">Campaign strategy · Content · Creative direction</div>
-      <div class="scroll-cue">Scroll to explore</div>
-    </section>
+<!-- PINNED CINEMATIC PROJECT EXPERIENCE -->
 
-    <!-- POINT OF VIEW -->
+<section class="story" id="project-story" aria-label="Selected projects">
+  <div class="story-stage">
 
-    <section class="statement">
-      <div class="wrap statement-grid reveal">
-        <div class="eyebrow">01 / Point of view</div>
-        <div class="statement-copy">
-          Good marketing begins with understanding people.
-          The strongest work brings together <em>clear thinking, creative expression, and a reason to matter.</em>
-        </div>
-      </div>
-    </section>
+    <div class="story-count mono"><span id="chapter-current">01</span> / 05</div>
+    <div class="story-progress"><div class="story-progress-fill" id="progress-fill"></div></div>
 
-    <!-- SELECTED WORK -->
+    <!-- FURAHA -->
 
-    <section class="work" id="work">
-      <div class="wrap">
-        <div class="work-intro reveal">
-          <div>
-            <div class="eyebrow">02 / Selected work · 2024—2026</div>
-            <h2>Work that<br>means something.</h2>
-          </div>
-          <p>
-            Five different challenges. Five different creative directions.
-            A common thread: connecting ideas with the people they're meant to reach.
-          </p>
-        </div>
-
-        <div class="project-list">
-
-          <!-- FURAHA -->
-
-          <article class="project reveal">
-            <a class="project-art furaha-art" href="projects/furaha-nyc.html" aria-label="Explore Furaha NYC project">
-              <div class="art-inner furaha-word">
-                FURAHA
-                <small>COMMUNITY · CULTURE · CONNECTION</small>
-              </div>
-              <span class="furaha-stamp">NEW YORK CITY / 2026</span>
-            </a>
-
-            <div class="project-info">
-              <span class="project-number">01 / Community & culture</span>
-              <h3>Furaha NYC</h3>
-              <p class="project-type">Content strategy · Event marketing · Partnerships</p>
-              <p class="description">
-                Building a recognizable community presence through social storytelling, event promotion, editorial content, and digital experiences. Connecting people through meaningful experiences and shared interests.
-              </p>
-              <a class="project-link" href="projects/furaha-nyc.html">Explore the project <span>↗</span></a>
-            </div>
-          </article>
-
-          <!-- WE MUST PLANT -->
-
-          <article class="project reveal">
-            <a class="project-art plant-art" href="projects/we-must-plant.html" aria-label="Explore We Must Plant project">
-              <div class="art-inner plant-title">
-                WE MUST
-                <span>PLANT.</span>
-              </div>
-              <span class="plant-caption">LAND · PEOPLE · FOOD SOVEREIGNTY</span>
-            </a>
-
-            <div class="project-info">
-              <span class="project-number">02 / Advocacy & social impact</span>
-              <h3>We Must Plant</h3>
-              <p class="project-type">Brand identity · Copywriting · Fundraising communications</p>
-              <p class="description">
-                Giving a campaign a cohesive visual and verbal identity while communicating the importance of agricultural resilience, food sovereignty, and community-led initiatives in Sudan.
-              </p>
-              <a class="project-link" href="projects/we-must-plant.html">Explore the project <span>↗</span></a>
-            </div>
-          </article>
-
-          <!-- HARLEM 2032 -->
-
-          <article class="project reveal">
-            <a class="project-art harlem-art" href="projects/harlem-2032.html" aria-label="Explore Harlem 2032 project">
-              <div class="art-inner harlem-title">
-                HARLEM
-                <span>VISION · COMMUNITY · FUTURE</span>
-              </div>
-            </a>
-
-            <div class="project-info">
-              <span class="project-number">03 / Civic engagement</span>
-              <h3>Harlem 2032</h3>
-              <p class="project-type">Art direction · Content strategy · Project management</p>
-              <p class="description">
-                Bringing a community-centered initiative to life through research, creative direction, event planning, and communications in collaboration with City College and the Greater Harlem Chamber of Commerce.
-              </p>
-              <a class="project-link" href="projects/harlem-2032.html">Explore the project <span>↗</span></a>
-            </div>
-          </article>
-
-          <!-- RED BULL -->
-
-          <article class="project reveal">
-            <a class="project-art redbull-art" href="projects/red-bull-lead-the-charge.html" aria-label="Explore Red Bull Lead the Charge project">
-              <div class="art-inner redbull-title">
-                RED BULL
-                <span>LEAD THE CHARGE</span>
-              </div>
-              <div class="redbull-circle"></div>
-            </a>
-
-            <div class="project-info">
-              <span class="project-number">04 / Independent campaign</span>
-              <h3>Red Bull</h3>
-              <p class="project-type">Campaign strategy · Audience insights · Creative development</p>
-              <p class="description">
-                An independent integrated marketing campaign exploring audience connection, brand positioning, messaging, and creative execution for a globally recognized brand.
-              </p>
-              <a class="project-link" href="projects/red-bull-lead-the-charge.html">Explore the campaign <span>↗</span></a>
-            </div>
-          </article>
-
-          <!-- PRET -->
-
-          <article class="project reveal">
-            <a class="project-art pret-art" href="projects/pret-a-manger.html" aria-label="Explore Pret A Manger project">
-              <div class="art-inner pret-title">
-                pret
-                <span>A MANGER · EVERYDAY, MADE BETTER</span>
-              </div>
-            </a>
-
-            <div class="project-info">
-              <span class="project-number">05 / Independent campaign</span>
-              <h3>Pret A Manger</h3>
-              <p class="project-type">Consumer research · Media planning · Creative strategy</p>
-              <p class="description">
-                An independent campaign built around consumer insights, audience understanding, budget development, and creative advertising executions.
-              </p>
-              <a class="project-link" href="projects/pret-a-manger.html">Explore the campaign <span>↗</span></a>
-            </div>
-          </article>
-
+    <article class="chapter furaha active" data-chapter="0">
+      <div class="chapter-art">
+        <div class="chapter-art-inner furaha-art-title">
+          FURAHA
+          <small>COMMUNITY · CULTURE · CONNECTION</small>
         </div>
       </div>
-    </section>
-
-    <!-- IMPACT -->
-
-    <section class="impact">
-      <div class="wrap">
-        <div class="impact-heading reveal">
-          <div>
-            <div class="eyebrow">03 / Work in numbers</div>
-            <h2>Creative thinking.<br>Measurable impact.</h2>
-          </div>
-        </div>
-
-        <div class="impact-grid reveal">
-          <div class="impact-stat">
-            <strong>84K+</strong>
-            <span>Content views</span>
-          </div>
-          <div class="impact-stat">
-            <strong>3,100+</strong>
-            <span>Social interactions</span>
-          </div>
-          <div class="impact-stat">
-            <strong>$80K+</strong>
-            <span>Fundraising communications</span>
-          </div>
-        </div>
-
-        <p class="impact-note">
-          Cumulative figures from selected work and campaign contributions. Fundraising reflects campaign communications and collective efforts, not individual funds raised.
+      <div class="chapter-copy">
+        <span class="number mono">01 / Community & culture</span>
+        <h3>Furaha NYC</h3>
+        <p class="discipline">Content strategy · Event marketing · Partnerships</p>
+        <p class="summary">
+          Building a recognizable community presence through social storytelling, editorial content, event promotion, and digital experiences. Creating meaningful connections through shared experiences.
         </p>
+        <a class="chapter-link" href="projects/furaha-nyc.html">Explore Furaha <span>↗</span></a>
       </div>
-    </section>
+    </article>
 
-    <!-- CAPABILITIES -->
+    <!-- WE MUST PLANT -->
 
-    <section class="capabilities" id="capabilities">
-      <div class="wrap capability-layout">
-        <div class="capability-heading reveal">
-          <div class="eyebrow">04 / What I bring</div>
-          <h2>Connecting the dots.</h2>
-          <p>
-            The work is strongest when strategy, creative, and execution move together.
-            My approach brings those disciplines into one connected process.
-          </p>
-        </div>
-
-        <div class="capability-groups reveal">
-          <div class="capability-row">
-            <h3>01 / Strategy</h3>
-            <p>Integrated campaign strategy, audience research, consumer insights, brand positioning, campaign planning, and performance analysis.</p>
-          </div>
-
-          <div class="capability-row">
-            <h3>02 / Creative</h3>
-            <p>Brand development, creative direction, copywriting, visual identity, content development, editorial storytelling, and messaging.</p>
-          </div>
-
-          <div class="capability-row">
-            <h3>03 / Digital</h3>
-            <p>Content marketing, social media strategy, Google Ads, Google Analytics 4, Performance Max, website content, and CMS administration.</p>
-          </div>
-
-          <div class="capability-row">
-            <h3>04 / Experience</h3>
-            <p>Event marketing, partnership development, stakeholder engagement, experiential planning, project coordination, and community engagement.</p>
-          </div>
-
-          <div class="capability-row">
-            <h3>05 / Tools</h3>
-            <p>Google Ads, GA4, Squarespace, Meta Business Suite, Adobe Illustrator, Photoshop, InDesign, Adobe Express, Canva, Microsoft Office, and Notion.</p>
-          </div>
+    <article class="chapter plant" data-chapter="1">
+      <div class="chapter-art">
+        <div class="chapter-art-inner plant-art-title">
+          WE MUST
+          <span>PLANT.</span>
         </div>
       </div>
-    </section>
-
-    <!-- PROFILE -->
-
-    <section class="profile" id="about">
-      <div class="wrap profile-layout">
-        <div class="profile-title reveal">
-          <div class="eyebrow">05 / A little about me</div>
-          <h2>Strategy meets storytelling.</h2>
-        </div>
-
-        <div class="profile-copy reveal">
-          <p>
-            I'm an <strong>Integrated Marketing Professional</strong> with experience across community initiatives, nonprofit communications, independent campaigns, and digital content.
-          </p>
-          <p>
-            My work moves between the analytical and the creative: understanding audiences, finding the right message, developing a visual direction, and bringing campaigns to life across platforms.
-          </p>
-          <p>
-            I'm particularly interested in the relationship between brands, culture, and people, and in creating work that has a clear purpose beyond simply getting attention.
-          </p>
-
-          <div class="profile-details">
-            <div>
-              <h3>Education</h3>
-              <p>City College of New York<br>B.A. Advertising & Public Relations<br>Dean's List · Fall 2025</p>
-            </div>
-            <div>
-              <h3>Certifications</h3>
-              <p>Google Ads Search<br>Google Ads Display<br>Google Analytics 4<br>Google AI-Powered Performance</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-
-    <section class="experience">
-      <div class="wrap">
-        <div class="experience-top reveal">
-          <div>
-            <div class="eyebrow">06 / Across disciplines</div>
-            <h2>Experience in practice.</h2>
-          </div>
-        </div>
-
-        <div class="experience-list reveal">
-          <div class="experience-item">
-            <h3>Furaha NYC</h3>
-            <p>Content Strategist & Event Coordinator<br>2026 — Present</p>
-          </div>
-          <div class="experience-item">
-            <h3>We Must Plant</h3>
-            <p>Copywriter & Art Director<br>2024 — Present</p>
-          </div>
-          <div class="experience-item">
-            <h3>Harlem 2032</h3>
-            <p>Art Director · Content Strategist · Project Manager<br>2023 — 2025</p>
-          </div>
-          <div class="experience-item">
-            <h3>Exit Escape Room</h3>
-            <p>Host & Moderator<br>2021 — Present</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-
-    <section class="contact" id="contact">
-      <div class="wrap contact-content">
-        <div class="eyebrow">07 / Start a conversation</div>
-        <h2>Have something<br><span>in mind?</span></h2>
-        <p class="contact-intro">
-          Interested in working together, discussing an opportunity, or simply connecting? I'd be glad to hear from you.
+      <div class="chapter-copy">
+        <span class="number mono">02 / Advocacy & social impact</span>
+        <h3>We Must Plant</h3>
+        <p class="discipline">Brand identity · Copywriting · Fundraising communications</p>
+        <p class="summary">
+          A cohesive visual and verbal identity for work centered on agricultural resilience, food sovereignty, and community-led initiatives in Sudan.
         </p>
+        <a class="chapter-link" href="projects/we-must-plant.html">Explore We Must Plant <span>↗</span></a>
+      </div>
+    </article>
 
-        <div class="contact-actions">
-          <a class="contact-button primary" href="mailto:abdulkareem.nazir02@gmail.com">Get in touch ↗</a>
-          <a class="contact-button" href="https://www.linkedin.com/in/nazirabdulkareem/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a class="contact-button" href="resume.html">Resume & Full CV ↗</a>
+    <!-- HARLEM 2032 -->
+
+    <article class="chapter harlem" data-chapter="2">
+      <div class="chapter-art">
+        <div class="chapter-art-inner harlem-art-title">
+          HARLEM
+          <small>VISION · COMMUNITY · FUTURE</small>
         </div>
       </div>
+      <div class="chapter-copy">
+        <span class="number mono">03 / Civic engagement</span>
+        <h3>Harlem 2032</h3>
+        <p class="discipline">Art direction · Content strategy · Project management</p>
+        <p class="summary">
+          A community-centered initiative developed through research, creative direction, event planning, and communications with City College and the Greater Harlem Chamber of Commerce.
+        </p>
+        <a class="chapter-link" href="projects/harlem-2032.html">Explore Harlem 2032 <span>↗</span></a>
+      </div>
+    </article>
 
-      <footer class="wrap contact-footer">
-        <span>© 2026 Nazir Abdulkareem</span>
-        <span>Integrated Marketing · New York City</span>
-        <a href="#home">Back to top ↑</a>
-      </footer>
-    </section>
+    <!-- RED BULL -->
 
-  </main>
+    <article class="chapter redbull" data-chapter="3">
+      <div class="chapter-art">
+        <div class="chapter-art-inner redbull-art-title">
+          RED BULL
+          <span>LEAD THE CHARGE</span>
+        </div>
+      </div>
+      <div class="chapter-copy">
+        <span class="number mono">04 / Independent campaign</span>
+        <h3>Red Bull</h3>
+        <p class="discipline">Campaign strategy · Audience insights · Creative development</p>
+        <p class="summary">
+          An independent integrated marketing campaign exploring audience connection, brand positioning, messaging, and creative execution.
+        </p>
+        <a class="chapter-link" href="projects/red-bull-lead-the-charge.html">Explore Red Bull <span>↗</span></a>
+      </div>
+    </article>
 
-  <script>
-    // Reveal elements as they enter the viewport.
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: "0px 0px -35px 0px"
+    <!-- PRET -->
+
+    <article class="chapter pret" data-chapter="4">
+      <div class="chapter-art">
+        <div class="chapter-art-inner pret-art-title">
+          pret
+          <small>A MANGER · EVERYDAY, MADE BETTER</small>
+        </div>
+      </div>
+      <div class="chapter-copy">
+        <span class="number mono">05 / Independent campaign</span>
+        <h3>Pret A Manger</h3>
+        <p class="discipline">Consumer research · Media planning · Creative strategy</p>
+        <p class="summary">
+          An independent campaign built around consumer insights, audience understanding, budget development, and creative advertising executions.
+        </p>
+        <a class="chapter-link" href="projects/pret-a-manger.html">Explore Pret A Manger <span>↗</span></a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<div class="work-end">
+  <div class="mono">The work continues</div>
+  <p>Explore the projects to see the thinking and execution behind each one.</p>
+  <a href="resume.html">View professional experience and full CV ↗</a>
+</div>
+
+<!-- IMPACT -->
+
+<section class="impact">
+  <div class="container">
+    <div class="impact-heading reveal">
+      <div>
+        <div class="mono">03 / Work in numbers</div>
+        <h2>Ideas in action.<br>Impact in numbers.</h2>
+      </div>
+    </div>
+
+    <div class="impact-grid reveal">
+      <div class="impact-item">
+        <strong>84K+</strong>
+        <span>Content views</span>
+      </div>
+      <div class="impact-item">
+        <strong>3,100+</strong>
+        <span>Social interactions</span>
+      </div>
+      <div class="impact-item">
+        <strong>$80K+</strong>
+        <span>Fundraising communications</span>
+      </div>
+    </div>
+
+    <p class="impact-note">
+      Cumulative figures from selected work and campaign contributions. Fundraising reflects campaign communications and collective efforts, not individual funds raised.
+    </p>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+
+<section class="capabilities" id="capabilities">
+  <div class="container cap-layout">
+    <div class="cap-title reveal">
+      <div class="mono">04 / Capabilities</div>
+      <h2>Thinking across disciplines.</h2>
+      <p>
+        A connected approach to marketing: understanding the audience, shaping the message, creating the work, and evaluating its impact.
+      </p>
+    </div>
+
+    <div class="cap-list reveal">
+      <div class="cap-row">
+        <h3>Strategy</h3>
+        <p>Integrated campaign strategy, audience research, consumer insights, brand positioning, campaign planning, performance analytics, and optimization.</p>
+      </div>
+      <div class="cap-row">
+        <h3>Creative</h3>
+        <p>Brand development, creative direction, copywriting, visual identity, editorial storytelling, messaging, and content development.</p>
+      </div>
+      <div class="cap-row">
+        <h3>Digital</h3>
+        <p>Content marketing, social media strategy, Google Ads, GA4, Performance Max, website content, and CMS administration.</p>
+      </div>
+      <div class="cap-row">
+        <h3>Experiential</h3>
+        <p>Event marketing, partnership development, stakeholder engagement, experiential planning, project coordination, and community engagement.</p>
+      </div>
+      <div class="cap-row">
+        <h3>Tools</h3>
+        <p>Google Ads, GA4, Squarespace, Meta Business Suite, Adobe Illustrator, Photoshop, InDesign, Adobe Express, Canva, Microsoft Office, and Notion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-title reveal">
+      <div class="mono">05 / About</div>
+      <h2>Strategy meets storytelling.</h2>
+    </div>
+
+    <div class="about-copy reveal">
+      <p>
+        I'm an <strong>Integrated Marketing Professional</strong> with experience across community initiatives, nonprofit communications, independent campaigns, and digital content.
+      </p>
+      <p>
+        My work moves between the analytical and the creative: understanding audiences, finding the right message, developing a visual direction, and bringing campaigns to life across platforms.
+      </p>
+      <p>
+        I'm interested in the relationship between brands, culture, and people, and in creating work that has a clear purpose beyond simply getting attention.
+      </p>
+
+      <div class="about-details">
+        <div>
+          <h3>Education</h3>
+          <p>City College of New York<br>B.A. Advertising & Public Relations<br>Dean's List · Fall 2025</p>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <p>Google Ads Search<br>Google Ads Display<br>Google Analytics 4<br>Google AI-Powered Performance</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section class="experience">
+  <div class="container">
+    <div class="mono">06 / Experience</div>
+    <h2>Experience in practice.</h2>
+
+    <div class="experience-list">
+      <div class="experience-item">
+        <h3>Furaha NYC</h3>
+        <p>Content Strategist & Event Coordinator<br>2026 — Present</p>
+      </div>
+      <div class="experience-item">
+        <h3>We Must Plant</h3>
+        <p>Copywriter & Art Director<br>2024 — Present</p>
+      </div>
+      <div class="experience-item">
+        <h3>Harlem 2032</h3>
+        <p>Art Director · Content Strategist · Project Manager<br>2023 — 2025</p>
+      </div>
+      <div class="experience-item">
+        <h3>Exit Escape Room</h3>
+        <p>Host & Moderator<br>2021 — Present</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="container contact-content">
+    <div class="mono">07 / Get in touch</div>
+    <h2>Let's make<br><span>something matter.</span></h2>
+    <p class="contact-description">
+      Interested in working together, discussing an opportunity, or simply connecting? I'd be glad to hear from you.
+    </p>
+
+    <div class="contact-actions">
+      <a class="primary" href="mailto:abdulkareem.nazir02@gmail.com">Get in touch ↗</a>
+      <a href="https://www.linkedin.com/in/nazirabdulkareem/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a href="resume.html">Resume & Full CV ↗</a>
+    </div>
+  </div>
+
+  <footer class="container footer mono">
+    <span>© 2026 Nazir Abdulkareem</span>
+    <span>Integrated Marketing · New York City</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+</section>
+
+</main>
+
+<script>
+/* MOBILE NAVIGATION */
+
+const menuButton = document.querySelector(".menu");
+const navLinks = document.querySelector(".nav-links");
+
+menuButton.addEventListener("click", () => {
+  const opened = navLinks.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(opened));
+  menuButton.textContent = opened ? "×" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.textContent = "☰";
+  });
+});
+
+/* GENERAL SECTION REVEALS */
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: .12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  revealObserver.observe(el);
+});
+
+/* SCROLL-CONTROLLED PROJECT STORY */
+
+const story = document.querySelector(".story");
+const chapters = [...document.querySelectorAll(".chapter")];
+const progressFill = document.getElementById("progress-fill");
+const chapterCurrent = document.getElementById("chapter-current");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+let currentChapter = -1;
+let ticking = false;
+
+function updateStory() {
+  if (!story || reduceMotion.matches) return;
+
+  const rect = story.getBoundingClientRect();
+  const total = story.offsetHeight - window.innerHeight;
+
+  if (total <= 0) return;
+
+  const progress = Math.max(0, Math.min(1, -rect.top / total));
+  const chapterIndex = Math.min(
+    chapters.length - 1,
+    Math.floor(progress * chapters.length)
+  );
+
+  if (chapterIndex !== currentChapter) {
+    chapters.forEach((chapter, index) => {
+      chapter.classList.toggle("active", index === chapterIndex);
     });
 
-    document.querySelectorAll(".reveal").forEach((element) => {
-      revealObserver.observe(element);
-    });
+    currentChapter = chapterIndex;
+    chapterCurrent.textContent = String(chapterIndex + 1).padStart(2, "0");
+  }
 
-    // Mobile navigation.
-    const menuButton = document.querySelector(".menu-toggle");
-    const navigation = document.querySelector(".nav-links");
+  progressFill.style.height = `${Math.max(20, progress * 100)}%`;
+}
 
-    menuButton.addEventListener("click", () => {
-      const isOpen = navigation.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.textContent = isOpen ? "×" : "☰";
+function requestStoryUpdate() {
+  if (!ticking) {
+    window.requestAnimationFrame(() => {
+      updateStory();
+      ticking = false;
     });
+    ticking = true;
+  }
+}
 
-    navigation.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navigation.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.textContent = "☰";
-      });
-    });
-  </script>
+if (!reduceMotion.matches) {
+  window.addEventListener("scroll", requestStoryUpdate, { passive: true });
+  window.addEventListener("resize", requestStoryUpdate);
+  updateStory();
+} else {
+  chapters.forEach(chapter => chapter.classList.add("active"));
+  progressFill.style.height = "100%";
+}
+</script>
 
 </body>
 </html>
