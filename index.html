@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111318">
 <title>Nazir Abdulkareem | Integrated Marketing Professional</title>
-<meta name="description" content="Nazir Abdulkareem — Integrated Marketing Professional specializing in campaign strategy, content marketing, brand storytelling and creative direction.">
+<meta name="description" content="Nazir Abdulkareem is an integrated marketing professional working across campaign strategy, content marketing, brand storytelling, creative direction and digital communications.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,7 @@
   --ink: #17191f;
   --muted: #707784;
   --blue: #4263eb;
+  --blue-light: #8098ff;
   --line: rgba(23,25,31,.13);
   --dark: #111318;
   --white: #f7f8fa;
@@ -41,11 +42,8 @@ body {
 
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
-
-.container {
-  width: min(1160px, 88%);
-  margin: auto;
-}
+.container { width: min(1160px, 88%); margin: auto; }
+section { scroll-margin-top: 85px; }
 
 .section-label {
   font-family: "DM Mono", monospace;
@@ -55,8 +53,6 @@ button { font: inherit; }
   color: var(--blue);
   margin-bottom: 22px;
 }
-
-section { scroll-margin-top: 85px; }
 
 /* NAVIGATION */
 
@@ -88,7 +84,7 @@ section { scroll-margin-top: 85px; }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 29px;
+  gap: 25px;
 }
 
 .nav-links a {
@@ -107,7 +103,10 @@ section { scroll-margin-top: 85px; }
   border-radius: 3px;
 }
 
-.nav-links .resume-link:hover { background: var(--blue); color: white; }
+.nav-links .resume-link:hover {
+  background: var(--blue);
+  color: white;
+}
 
 .menu-toggle {
   display: none;
@@ -183,10 +182,10 @@ section { scroll-margin-top: 85px; }
   max-width: 900px;
 }
 
-.hero h1 span { color: #8098ff; }
+.hero h1 span { color: var(--blue-light); }
 
 .hero-copy {
-  max-width: 590px;
+  max-width: 610px;
   margin-top: 30px;
   color: #b9bfcc;
   font-size: 16px;
@@ -239,11 +238,9 @@ section { scroll-margin-top: 85px; }
   text-transform: uppercase;
 }
 
-/* INTRODUCTION / HIGHLIGHTS */
+/* INTRODUCTION */
 
-.introduction {
-  padding: 100px 0 85px;
-}
+.introduction { padding: 100px 0 85px; }
 
 .intro-grid {
   display: grid;
@@ -290,12 +287,9 @@ section { scroll-margin-top: 85px; }
   color: #555c68;
 }
 
-.highlight-item strong {
-  color: var(--ink);
-  font-weight: 700;
-}
+.highlight-item strong { color: var(--ink); }
 
-/* QUICK METRICS */
+/* METRICS */
 
 .metrics {
   display: grid;
@@ -324,9 +318,7 @@ section { scroll-margin-top: 85px; }
 
 /* SELECTED WORK */
 
-.work {
-  padding: 110px 0 125px;
-}
+.work { padding: 110px 0 125px; }
 
 .work-heading {
   display: flex;
@@ -344,7 +336,7 @@ section { scroll-margin-top: 85px; }
 }
 
 .work-heading p {
-  max-width: 300px;
+  max-width: 330px;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.8;
@@ -358,7 +350,7 @@ section { scroll-margin-top: 85px; }
 
 .project-card {
   grid-column: span 2;
-  min-height: 330px;
+  min-height: 340px;
   padding: 29px;
   display: flex;
   flex-direction: column;
@@ -387,6 +379,7 @@ section { scroll-margin-top: 85px; }
   right: -95px;
   bottom: -100px;
   transition: transform .5s;
+  pointer-events: none;
 }
 
 .project-card:hover::after { transform: scale(1.35); }
@@ -396,6 +389,12 @@ section { scroll-margin-top: 85px; }
 .project-card.harlem { background: #262044; color: white; }
 .project-card.redbull { background: #14264b; color: white; }
 .project-card.pret { background: #641d32; color: white; }
+
+.project-number,
+.project-category,
+.project-bottom,
+.project-card h3,
+.project-card p { position: relative; z-index: 1; }
 
 .project-number {
   font-family: "DM Mono", monospace;
@@ -434,6 +433,7 @@ section { scroll-margin-top: 85px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   font-family: "DM Mono", monospace;
   font-size: 9px;
   letter-spacing: .07em;
@@ -445,6 +445,117 @@ section { scroll-margin-top: 85px; }
 }
 
 .project-card:hover .project-arrow { transform: translate(4px,-4px); }
+
+/* INDEPENDENT CAMPAIGN NOTE */
+
+.work-note {
+  margin-top: 28px;
+  padding: 18px 22px;
+  border-left: 3px solid var(--blue);
+  background: #e9ecf3;
+  color: #626b79;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.work-note strong { color: var(--ink); }
+
+/* DIGITAL AND EDITORIAL WORK */
+
+.practice {
+  padding: 100px 0;
+  background: #e9ecf2;
+}
+
+.practice-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 35px;
+  margin-bottom: 45px;
+}
+
+.practice-heading h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(40px, 6vw, 68px);
+  letter-spacing: -.075em;
+  line-height: 1;
+}
+
+.practice-heading p {
+  max-width: 350px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.practice-card {
+  background: white;
+  padding: 35px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(23,25,31,.06);
+  transition: transform .3s, box-shadow .3s;
+}
+
+.practice-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px rgba(20,25,35,.08);
+}
+
+.practice-card .eyebrow-small {
+  color: var(--blue);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.practice-card h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -.06em;
+  margin: 22px 0 14px;
+}
+
+.practice-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+  max-width: 470px;
+}
+
+.practice-card a {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 25px;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(66,99,235,.4);
+  padding-bottom: 4px;
+}
+
+.publication-list {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.publication-list div {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  color: #4f5662;
+  font-size: 12px;
+}
 
 /* ABOUT */
 
@@ -467,7 +578,7 @@ section { scroll-margin-top: 85px; }
   line-height: .98;
 }
 
-.about h2 span { color: #8098ff; }
+.about h2 span { color: var(--blue-light); }
 
 .about-copy p {
   color: #b7bdc9;
@@ -507,9 +618,7 @@ section { scroll-margin-top: 85px; }
 
 /* EXPERIENCE */
 
-.experience {
-  padding: 110px 0;
-}
+.experience { padding: 110px 0; }
 
 .experience h2,
 .education h2 {
@@ -572,6 +681,14 @@ section { scroll-margin-top: 85px; }
   line-height: 1.8;
 }
 
+.education .academic-note {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+}
+
 /* CONTACT */
 
 .contact {
@@ -594,14 +711,28 @@ section { scroll-margin-top: 85px; }
   margin-top: 25px;
 }
 
+.contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 30px;
+}
+
 .contact-link {
   display: inline-block;
   background: white;
   color: var(--blue);
   padding: 15px 22px;
-  margin-top: 30px;
   font-size: 11px;
   font-weight: 700;
+}
+
+.contact-email {
+  color: white;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.6);
+  padding-bottom: 5px;
 }
 
 footer {
@@ -636,7 +767,11 @@ footer a { color: white; }
 
 @media (max-width: 850px) {
   .intro-grid { grid-template-columns: 1fr; gap: 40px; }
-  .highlight-panel { border-left: 0; border-top: 1px solid var(--line); padding: 25px 0 0; }
+  .highlight-panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 25px 0 0;
+  }
   .project-card { grid-column: span 3; }
   .project-card:nth-child(4) { grid-column: 1 / span 3; }
   .project-card:nth-child(5) { grid-column: 4 / span 3; }
@@ -646,6 +781,7 @@ footer a { color: white; }
 @media (max-width: 620px) {
   .nav-inner { height: 66px; }
   .menu-toggle { display: block; }
+
   .nav-links {
     display: none;
     position: absolute;
@@ -659,6 +795,7 @@ footer a { color: white; }
     align-items: flex-start;
     gap: 20px;
   }
+
   .nav-links.open { display: flex; }
   .nav-links .resume-link { padding: 9px 14px; }
   .hero { min-height: 620px; }
@@ -669,8 +806,10 @@ footer a { color: white; }
   .metrics { grid-template-columns: 1fr; gap: 24px; }
   .metric { text-align: left; }
   .work { padding: 80px 0; }
-  .work-heading { display: block; }
-  .work-heading p { margin-top: 20px; }
+  .work-heading,
+  .practice-heading { display: block; }
+  .work-heading p,
+  .practice-heading p { margin-top: 20px; }
   .project-grid { grid-template-columns: 1fr; }
   .project-card,
   .project-card:nth-child(4),
@@ -678,6 +817,9 @@ footer a { color: white; }
     grid-column: auto;
     min-height: 290px;
   }
+  .practice { padding: 75px 0; }
+  .practice-grid { grid-template-columns: 1fr; }
+  .practice-card { padding: 28px; }
   .about { padding: 80px 0; }
   .experience { padding: 80px 0; }
   .experience-row { grid-template-columns: 1fr; gap: 8px; }
@@ -704,10 +846,11 @@ footer a { color: white; }
   <div class="nav-inner">
     <a class="logo" href="#top" aria-label="Nazir Abdulkareem home">NA.</a>
 
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation" onclick="toggleMenu()">☰</button>
 
     <nav class="nav-links" id="navigation" aria-label="Main navigation">
       <a href="#work" onclick="closeMenu()">Work</a>
+      <a href="#practice" onclick="closeMenu()">Digital &amp; Editorial</a>
       <a href="#about" onclick="closeMenu()">About</a>
       <a href="#experience" onclick="closeMenu()">Experience</a>
       <a href="resume.html" class="resume-link">Resume ↗</a>
@@ -727,7 +870,8 @@ footer a { color: white; }
       <p class="hero-copy">
         I bring strategy, creativity, and storytelling together to develop
         meaningful brand experiences, campaigns, and communications that
-        connect with people.
+        connect with people. My work moves between creative development,
+        digital content, and community-centered initiatives.
       </p>
 
       <div class="hero-actions">
@@ -750,16 +894,18 @@ footer a { color: white; }
         <p class="intro-copy">
           I'm an integrated marketing professional working across campaign
           strategy, content marketing, brand storytelling, and creative
-          development. My experience spans community initiatives,
-          communications, and conceptual brand campaigns.
+          development. My experience spans nonprofit communications,
+          community initiatives, digital platforms, and independent
+          brand campaigns.
         </p>
       </div>
 
       <div class="highlight-panel reveal">
         <h3>Areas of focus</h3>
-        <div class="highlight-item"><strong>Campaigns</strong> — Strategy and execution</div>
+        <div class="highlight-item"><strong>Campaigns</strong> — Strategy, planning and execution</div>
         <div class="highlight-item"><strong>Content</strong> — Editorial and digital storytelling</div>
         <div class="highlight-item"><strong>Creative</strong> — Brand development and art direction</div>
+        <div class="highlight-item"><strong>Digital</strong> — Website content and communications</div>
         <div class="highlight-item"><strong>Engagement</strong> — Audience and community connection</div>
       </div>
     </div>
@@ -789,7 +935,8 @@ footer a { color: white; }
         </div>
         <p>
           A selection of projects spanning integrated marketing,
-          brand development, creative strategy, and community engagement.
+          brand development, creative strategy, fundraising
+          communications, and community engagement.
         </p>
       </div>
 
@@ -800,7 +947,7 @@ footer a { color: white; }
           <div>
             <div class="project-category">Community · Content · Events</div>
             <h3>Furaha NYC</h3>
-            <p>Integrated content, event marketing, and digital storytelling for a community collective.</p>
+            <p>Integrated content, event marketing, editorial communications, and digital storytelling for a community collective.</p>
           </div>
           <div class="project-bottom">
             <span>84K+ VIEWS · 3,100+ INTERACTIONS</span>
@@ -813,10 +960,10 @@ footer a { color: white; }
           <div>
             <div class="project-category">Brand Identity · Fundraising · Communications</div>
             <h3>We Must Plant / Hope For Sudan</h3>
-            <p>Visual identity, campaign copywriting, and fundraising communications supporting initiatives in Sudan.</p>
+            <p>Visual identity, campaign copywriting, and fundraising communications supporting agricultural and community initiatives in Sudan.</p>
           </div>
           <div class="project-bottom">
-            <span>$80,100+ RAISED</span>
+            <span>$80,100+ FUNDRAISING TOTAL</span>
             <span class="project-arrow">↗</span>
           </div>
         </a>
@@ -826,7 +973,7 @@ footer a { color: white; }
           <div>
             <div class="project-category">Creative Direction · Events · Project Management</div>
             <h3>Harlem 2032</h3>
-            <p>Creative development and community engagement in collaboration with CCNY and Harlem partners.</p>
+            <p>Creative development and community engagement in collaboration with City College and Harlem partners.</p>
           </div>
           <div class="project-bottom">
             <span>53 ATTENDEES · 281 NEW FOLLOWERS</span>
@@ -837,9 +984,9 @@ footer a { color: white; }
         <a class="project-card redbull reveal" href="projects/red-bull-lead-the-charge.html">
           <div class="project-number">PROJECT 04</div>
           <div>
-            <div class="project-category">Conceptual Campaign · Art Direction</div>
+            <div class="project-category">Independent Campaign · Art Direction</div>
             <h3>Red Bull: Lead the Charge</h3>
-            <p>A campaign concept exploring performance, ambition, and the everyday drive to achieve.</p>
+            <p>An independent campaign concept exploring performance, ambition, and the everyday drive to achieve.</p>
           </div>
           <div class="project-bottom">
             <span>CAMPAIGN STRATEGY · CREATIVE</span>
@@ -850,15 +997,75 @@ footer a { color: white; }
         <a class="project-card pret reveal" href="projects/pret-a-manger.html">
           <div class="project-number">PROJECT 05</div>
           <div>
-            <div class="project-category">Conceptual Campaign · Brand Strategy</div>
+            <div class="project-category">Independent Campaign · Brand Strategy</div>
             <h3>Pret Perks</h3>
-            <p>A proposed integrated campaign designed to strengthen customer loyalty and bring the rewards experience to life.</p>
+            <p>An independently developed integrated campaign concept designed to strengthen customer loyalty and bring the rewards experience to life.</p>
           </div>
           <div class="project-bottom">
             <span>MEDIA PLANNING · BRAND STORYTELLING</span>
             <span class="project-arrow">↗</span>
           </div>
         </a>
+
+      </div>
+
+      <div class="work-note reveal">
+        <strong>A note on the work:</strong> Furaha NYC, We Must Plant / Hope For Sudan,
+        and Harlem 2032 represent organizational and community-based work.
+        Red Bull and Pret Perks are independently developed campaign concepts,
+        presented as examples of strategic and creative development.
+      </div>
+    </div>
+  </section>
+
+  <section class="practice" id="practice">
+    <div class="container">
+      <div class="practice-heading reveal">
+        <div>
+          <div class="section-label">03 / Beyond the campaigns</div>
+          <h2>Digital presence.<br>Editorial voice.</h2>
+        </div>
+        <p>
+          Marketing extends beyond individual campaigns. I also work across
+          website content, digital presentation, and written communications
+          that help organizations express who they are.
+        </p>
+      </div>
+
+      <div class="practice-grid">
+
+        <article class="practice-card reveal">
+          <div>
+            <div class="eyebrow-small">Website &amp; digital communications</div>
+            <h3>Building the digital experience.</h3>
+            <p>
+              Website administration and content updates for Furaha NYC,
+              supporting the presentation of organizational information,
+              events, and digital communications. Also developed website
+              structure and content presentation for BoroBase, highlighting
+              artists, events, and organizational identity.
+            </p>
+          </div>
+          <a href="https://www.furahanyc.com/" target="_blank" rel="noopener">Visit Furaha NYC ↗</a>
+        </article>
+
+        <article class="practice-card reveal">
+          <div>
+            <div class="eyebrow-small">Editorial &amp; writing</div>
+            <h3>Ideas shaped through writing.</h3>
+            <p>
+              Editorial contributions for Furaha NYC, using written
+              storytelling to explore community, personal growth,
+              and meaningful connection.
+            </p>
+            <div class="publication-list">
+              <div>Why Reading Still Matters</div>
+              <div>The Use of You</div>
+              <div>Get Up and Go Outside</div>
+            </div>
+          </div>
+          <a href="https://www.furahanyc.com/" target="_blank" rel="noopener">Explore Furaha NYC ↗</a>
+        </article>
 
       </div>
     </div>
@@ -868,7 +1075,7 @@ footer a { color: white; }
     <div class="container">
       <div class="about-grid">
         <div class="reveal">
-          <div class="section-label">03 / About</div>
+          <div class="section-label">04 / About</div>
           <h2>Strategy with a <span>human</span> perspective.</h2>
         </div>
 
@@ -883,7 +1090,7 @@ footer a { color: white; }
             Through nonprofit initiatives, community organizations,
             and creative projects, I've developed experience in brand
             development, content marketing, campaign execution, event
-            coordination, and performance analysis.
+            coordination, website content, and performance analysis.
           </p>
           <p>
             I approach marketing with an appreciation for both the
@@ -908,7 +1115,9 @@ footer a { color: white; }
           <span>Performance Analytics</span>
           <span>Event Marketing</span>
           <span>Campaign Optimization</span>
+          <span>Website Content</span>
           <span>Project Management</span>
+          <span>Partnership Development</span>
         </div>
       </div>
     </div>
@@ -916,30 +1125,45 @@ footer a { color: white; }
 
   <section class="experience" id="experience">
     <div class="container">
-      <div class="section-label reveal">04 / Professional experience</div>
+      <div class="section-label reveal">05 / Professional experience</div>
       <h2 class="reveal">Experience &amp;<br>collaboration.</h2>
 
       <div class="experience-row reveal">
         <strong>Furaha NYC</strong>
-        <p>Content Strategist &amp; Event Coordinator<br>Integrated content, event marketing, editorial communications, and digital storytelling.</p>
+        <p>
+          Content Strategist &amp; Event Coordinator<br>
+          Integrated content, event marketing, editorial communications,
+          website administration, and digital storytelling.
+        </p>
         <small>JAN 2026 – PRESENT</small>
       </div>
 
       <div class="experience-row reveal">
         <strong>We Must Plant / Hope For Sudan</strong>
-        <p>Copywriter &amp; Art Director<br>Brand identity, fundraising communications, campaign copywriting, and creative development.</p>
+        <p>
+          Copywriter &amp; Art Director<br>
+          Brand identity, fundraising communications, campaign copywriting,
+          and creative development.
+        </p>
         <small>AUG 2024 – PRESENT</small>
       </div>
 
       <div class="experience-row reveal">
         <strong>Harlem 2032</strong>
-        <p>Art Director · Content Strategist · Project Manager<br>Creative development, event communications, and project coordination.</p>
+        <p>
+          Art Director · Content Strategist · Project Manager<br>
+          Creative development, event communications, and project coordination.
+        </p>
         <small>AUG 2023 – JAN 2025</small>
       </div>
 
       <div class="experience-row reveal">
         <strong>Exit Escape Room NYC</strong>
-        <p>Host &amp; Moderator<br>Guest experience, reservations, operations, and staff mentoring.</p>
+        <p>
+          Host &amp; Moderator<br>
+          Guest experience, reservations, operations, staff mentoring,
+          and day-to-day coordination.
+        </p>
         <small>MAY 2021 – PRESENT</small>
       </div>
     </div>
@@ -948,18 +1172,18 @@ footer a { color: white; }
   <section class="education" id="education">
     <div class="container education-grid">
       <div class="reveal">
-        <div class="section-label">05 / Education</div>
+        <div class="section-label">06 / Education</div>
         <h3>City College of New York</h3>
         <p>
           Bachelor of Arts<br>
           Advertising &amp; Public Relations<br>
-          Conferred June 2026<br>
-          Dean's List, Fall 2025 · 4.0 Term GPA
+          Conferred June 2026
         </p>
+        <span class="academic-note">Dean's List · Fall 2025 · 4.0 Term GPA</span>
       </div>
 
       <div class="reveal">
-        <div class="section-label">Certifications</div>
+        <div class="section-label">Professional development</div>
         <h3>Google Certifications</h3>
         <p>
           Google Ads Search<br>
@@ -968,16 +1192,23 @@ footer a { color: white; }
           Google AI-Powered Performance<br>
           2026
         </p>
+        <a class="academic-note" href="resume.html">View resume and qualifications ↗</a>
       </div>
     </div>
   </section>
 
   <section class="contact" id="contact">
     <div class="container reveal">
-      <div class="section-label" style="color:#dce3ff;">06 / Get in touch</div>
+      <div class="section-label" style="color:#dce3ff;">07 / Get in touch</div>
       <h2>Let's make something meaningful.</h2>
-      <p>Interested in connecting, discussing opportunities, or learning more about my work?</p>
-      <a class="contact-link" href="https://www.linkedin.com/in/nazirabdulkareem/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+      <p>
+        Interested in connecting, discussing opportunities,
+        or learning more about my work?
+      </p>
+      <div class="contact-actions">
+        <a class="contact-link" href="https://www.linkedin.com/in/nazirabdulkareem/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+        <a class="contact-email" href="mailto:abdulkareem.nazir02@gmail.com">Send an email ↗</a>
+      </div>
     </div>
   </section>
 
@@ -996,30 +1227,40 @@ function toggleMenu() {
   const nav = document.getElementById("navigation");
   const button = document.querySelector(".menu-toggle");
   const isOpen = nav.classList.toggle("open");
+
   button.setAttribute("aria-expanded", isOpen);
+  button.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
   button.textContent = isOpen ? "×" : "☰";
 }
 
 function closeMenu() {
   const nav = document.getElementById("navigation");
   const button = document.querySelector(".menu-toggle");
+
   nav.classList.remove("open");
   button.setAttribute("aria-expanded", "false");
+  button.setAttribute("aria-label", "Open navigation");
   button.textContent = "☰";
 }
 
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
 
-document.querySelectorAll(".reveal").forEach(element => {
-  revealObserver.observe(element);
-});
+  document.querySelectorAll(".reveal").forEach(element => {
+    revealObserver.observe(element);
+  });
+} else {
+  document.querySelectorAll(".reveal").forEach(element => {
+    element.classList.add("visible");
+  });
+}
 </script>
 
 </body>
