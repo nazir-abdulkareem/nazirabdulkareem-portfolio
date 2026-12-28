@@ -2,1463 +2,877 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#e9edf1">
-  <meta name="description" content="Nazir Abdulkareem is an Integrated Marketing Professional working across campaign strategy, content marketing, brand storytelling and creative direction.">
-  <title>Nazir Abdulkareem | Integrated Marketing Professional</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --paper: #e9edf1;
-      --white: #f7f8fa;
-      --ink: #202a37;
-      --muted: #687586;
-      --blue: #466b94;
-      --blue-light: #b9cbdc;
-      --navy: #26384d;
-      --burgundy: #793d4d;
-      --line: rgba(32,42,55,.17);
-      --mono: "DM Mono", monospace;
-      --sans: "DM Sans", sans-serif;
-      --display: "Manrope", sans-serif;
-      --serif: "Playfair Display", serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    button { font: inherit; }
-
-    ::selection {
-      background: var(--blue);
-      color: white;
-    }
-
-    .mono {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    .site-nav {
-      height: 76px;
-      padding: 0 6.2%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(233,237,241,.93);
-      backdrop-filter: blur(16px);
-    }
-
-    .brand {
-      font-family: var(--display);
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -.06em;
-    }
-
-    .brand span { color: var(--blue); }
-
-    .nav-links {
-      display: flex;
-      gap: 34px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      font-size: 11px;
-      font-weight: 600;
-      color: #526071;
-      transition: color .2s ease;
-    }
-
-    .nav-links a:hover { color: var(--blue); }
-
-    .nav-contact {
-      border: 1px solid var(--ink);
-      padding: 11px 17px;
-      border-radius: 30px;
-    }
-
-    .menu-toggle {
-      display: none;
-      border: 0;
-      background: none;
-      color: var(--ink);
-      font-size: 23px;
-      cursor: pointer;
-    }
-
-    /* HERO */
-
-    .hero {
-      min-height: 690px;
-      padding: 105px 9% 85px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1320px;
-      margin: auto;
-    }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      color: var(--muted);
-      margin-bottom: 32px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 34px;
-      height: 1px;
-      background: var(--blue);
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(68px, 10vw, 142px);
-      line-height: .91;
-      letter-spacing: -.09em;
-      max-width: 1000px;
-    }
-
-    .hero h1 .second-line {
-      display: block;
-      padding-left: 12%;
-      color: var(--blue);
-    }
-
-    .hero-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-top: 52px;
-      gap: 35px;
-    }
-
-    .hero-description {
-      max-width: 410px;
-      font-size: 15px;
-      line-height: 1.85;
-      color: #596777;
-    }
-
-    .hero-description strong { color: var(--ink); }
-
-    .hero-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 12px;
-      font-weight: 700;
-      border-bottom: 1px solid var(--blue);
-      padding-bottom: 9px;
-      white-space: nowrap;
-    }
-
-    .hero-link span {
-      font-size: 20px;
-      color: var(--blue);
-      transition: transform .2s;
-    }
-
-    .hero-link:hover span { transform: translate(4px,-4px); }
-
-    .hero-orbit {
-      position: absolute;
-      right: 8%;
-      top: 105px;
-      width: 245px;
-      height: 245px;
-      border: 1px solid rgba(70,107,148,.25);
-      border-radius: 50%;
-      z-index: 1;
-    }
-
-    .hero-orbit::before,
-    .hero-orbit::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(70,107,148,.25);
-      border-radius: 50%;
-    }
-
-    .hero-orbit::before {
-      inset: 26px -22px -22px 26px;
-    }
-
-    .hero-orbit::after {
-      inset: 55px;
-      background: rgba(70,107,148,.06);
-    }
-
-    .orbit-dot {
-      position: absolute;
-      top: 24px;
-      right: 35px;
-      width: 13px;
-      height: 13px;
-      background: var(--burgundy);
-      border-radius: 50%;
-      z-index: 2;
-    }
-
-    .hero-index {
-      position: absolute;
-      right: 7%;
-      bottom: 68px;
-      color: #8a96a4;
-      writing-mode: vertical-rl;
-    }
-
-    /* RUNNING TYPE */
-
-    .marquee {
-      background: var(--navy);
-      color: #f1f4f7;
-      overflow: hidden;
-      padding: 17px 0;
-      white-space: nowrap;
-    }
-
-    .marquee-track {
-      display: inline-flex;
-      align-items: center;
-      gap: 35px;
-      animation: marquee 32s linear infinite;
-    }
-
-    .marquee span {
-      font-family: var(--display);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .marquee .separator {
-      color: #9eb4cb;
-      font-size: 18px;
-    }
-
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    /* SECTION INTRO */
-
-    .section-shell {
-      max-width: 1380px;
-      margin: auto;
-      padding-left: 8%;
-      padding-right: 8%;
-    }
-
-    .section-kicker {
-      display: flex;
-      gap: 15px;
-      align-items: center;
-      color: var(--blue);
-      margin-bottom: 24px;
-    }
-
-    .section-kicker span:last-child { color: var(--muted); }
-
-    .section-heading {
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: clamp(38px, 5.5vw, 70px);
-      line-height: 1.05;
-      letter-spacing: -.065em;
-      margin: 0;
-    }
-
-    .section-heading em {
-      color: var(--blue);
-      font-family: var(--serif);
-      font-weight: 600;
-    }
-
-    /* SELECTED WORK */
-
-    .work-section {
-      padding-top: 125px;
-      padding-bottom: 135px;
-    }
-
-    .work-intro {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 35px;
-      margin-bottom: 75px;
-    }
-
-    .work-intro p {
-      max-width: 285px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-      margin: 0 0 5px;
-    }
-
-    .project {
-      position: relative;
-      display: block;
-      margin-bottom: 120px;
-      transition: transform .35s ease;
-    }
-
-    .project:last-child { margin-bottom: 0; }
-
-    .project:hover { transform: translateY(-5px); }
-
-    .project-visual {
-      position: relative;
-      overflow: hidden;
-      min-height: 440px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      isolation: isolate;
-    }
-
-    .project-visual::after {
-      content: "EXPLORE PROJECT ↗";
-      position: absolute;
-      bottom: 25px;
-      right: 28px;
-      color: white;
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: .13em;
-      opacity: .8;
-      z-index: 5;
-    }
-
-    .project-art {
-      position: relative;
-      width: 100%;
-      min-height: 440px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .project-type {
-      position: relative;
-      z-index: 2;
-      font-family: var(--display);
-      font-weight: 800;
-      line-height: .85;
-      letter-spacing: -.09em;
-      text-align: center;
-    }
-
-    .project-type small {
-      display: block;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: .2em;
-      font-weight: 400;
-      margin-top: 25px;
-      line-height: 1.5;
-    }
-
-    .project-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding-top: 21px;
-      border-top: 1px solid var(--line);
-      gap: 20px;
-    }
-
-    .project-meta h3 {
-      margin: 0;
-      font-family: var(--display);
-      font-size: clamp(22px, 3vw, 34px);
-      letter-spacing: -.055em;
-    }
-
-    .project-meta p {
-      color: var(--muted);
-      font-size: 12px;
-      margin: 7px 0 0;
-    }
-
-    .project-number {
-      color: var(--muted);
-      padding-top: 7px;
-    }
-
-    /* FURAHA */
-
-    .project-furaha {
-      width: 88%;
-      margin-left: auto;
-    }
-
-    .project-furaha .project-visual {
-      background: #304b61;
-      color: white;
-      min-height: 510px;
-      clip-path: polygon(7% 0,100% 0,100% 87%,92% 100%,0 100%,0 13%);
-    }
-
-    .furaha-art {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-    }
-
-    .furaha-circle {
-      position: absolute;
-      width: 440px;
-      height: 440px;
-      border: 1px solid rgba(255,255,255,.4);
-      border-radius: 50%;
-      right: 10%;
-      top: 5%;
-    }
-
-    .furaha-circle::before,
-    .furaha-circle::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(255,255,255,.3);
-      border-radius: 50%;
-    }
-
-    .furaha-circle::before { inset: 45px; }
-    .furaha-circle::after { inset: 100px; }
-
-    .furaha-block {
-      position: absolute;
-      width: 170px;
-      height: 230px;
-      background: #8fa9b5;
-      opacity: .85;
-      transform: rotate(22deg);
-      left: 13%;
-      bottom: -35px;
-    }
-
-    .furaha-word {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(75px, 13vw, 175px);
-      letter-spacing: -.08em;
-      position: relative;
-      z-index: 2;
-      transform: translate(-2%, -5%);
-    }
-
-    .furaha-caption {
-      position: absolute;
-      top: 12%;
-      left: 10%;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: .2em;
-    }
-
-    .project-furaha .project-meta { width: 88%; margin-left: auto; }
-
-    /* WE MUST PLANT */
-
-    .project-plant {
-      width: 91%;
-      margin-right: auto;
-    }
-
-    .project-plant .project-visual {
-      background: #485e53;
-      color: #f1f1e9;
-      min-height: 475px;
-      clip-path: polygon(0 0,90% 0,100% 13%,100% 100%,0 100%);
-    }
-
-    .plant-art {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-    }
-
-    .plant-ring {
-      position: absolute;
-      border: 1px solid rgba(235,240,224,.45);
-      width: 460px;
-      height: 460px;
-      border-radius: 50%;
-      left: 13%;
-      top: -15%;
-    }
-
-    .plant-ring::before {
-      content: "";
-      position: absolute;
-      inset: 35px;
-      border: 1px solid rgba(235,240,224,.4);
-      border-radius: 50%;
-    }
-
-    .plant-leaf {
-      position: absolute;
-      width: 110px;
-      height: 270px;
-      background: #a9b9a0;
-      border-radius: 100% 0 100% 0;
-      transform: rotate(36deg);
-      right: 16%;
-      top: 13%;
-      opacity: .85;
-    }
-
-    .plant-word {
-      position: relative;
-      z-index: 2;
-      font-family: var(--serif);
-      font-size: clamp(60px, 10vw, 130px);
-      line-height: .85;
-      letter-spacing: -.07em;
-      text-align: center;
-    }
-
-    .plant-word span {
-      display: block;
-      padding-left: 100px;
-      font-style: italic;
-    }
-
-    .plant-caption {
-      position: absolute;
-      bottom: 13%;
-      left: 9%;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: .18em;
-    }
-
-    .project-plant .project-meta { width: 91%; }
-
-    /* HARLEM */
-
-    .project-harlem {
-      width: 83%;
-      margin-left: 11%;
-    }
-
-    .project-harlem .project-visual {
-      min-height: 400px;
-      background: #8a5260;
-      color: #f5f0ef;
-      clip-path: polygon(0 0,100% 7%,96% 100%,5% 94%);
-    }
-
-    .harlem-type {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(65px, 11vw, 140px);
-      letter-spacing: -.11em;
-      line-height: .8;
-      text-align: center;
-      transform: rotate(-5deg);
-    }
-
-    .harlem-type span {
-      display: block;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: .55em;
-      letter-spacing: -.06em;
-      text-align: right;
-      padding-right: 8%;
-    }
-
-    /* INDEPENDENT WORK */
-
-    .independent-section {
-      background: var(--navy);
-      color: #f1f3f5;
-      padding: 120px 8% 130px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .independent-section::before {
-      content: "IDEAS";
-      position: absolute;
-      font-family: var(--display);
-      font-size: 30vw;
-      font-weight: 800;
-      letter-spacing: -.12em;
-      color: rgba(255,255,255,.025);
-      top: 0;
-      right: -5%;
-      pointer-events: none;
-    }
-
-    .independent-inner {
-      max-width: 1250px;
-      margin: auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .independent-section .section-kicker { color: #a8c0d8; }
-    .independent-section .section-kicker span:last-child { color: #a6b2bf; }
-
-    .independent-section .section-heading em { color: #a8c0d8; }
-
-    .independent-intro {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 35px;
-      margin-bottom: 70px;
-    }
-
-    .independent-intro p {
-      max-width: 320px;
-      color: #b8c3ce;
-      font-size: 13px;
-      line-height: 1.85;
-    }
-
-    .independent-list {
-      border-top: 1px solid rgba(255,255,255,.22);
-    }
-
-    .independent-item {
-      display: grid;
-      grid-template-columns: 75px 1fr 180px 35px;
-      align-items: center;
-      gap: 20px;
-      padding: 31px 0;
-      border-bottom: 1px solid rgba(255,255,255,.22);
-      transition: padding .25s ease;
-    }
-
-    .independent-item:hover { padding-left: 15px; }
-
-    .independent-item .number {
-      color: #9cacc0;
-      font-family: var(--mono);
-      font-size: 10px;
-    }
-
-    .independent-item h3 {
-      margin: 0;
-      font-family: var(--display);
-      font-size: clamp(24px, 4vw, 43px);
-      letter-spacing: -.06em;
-    }
-
-    .independent-item p {
-      color: #b8c3ce;
-      font-size: 11px;
-      line-height: 1.6;
-    }
-
-    .independent-item .arrow {
-      font-size: 23px;
-      color: #a8c0d8;
-      transition: transform .2s;
-    }
-
-    .independent-item:hover .arrow { transform: translate(4px,-4px); }
-
-    /* APPROACH */
-
-    .approach-section {
-      padding-top: 135px;
-      padding-bottom: 140px;
-      position: relative;
-    }
-
-    .approach-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10%;
-      align-items: start;
-    }
-
-    .approach-statement {
-      font-family: var(--serif);
-      font-size: clamp(32px, 5vw, 60px);
-      line-height: 1.16;
-      letter-spacing: -.045em;
-      margin: 0;
-    }
-
-    .approach-statement em { color: var(--blue); }
-
-    .approach-copy {
-      padding-top: 10px;
-      color: #5f6d7d;
-      font-size: 14px;
-      line-height: 1.95;
-    }
-
-    .approach-copy p:first-child { margin-top: 0; }
-    .approach-copy strong { color: var(--ink); }
-
-    .capability-line {
-      margin-top: 45px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 23px;
-    }
-
-    .capability-line span {
-      font-family: var(--mono);
-      text-transform: uppercase;
-      font-size: 9px;
-      letter-spacing: .1em;
-      color: #657486;
-    }
-
-    /* EXPERIENCE */
-
-    .experience-section {
-      background: #dce3e9;
-      padding: 105px 8%;
-    }
-
-    .experience-inner {
-      max-width: 1250px;
-      margin: auto;
-    }
-
-    .experience-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 50px;
-      gap: 30px;
-    }
-
-    .experience-header p {
-      max-width: 260px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    .experience-list {
-      border-top: 1px solid rgba(32,42,55,.2);
-    }
-
-    .experience-row {
-      display: grid;
-      grid-template-columns: 190px 1fr 180px;
-      gap: 25px;
-      align-items: center;
-      padding: 24px 0;
-      border-bottom: 1px solid rgba(32,42,55,.2);
-    }
-
-    .experience-row .date {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    .experience-row h3 {
-      font-family: var(--display);
-      font-size: 20px;
-      letter-spacing: -.04em;
-      margin: 0 0 5px;
-    }
-
-    .experience-row p {
-      font-size: 11px;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .experience-row .type {
-      font-family: var(--mono);
-      font-size: 9px;
-      color: var(--blue);
-      text-align: right;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-
-    /* EDUCATION */
-
-    .education-section {
-      padding-top: 85px;
-      padding-bottom: 100px;
-    }
-
-    .education-layout {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 45px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 45px;
-    }
-
-    .education-layout h3 {
-      font-family: var(--display);
-      font-size: 27px;
-      letter-spacing: -.05em;
-      margin: 0 0 9px;
-    }
-
-    .education-layout p {
-      color: var(--muted);
-      font-size: 12px;
-      margin: 0;
-      line-height: 1.8;
-    }
-
-    .education-year {
-      font-family: var(--serif);
-      font-size: 62px;
-      color: var(--blue);
-      white-space: nowrap;
-    }
-
-    .credentials {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 28px;
-    }
-
-    .credential {
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      padding: 10px 15px;
-      color: #596777;
-      font-size: 10px;
-    }
-
-    /* CONTACT */
-
-    .contact-section {
-      background: #31485f;
-      color: #f4f6f8;
-      padding: 115px 8% 85px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .contact-inner {
-      max-width: 1250px;
-      margin: auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    .contact-section .section-kicker { color: #b7c8d8; }
-    .contact-section .section-kicker span:last-child { color: #c2ccd6; }
-
-    .contact-title {
-      font-family: var(--display);
-      font-size: clamp(58px, 10vw, 125px);
-      font-weight: 800;
-      letter-spacing: -.09em;
-      line-height: .9;
-      margin: 0;
-    }
-
-    .contact-title em {
-      font-family: var(--serif);
-      font-weight: 600;
-      color: #b7c8d8;
-    }
-
-    .contact-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 35px;
-      margin-top: 60px;
-      padding-top: 28px;
-      border-top: 1px solid rgba(255,255,255,.25);
-    }
-
-    .contact-bottom p {
-      color: #d0d9e1;
-      font-size: 13px;
-      line-height: 1.8;
-      max-width: 300px;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 25px;
-    }
-
-    .contact-links a {
-      font-size: 12px;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(255,255,255,.55);
-      padding-bottom: 7px;
-    }
-
-    .footer {
-      padding: 20px 8%;
-      background: #26384d;
-      color: #aab8c6;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    /* REVEAL */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 800px) {
-      .site-nav { padding: 0 6%; }
-      .menu-toggle { display: block; }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        right: 0;
-        background: var(--paper);
-        padding: 25px 6% 30px;
-        border-bottom: 1px solid var(--line);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 22px;
-      }
-
-      .nav-links.open { display: flex; }
-
-      .hero {
-        min-height: 620px;
-        padding: 100px 7% 75px;
-      }
-
-      .hero-orbit {
-        width: 155px;
-        height: 155px;
-        right: -15px;
-        top: 55px;
-        opacity: .65;
-      }
-
-      .hero h1 { font-size: clamp(62px, 13vw, 100px); }
-      .hero h1 .second-line { padding-left: 4%; }
-      .hero-bottom { align-items: flex-start; flex-direction: column; margin-top: 40px; }
-      .hero-index { display: none; }
-
-      .section-shell { padding-left: 7%; padding-right: 7%; }
-      .work-section { padding-top: 90px; padding-bottom: 95px; }
-      .work-intro, .independent-intro, .experience-header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .project, .project-furaha, .project-plant, .project-harlem {
-        width: 100%;
-        margin-left: 0;
-        margin-right: 0;
-        margin-bottom: 75px;
-      }
-
-      .project-visual, .project-art { min-height: 350px !important; }
-      .project-meta, .project-furaha .project-meta { width: 100%; }
-      .furaha-circle { width: 290px; height: 290px; }
-      .plant-ring { width: 300px; height: 300px; }
-
-      .independent-section { padding: 90px 7%; }
-      .independent-item {
-        grid-template-columns: 35px 1fr 25px;
-        gap: 12px;
-      }
-
-      .independent-item p { display: none; }
-      .approach-section { padding-top: 90px; padding-bottom: 95px; }
-      .approach-layout { grid-template-columns: 1fr; gap: 30px; }
-
-      .experience-section { padding: 85px 7%; }
-      .experience-row { grid-template-columns: 1fr 1fr; gap: 8px 15px; }
-      .experience-row .date { grid-column: 1 / -1; }
-      .experience-row .type { text-align: right; }
-
-      .education-layout { align-items: flex-start; }
-      .education-year { font-size: 45px; }
-      .contact-section { padding: 90px 7% 65px; }
-      .contact-bottom { flex-direction: column; align-items: flex-start; }
-      .footer { padding: 20px 7%; flex-direction: column; }
-    }
-
-    @media (max-width: 480px) {
-      .hero h1 { font-size: 61px; }
-      .hero { min-height: 570px; }
-      .project-visual, .project-art { min-height: 290px !important; }
-      .project-type { font-size: 65px; }
-      .project-meta h3 { font-size: 23px; }
-      .project-meta { flex-direction: column; gap: 8px; }
-      .education-layout { flex-direction: column; gap: 18px; }
-      .contact-title { font-size: 60px; }
-      .contact-links { gap: 18px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nazir Abdulkareem — Integrated Marketing Professional working across campaign strategy, content marketing, brand storytelling and creative direction.">
+<title>Nazir Abdulkareem | Integrated Marketing & Creative Strategy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #211d23;
+  --bg-soft: #2b252d;
+  --bg-deep: #19161b;
+  --text: #f3ece9;
+  --muted: #b7aab0;
+  --faint: #81767e;
+  --line: rgba(243,236,233,.17);
+  --coral: #e77e68;
+  --gold: #c5a46e;
+  --plum: #76566e;
+  --green: #9da58a;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(118,86,110,.20), transparent 32%),
+    var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.container {
+  width: min(1320px, 88%);
+  margin: 0 auto;
+}
+
+.mono, .eyebrow, .section-index, .project-meta, .small-label {
+  font-family: "DM Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font-size: 10px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 27px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.08em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 34px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.nav-links a, .footer-links a {
+  transition: color .25s ease;
+}
+
+.nav-links a:hover, .footer-links a:hover { color: var(--coral); }
+
+/* INTRO */
+
+.hero {
+  min-height: 660px;
+  padding: 105px 0 100px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero::after {
+  content: "NA";
+  position: absolute;
+  right: -2%;
+  top: 65px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(180px, 31vw, 440px);
+  font-weight: 700;
+  letter-spacing: -.13em;
+  line-height: 1;
+  color: rgba(243,236,233,.025);
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+.eyebrow { color: var(--coral); }
+
+.hero h1 {
+  max-width: 1050px;
+  margin: 28px 0 27px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(54px, 8.6vw, 116px);
+  line-height: .98;
+  letter-spacing: -.075em;
+  font-weight: 500;
+}
+
+.hero h1 span {
+  color: var(--coral);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.065em;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 50px;
+  margin-top: 38px;
+}
+
+.hero-description {
+  max-width: 510px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.text-link {
+  font-size: 12px;
+  border-bottom: 1px solid var(--coral);
+  padding-bottom: 6px;
+  transition: color .2s;
+}
+
+.text-link:hover { color: var(--coral); }
+
+.scroll-note {
+  margin-top: 78px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--faint);
+}
+
+.scroll-line {
+  height: 1px;
+  width: 55px;
+  background: var(--coral);
+}
+
+/* PROJECTS */
+
+.work-section {
+  padding: 95px 0 110px;
+  background: var(--bg-deep);
+  position: relative;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 55px;
+}
+
+.section-index { color: var(--coral); margin-bottom: 15px; }
+
+.section-heading h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  font-size: clamp(42px, 6vw, 76px);
+  letter-spacing: -.07em;
+  line-height: 1;
+}
+
+.section-heading p {
+  max-width: 310px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.project-list { border-top: 1px solid var(--line); }
+
+.project {
+  display: grid;
+  grid-template-columns: 75px minmax(220px, 1.1fr) minmax(250px, 1fr) 35px;
+  gap: 30px;
+  align-items: center;
+  padding: 37px 12px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  transition: padding .3s ease, background .3s ease;
+}
+
+.project:hover {
+  padding-left: 28px;
+  padding-right: 28px;
+  background: rgba(118,86,110,.12);
+}
+
+.project-number {
+  color: var(--coral);
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+}
+
+.project-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(27px, 3.6vw, 45px);
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: -.06em;
+  transition: color .25s ease;
+}
+
+.project:hover .project-title { color: var(--coral); }
+
+.project-type {
+  display: block;
+  margin-top: 10px;
+  color: var(--gold);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.project-description {
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.project-arrow {
+  font-size: 24px;
+  color: var(--coral);
+  transition: transform .25s ease;
+}
+
+.project:hover .project-arrow { transform: translate(5px,-5px); }
+
+.project:nth-child(2) .project-title { font-family: var(--serif); font-style: italic; }
+.project:nth-child(3) .project-title { letter-spacing: -.08em; }
+.project:nth-child(4) .project-title { font-weight: 700; }
+.project:nth-child(5) .project-title { font-family: var(--serif); font-weight: 400; }
+
+/* RESULTS */
+
+.results {
+  padding: 85px 0;
+  background: var(--coral);
+  color: var(--bg-deep);
+}
+
+.results-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.results .section-index { color: var(--bg-deep); }
+
+.results h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -.06em;
+  font-weight: 500;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+
+.metric {
+  padding-top: 25px;
+  border-top: 1px solid rgba(25,22,27,.35);
+}
+
+.metric-number {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(43px, 6vw, 72px);
+  line-height: 1;
+  letter-spacing: -.07em;
+}
+
+.metric-description {
+  margin-top: 12px;
+  max-width: 230px;
+  font-size: 12px;
+  color: rgba(25,22,27,.75);
+}
+
+/* ABOUT */
+
+.about-section {
+  padding: 125px 0;
+  position: relative;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 12%;
+}
+
+.about-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -.07em;
+  font-weight: 500;
+}
+
+.about-title span {
+  display: block;
+  color: var(--coral);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.about-copy {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+  padding-top: 8px;
+}
+
+.about-copy p + p { margin-top: 20px; }
+
+.capabilities {
+  margin-top: 38px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+
+.capabilities span {
+  color: var(--text);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--plum);
+}
+
+/* EXPERIENCE */
+
+.experience-section {
+  padding: 95px 0 105px;
+  background: var(--bg-soft);
+}
+
+.experience-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 45px;
+  gap: 25px;
+}
+
+.experience-heading h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(40px, 5vw, 65px);
+  font-weight: 500;
+  letter-spacing: -.07em;
+  line-height: 1;
+}
+
+.experience-list { border-top: 1px solid var(--line); }
+
+.experience-item {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 35px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.experience-date {
+  color: var(--gold);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  padding-top: 5px;
+}
+
+.experience-item h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+
+.experience-company {
+  color: var(--coral);
+  font-size: 12px;
+  margin: 4px 0 8px;
+}
+
+.experience-item p {
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 700px;
+}
+
+/* EDUCATION */
+
+.credentials {
+  padding: 90px 0;
+}
+
+.credentials-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+}
+
+.credentials h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 38px;
+  letter-spacing: -.06em;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.school {
+  font-family: var(--serif);
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+.credentials p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.certifications {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.certifications span {
+  color: var(--muted);
+  border-bottom: 1px solid var(--plum);
+  padding: 0 0 7px;
+  font-size: 12px;
+}
+
+/* CONTACT */
+
+.contact {
+  padding: 100px 0 85px;
+  background:
+    radial-gradient(ellipse at 80% 70%, rgba(118,86,110,.35), transparent 45%),
+    var(--bg-deep);
+  overflow: hidden;
+  position: relative;
+}
+
+.contact h2 {
+  max-width: 900px;
+  margin: 20px 0 25px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(48px, 8vw, 100px);
+  font-weight: 500;
+  letter-spacing: -.075em;
+  line-height: .98;
+}
+
+.contact h2 span {
+  color: var(--coral);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.contact p {
+  color: var(--muted);
+  max-width: 450px;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.contact-link {
+  display: inline-block;
+  color: var(--text);
+  border-bottom: 1px solid var(--coral);
+  padding-bottom: 8px;
+  font-size: 13px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 25px 0;
+  color: var(--faint);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.footer-links { display: flex; gap: 22px; }
+
+@media (max-width: 760px) {
+  .container { width: 88%; }
+
+  nav { padding: 20px 0; }
+  .nav-links { gap: 15px; font-size: 10px; }
+
+  .hero { min-height: auto; padding: 95px 0 75px; }
+  .hero h1 { font-size: clamp(53px, 13vw, 86px); }
+  .hero-bottom { flex-direction: column; align-items: flex-start; gap: 25px; }
+  .scroll-note { margin-top: 55px; }
+
+  .section-heading { flex-direction: column; align-items: flex-start; }
+  .section-heading p { max-width: 430px; }
+
+  .project {
+    grid-template-columns: 38px 1fr 25px;
+    gap: 12px;
+    padding: 27px 0;
+  }
+
+  .project-description { grid-column: 2 / 3; }
+  .project-arrow { grid-column: 3; grid-row: 1; }
+  .project-title { font-size: clamp(27px, 7vw, 38px); }
+
+  .metrics { gap: 25px; }
+  .metric-number { font-size: 43px; }
+
+  .about-layout, .credentials-layout { grid-template-columns: 1fr; gap: 40px; }
+  .about-section { padding: 85px 0; }
+
+  .experience-heading { flex-direction: column; align-items: flex-start; }
+  .experience-item { grid-template-columns: 1fr; gap: 8px; }
+
+  .contact { padding: 80px 0 65px; }
+  footer { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .nav-links { gap: 11px; font-size: 9px; }
+  .logo { font-size: 16px; }
+  .hero h1 { font-size: 54px; }
+  .metrics { grid-template-columns: 1fr; gap: 25px; }
+  .metric { display: grid; grid-template-columns: 125px 1fr; align-items: center; }
+  .metric-description { margin: 0; }
+  .results-top { flex-direction: column; }
+  .footer-links { flex-wrap: wrap; }
+}
+</style>
 </head>
 
 <body>
 
-  <nav class="site-nav">
-    <a class="brand" href="#top">NA<span>.</span></a>
-
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-
+<div class="container">
+  <nav>
+    <a class="logo" href="#">NA.</a>
     <div class="nav-links">
-      <a href="#work">Selected Work</a>
-      <a href="#approach">About</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
       <a href="#experience">Experience</a>
-      <a href="resume.html">Resume & CV</a>
-      <a href="#contact" class="nav-contact">Get in touch ↗</a>
+      <a href="resume.html">Resume</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
 
-  <main id="top">
+  <header class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Integrated Marketing · Creative Strategy · New York</div>
+      <h1>Ideas with purpose.<br>Stories that <span>move.</span></h1>
 
-    <!-- INTRODUCTION -->
-
-    <section class="hero">
-      <div class="hero-orbit"><span class="orbit-dot"></span></div>
-
-      <div class="hero-inner">
-        <div class="eyebrow mono">Independent thinking. Integrated execution.</div>
-
-        <h1>
-          Ideas with
-          <span class="second-line">purpose.</span>
-          Stories that
-          <span class="second-line">move.</span>
-        </h1>
-
-        <div class="hero-bottom">
-          <p class="hero-description">
-            I'm an <strong>Integrated Marketing Professional</strong> working across campaign strategy, content marketing, brand storytelling and creative direction. I bring ideas to life through thoughtful strategy and meaningful creative work.
-          </p>
-
-          <a class="hero-link" href="#work">
-            EXPLORE SELECTED WORK <span>↗</span>
-          </a>
+      <div class="hero-bottom">
+        <p class="hero-description">
+          I'm Nazir Abdulkareem, an integrated marketing professional working
+          across campaign strategy, content marketing, brand storytelling,
+          and creative direction. I bring ideas to life through thoughtful
+          communication and experiences that connect with people.
+        </p>
+        <div class="hero-actions">
+          <a class="text-link" href="#work">Explore selected work ↘</a>
+          <a class="text-link" href="https://www.linkedin.com/in/nazirabdulkareem/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
       </div>
 
-      <div class="hero-index mono">PORTFOLIO / 2026</div>
-    </section>
-
-    <!-- MOVING SPECIALTIES -->
-
-    <div class="marquee" aria-label="Campaign strategy, content marketing, brand storytelling, creative direction">
-      <div class="marquee-track">
-        <span>Campaign Strategy</span><span class="separator">✳</span>
-        <span>Content Marketing</span><span class="separator">✳</span>
-        <span>Brand Storytelling</span><span class="separator">✳</span>
-        <span>Creative Direction</span><span class="separator">✳</span>
-        <span>Integrated Communications</span><span class="separator">✳</span>
-        <span>Campaign Strategy</span><span class="separator">✳</span>
-        <span>Content Marketing</span><span class="separator">✳</span>
-        <span>Brand Storytelling</span><span class="separator">✳</span>
-        <span>Creative Direction</span><span class="separator">✳</span>
-        <span>Integrated Communications</span><span class="separator">✳</span>
+      <div class="scroll-note mono">
+        <span class="scroll-line"></span>
+        A selection of work, thinking & experience
       </div>
     </div>
+  </header>
+</div>
 
-    <!-- SELECTED WORK -->
-
-    <section class="work-section section-shell" id="work">
-      <div class="work-intro reveal">
+<main>
+  <section class="work-section" id="work">
+    <div class="container">
+      <div class="section-heading">
         <div>
-          <div class="section-kicker mono">
-            <span>01 /</span><span>Selected work</span>
-          </div>
-          <h2 class="section-heading">Work with<br><em>meaning.</em></h2>
+          <div class="section-index">01 / Selected Work</div>
+          <h2>Projects & campaigns.</h2>
         </div>
-
         <p>
-          A selection of campaigns, collaborations and creative projects shaped by strategy, storytelling and an understanding of the people behind the audience.
+          Different challenges. Different audiences.
+          A shared interest in making ideas matter.
         </p>
       </div>
 
-      <!-- FURAHA -->
+      <div class="project-list">
 
-      <a class="project project-furaha reveal" href="projects/furaha-nyc.html">
-        <div class="project-visual">
-          <div class="furaha-art">
-            <div class="furaha-circle"></div>
-            <div class="furaha-block"></div>
-          </div>
-          <div class="furaha-caption">COMMUNITY / CULTURE / CONNECTION</div>
-          <div class="furaha-word">furaha.</div>
-        </div>
-
-        <div class="project-meta">
+        <a class="project" href="projects/furaha-nyc.html">
+          <span class="project-number">01</span>
           <div>
-            <h3>Furaha NYC</h3>
-            <p>Content Strategy · Campaign Development · Experiential Marketing</p>
+            <h3 class="project-title">Furaha NYC</h3>
+            <span class="project-type">Integrated Marketing · Content Strategy</span>
           </div>
-          <div class="project-number mono">01 / 05</div>
-        </div>
-      </a>
-
-      <!-- WE MUST PLANT -->
-
-      <a class="project project-plant reveal" href="projects/we-must-plant.html">
-        <div class="project-visual">
-          <div class="plant-art">
-            <div class="plant-ring"></div>
-            <div class="plant-leaf"></div>
-          </div>
-          <div class="plant-word">WE MUST<span>PLANT.</span></div>
-          <div class="plant-caption">COMMUNICATION / ADVOCACY / FOOD SOVEREIGNTY</div>
-        </div>
-
-        <div class="project-meta">
-          <div>
-            <h3>We Must Plant</h3>
-            <p>Brand Identity · Copywriting · Art Direction · Fundraising Communications</p>
-          </div>
-          <div class="project-number mono">02 / 05</div>
-        </div>
-      </a>
-
-      <!-- HARLEM -->
-
-      <a class="project project-harlem reveal" href="projects/harlem-2032.html">
-        <div class="project-visual">
-          <div class="harlem-type">
-            HARLEM
-            <span>2032</span>
-          </div>
-        </div>
-
-        <div class="project-meta">
-          <div>
-            <h3>Harlem 2032</h3>
-            <p>Art Direction · Content Strategy · Project Management</p>
-          </div>
-          <div class="project-number mono">03 / 05</div>
-        </div>
-      </a>
-    </section>
-
-    <!-- INDEPENDENT CAMPAIGNS -->
-
-    <section class="independent-section">
-      <div class="independent-inner">
-        <div class="independent-intro reveal">
-          <div>
-            <div class="section-kicker mono">
-              <span>02 /</span><span>Independent campaigns</span>
-            </div>
-            <h2 class="section-heading">Ideas beyond<br><em>the brief.</em></h2>
-          </div>
-
-          <p>
-            Independent integrated marketing concepts exploring consumer insight, brand positioning, campaign messaging and creative execution.
+          <p class="project-description">
+            Building community through social and editorial storytelling,
+            event campaigns, and digital experiences.
+            <strong>84,000+ views · 3,100+ interactions</strong>
           </p>
-        </div>
+          <span class="project-arrow">↗</span>
+        </a>
 
-        <div class="independent-list reveal">
+        <a class="project" href="projects/we-must-plant.html">
+          <span class="project-number">02</span>
+          <div>
+            <h3 class="project-title">We Must Plant</h3>
+            <span class="project-type">Brand Identity · Fundraising Communications</span>
+          </div>
+          <p class="project-description">
+            Developing visual identity, campaign messaging, and fundraising
+            communications supporting humanitarian and agricultural initiatives.
+            <strong>$80,100+ raised</strong>
+          </p>
+          <span class="project-arrow">↗</span>
+        </a>
 
-          <a class="independent-item" href="projects/red-bull-lead-the-charge.html">
-            <span class="number">04 /</span>
-            <h3>Red Bull — Lead The Charge</h3>
-            <p>Audience Strategy<br>Creative Campaign</p>
-            <span class="arrow">↗</span>
-          </a>
+        <a class="project" href="projects/harlem-2032.html">
+          <span class="project-number">03</span>
+          <div>
+            <h3 class="project-title">Harlem 2032</h3>
+            <span class="project-type">Creative Direction · Event Marketing</span>
+          </div>
+          <p class="project-description">
+            Bringing a community initiative to life through promotional
+            strategy, creative development, event coordination, and project management.
+            <strong>53 attendees · 281 new followers</strong>
+          </p>
+          <span class="project-arrow">↗</span>
+        </a>
 
-          <a class="independent-item" href="projects/pret-a-manger.html">
-            <span class="number">05 /</span>
-            <h3>Pret A Manger — Pret Perks</h3>
-            <p>Consumer Research<br>Campaign Development</p>
-            <span class="arrow">↗</span>
-          </a>
+        <a class="project" href="projects/red-bull-lead-the-charge.html">
+          <span class="project-number">04</span>
+          <div>
+            <h3 class="project-title">Red Bull: Lead the Charge</h3>
+            <span class="project-type">Campaign Development · Creative Strategy</span>
+          </div>
+          <p class="project-description">
+            An independent integrated marketing campaign exploring
+            audience insight, brand positioning, messaging, and original ad concepts.
+          </p>
+          <span class="project-arrow">↗</span>
+        </a>
 
-        </div>
+        <a class="project" href="projects/pret-a-manger.html">
+          <span class="project-number">05</span>
+          <div>
+            <h3 class="project-title">Pret Perks</h3>
+            <span class="project-type">Consumer Research · Campaign Planning</span>
+          </div>
+          <p class="project-description">
+            An independent campaign concept built around consumer research,
+            audience insights, strategic planning, and creative executions.
+          </p>
+          <span class="project-arrow">↗</span>
+        </a>
 
-        <div style="margin-top:30px; color:#b8c3ce; font-size:11px; line-height:1.8;">
-          These are independently developed campaign concepts, not commissioned client work.
-        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- PROFESSIONAL APPROACH -->
-
-    <section class="approach-section section-shell" id="approach">
-      <div class="section-kicker mono reveal">
-        <span>03 /</span><span>Perspective & approach</span>
+  <section class="results">
+    <div class="container">
+      <div class="results-top">
+        <div class="section-index">02 / Selected Results</div>
+        <h2>Creative work. Tangible impact.</h2>
       </div>
 
-      <div class="approach-layout">
-        <div class="reveal">
-          <h2 class="approach-statement">
-            Good marketing begins with understanding <em>people.</em>
-          </h2>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-number">84K+</div>
+          <div class="metric-description">Content views across Furaha NYC campaigns</div>
         </div>
-
-        <div class="approach-copy reveal">
-          <p>
-            I approach marketing as a combination of strategy, communication and creative thinking. The strongest work does more than capture attention. It gives people a reason to connect, participate and remember.
-          </p>
-
-          <p>
-            My experience spans community-centered initiatives, nonprofit communications, brand development, experiential campaigns and independent creative projects. Across each, I focus on translating ideas into clear, engaging and purposeful work.
-          </p>
-
-          <p>
-            I value the relationship between the bigger picture and the details: understanding an audience, developing the message, shaping the creative direction and considering how a campaign performs.
-          </p>
-
-          <div class="capability-line">
-            <span>Campaign strategy</span>
-            <span>Content marketing</span>
-            <span>Brand development</span>
-            <span>Creative direction</span>
-            <span>Performance analytics</span>
-            <span>Experiential marketing</span>
-          </div>
+        <div class="metric">
+          <div class="metric-number">3,100+</div>
+          <div class="metric-description">Audience interactions across campaigns</div>
+        </div>
+        <div class="metric">
+          <div class="metric-number">$80K+</div>
+          <div class="metric-description">Funds raised through We Must Plant / Hope For Sudan</div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- EXPERIENCE -->
-
-    <section class="experience-section" id="experience">
-      <div class="experience-inner">
-        <div class="experience-header reveal">
-          <div>
-            <div class="section-kicker mono">
-              <span>04 /</span><span>Professional experience</span>
-            </div>
-            <h2 class="section-heading">Where I've<br><em>made an impact.</em></h2>
-          </div>
-
-          <p>
-            Experience across marketing, communications, community engagement, creative development and operations.
-          </p>
-        </div>
-
-        <div class="experience-list reveal">
-
-          <div class="experience-row">
-            <div class="date">JAN 2026 — PRESENT</div>
-            <div>
-              <h3>Furaha NYC</h3>
-              <p>Content Strategist & Event Coordinator</p>
-            </div>
-            <div class="type">Marketing / Community</div>
-          </div>
-
-          <div class="experience-row">
-            <div class="date">AUG 2024 — PRESENT</div>
-            <div>
-              <h3>We Must Plant / Hope For Sudan</h3>
-              <p>Copywriter & Art Director</p>
-            </div>
-            <div class="type">Brand / Communications</div>
-          </div>
-
-          <div class="experience-row">
-            <div class="date">AUG 2023 — JAN 2025</div>
-            <div>
-              <h3>Harlem 2032</h3>
-              <p>Art Director · Content Strategist · Project Manager</p>
-            </div>
-            <div class="type">Campaign / Events</div>
-          </div>
-
-          <div class="experience-row">
-            <div class="date">MAY 2021 — PRESENT</div>
-            <div>
-              <h3>Exit Escape Room NYC</h3>
-              <p>Host & Moderator</p>
-            </div>
-            <div class="type">Operations / Guest Experience</div>
-          </div>
-
-        </div>
-
-        <div style="margin-top:28px;">
-          <a class="hero-link" href="resume.html">VIEW PROFESSIONAL RESUME & FULL CV <span>↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION AND CERTIFICATIONS -->
-
-    <section class="education-section section-shell">
-      <div class="section-kicker mono reveal">
-        <span>05 /</span><span>Education & credentials</span>
+  <section class="about-section" id="about">
+    <div class="container about-layout">
+      <div>
+        <div class="section-index">03 / Perspective</div>
+        <h2 class="about-title">Creative by nature.<span>Strategic by design.</span></h2>
       </div>
 
-      <div class="education-layout reveal">
+      <div class="about-copy">
+        <p>
+          My work sits at the intersection of marketing, communication,
+          and creative development. I'm interested in how a strong idea
+          becomes a clear message, a compelling campaign, and an experience
+          that resonates with its audience.
+        </p>
+        <p>
+          Across community organizations, nonprofit initiatives, and
+          independent campaigns, I've worked on brand development,
+          content strategy, copywriting, audience engagement, and
+          integrated marketing execution.
+        </p>
+        <p>
+          I value the relationship between creative thinking and
+          strategic purpose: understanding the audience, finding the
+          story, and bringing the pieces together.
+        </p>
+
+        <div class="capabilities">
+          <span>Campaign Strategy</span>
+          <span>Integrated Marketing</span>
+          <span>Content Marketing</span>
+          <span>Brand Development</span>
+          <span>Creative Direction</span>
+          <span>Copywriting</span>
+          <span>Audience Research</span>
+          <span>Performance Analytics</span>
+          <span>Event Marketing</span>
+          <span>Campaign Optimization</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="experience-section" id="experience">
+    <div class="container">
+      <div class="experience-heading">
         <div>
-          <h3>City College of New York</h3>
-          <p>B.A. Advertising & Public Relations</p>
-          <p>Dean's List · Fall 2025 · Term GPA 4.0</p>
+          <div class="section-index">04 / Experience</div>
+          <h2>Where I've contributed.</h2>
         </div>
-        <div class="education-year">2026</div>
+        <a class="text-link" href="resume.html">View resume & full CV ↗</a>
       </div>
 
-      <div class="credentials reveal">
-        <span class="credential">Google Ads Search</span>
-        <span class="credential">Google Ads Display</span>
-        <span class="credential">Google Analytics 4</span>
-        <span class="credential">Google AI-Powered Performance</span>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-
-    <section class="contact-section" id="contact">
-      <div class="contact-inner">
-        <div class="section-kicker mono">
-          <span>06 /</span><span>Let's connect</span>
+      <div class="experience-list">
+        <div class="experience-item">
+          <div class="experience-date">JAN 2026 — PRESENT</div>
+          <div>
+            <h3>Content Strategist & Event Coordinator</h3>
+            <div class="experience-company">Furaha NYC</div>
+            <p>Developing integrated content and event marketing initiatives, managing editorial communications, creating digital content, and supporting audience engagement and brand growth.</p>
+          </div>
         </div>
 
-        <h2 class="contact-title">
-          Let's make<br>
-          something <em>matter.</em>
-        </h2>
+        <div class="experience-item">
+          <div class="experience-date">AUG 2024 — PRESENT</div>
+          <div>
+            <h3>Copywriter & Art Director</h3>
+            <div class="experience-company">We Must Plant / Hope For Sudan</div>
+            <p>Contributing to brand identity, fundraising communications, campaign copywriting, creative development, and reporting for humanitarian initiatives.</p>
+          </div>
+        </div>
 
-        <div class="contact-bottom">
-          <p>
-            Interested in thoughtful marketing, creative collaboration and meaningful work? I'd be glad to connect.
-          </p>
-
-          <div class="contact-links">
-            <a href="mailto:abdulkareem.nazir02@gmail.com">EMAIL ME ↗</a>
-            <a href="https://www.linkedin.com/in/nazirabdulkareem/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
-            <a href="resume.html">RESUME & CV ↗</a>
+        <div class="experience-item">
+          <div class="experience-date">AUG 2023 — JAN 2025</div>
+          <div>
+            <h3>Art Director · Content Strategist · Project Manager</h3>
+            <div class="experience-company">Harlem 2032</div>
+            <p>Supporting creative development, event communications, promotional strategy, and project coordination for a community engagement initiative.</p>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-  </main>
+  <section class="credentials">
+    <div class="container credentials-layout">
+      <div>
+        <div class="section-index">05 / Education</div>
+        <h2>Education.</h2>
+        <div class="school">City College of New York</div>
+        <p>Bachelor of Arts · Advertising & Public Relations</p>
+        <p>Conferred June 2026 · Dean's List, Fall 2025 · 4.0 Term GPA</p>
+      </div>
 
-  <footer class="footer">
+      <div>
+        <div class="section-index">Credentials</div>
+        <h2>Certifications.</h2>
+        <p>Google Skillshop · 2026</p>
+        <div class="certifications">
+          <span>Google Ads Search</span>
+          <span>Google Ads Display</span>
+          <span>Google Analytics 4</span>
+          <span>Google AI-Powered Performance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-index">06 / Get In Touch</div>
+      <h2>Good ideas start<br>with <span>a conversation.</span></h2>
+      <p>
+        Interested in connecting, discussing opportunities,
+        or learning more about my work? I'd be glad to hear from you.
+      </p>
+      <a class="contact-link" href="https://www.linkedin.com/in/nazirabdulkareem/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+    </div>
+  </section>
+</main>
+
+<div class="container">
+  <footer>
     <span>© 2026 Nazir Abdulkareem</span>
-    <span>Campaign Strategy · Content · Creative Direction</span>
-    <a href="#top">BACK TO TOP ↑</a>
+    <div class="footer-links">
+      <a href="resume.html">Resume</a>
+      <a href="https://www.linkedin.com/in/nazirabdulkareem/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </footer>
-
-  <script>
-    // Mobile navigation
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navLinks = document.querySelector(".nav-links");
-
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.textContent = isOpen ? "×" : "☰";
-    });
-
-    document.querySelectorAll(".nav-links a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-      });
-    });
-
-    // Reveal sections as visitors scroll
-    const revealElements = document.querySelectorAll(".reveal");
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-
-      revealElements.forEach(element => observer.observe(element));
-    } else {
-      revealElements.forEach(element => element.classList.add("visible"));
-    }
-  </script>
+</div>
 
 </body>
 </html>
