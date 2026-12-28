@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Professional resume of Nazir Abdulkareem, Integrated Marketing Professional.">
+<title>Resume | Nazir Abdulkareem</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f4f5f7;
+  --ink: #17191f;
+  --muted: #687080;
+  --blue: #4263eb;
+  --line: #dfe2e8;
+  --dark: #111318;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.65;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(950px, 88%);
+  margin: auto;
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.back-link {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+main { padding: 75px 0 100px; }
+
+.eyebrow {
+  font-family: "DM Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--blue);
+  font-size: 10px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(45px, 8vw, 78px);
+  line-height: 1;
+  letter-spacing: -.075em;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+.contact-line {
+  margin-top: 22px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.contact-line a {
+  color: var(--blue);
+  margin-right: 15px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.action {
+  display: inline-block;
+  background: var(--dark);
+  color: white;
+  padding: 12px 17px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.action.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+section {
+  border-top: 1px solid var(--line);
+  margin-top: 55px;
+  padding-top: 30px;
+}
+
+.section-label {
+  font-family: "DM Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--blue);
+  font-size: 10px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 26px;
+  letter-spacing: -.04em;
+  margin-bottom: 20px;
+}
+
+.summary {
+  max-width: 780px;
+  color: #555d6a;
+  font-size: 14px;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 15px;
+  padding: 23px 0;
+  border-top: 1px solid var(--line);
+}
+
+.job:first-of-type { border-top: 0; }
+
+.job h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+}
+
+.company {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 3px 0 10px;
+}
+
+.job p, .job li {
+  color: #626b79;
+  font-size: 13px;
+}
+
+.job ul {
+  padding-left: 18px;
+  margin-top: 8px;
+}
+
+.date {
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.education-card {
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--line);
+}
+
+.education-card h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+}
+
+.education-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.skills span {
+  border: 1px solid var(--line);
+  background: white;
+  padding: 8px 12px;
+  font-size: 11px;
+}
+
+footer {
+  background: var(--dark);
+  color: #aab0bc;
+  padding: 25px 0;
+  font-size: 10px;
+}
+
+@media (max-width: 620px) {
+  main { padding-top: 55px; }
+  .job { grid-template-columns: 1fr; gap: 5px; }
+  .date { order: -1; }
+  .header-inner { align-items: flex-start; }
+}
+
+@media print {
+  @page { margin: 0.55in; }
+  body { background: white; }
+  header, .actions, footer { display: none; }
+  main { padding: 0; }
+  section { margin-top: 25px; padding-top: 15px; }
+  .container { width: 100%; }
+  .job { break-inside: avoid; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a class="logo" href="index.html">NA.</a>
+    <a class="back-link" href="index.html">← Back to portfolio</a>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <div class="eyebrow">Professional Resume</div>
+    <h1>Nazir Abdulkareem</h1>
+    <p class="subtitle">Integrated Marketing Professional</p>
+
+    <div class="contact-line">
+      New York, NY ·
+      <a href="https://www.linkedin.com/in/nazirabdulkareem/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.nazirabdulkareem.com/" target="_blank" rel="noopener">Portfolio</a>
+    </div>
+
+    <div class="actions">
+      <a class="action" href="#" onclick="window.print(); return false;">Print / Save as PDF</a>
+      <a class="action secondary" href="index.html">Return to portfolio</a>
+    </div>
+
+    <section>
+      <div class="section-label">01 / Professional profile</div>
+      <p class="summary">
+        Integrated marketing professional with experience across campaign
+        strategy, content marketing, brand development, creative direction,
+        and community-centered communications. Skilled in translating
+        ideas into engaging campaigns and digital experiences, developing
+        brand storytelling, and supporting measurable audience engagement.
+      </p>
+    </section>
+
+    <section>
+      <div class="section-label">02 / Professional experience</div>
+      <h2>Experience</h2>
+
+      <div class="job">
+        <div>
+          <h3>Content Strategist &amp; Event Coordinator</h3>
+          <div class="company">Furaha NYC</div>
+          <ul>
+            <li>Develop social, editorial, and website content supporting integrated marketing and community engagement initiatives.</li>
+            <li>Create campaign copy, newsletters, event communications, and digital storytelling across platforms.</li>
+            <li>Contribute to event promotion and audience growth, supporting campaigns generating 84,000+ views and 3,100+ interactions.</li>
+          </ul>
+        </div>
+        <div class="date">JAN 2026 – PRESENT</div>
+      </div>
+
+      <div class="job">
+        <div>
+          <h3>Copywriter &amp; Art Director</h3>
+          <div class="company">We Must Plant / Hope For Sudan</div>
+          <ul>
+            <li>Contribute to brand identity, visual development, fundraising communications, and campaign copywriting.</li>
+            <li>Support storytelling and reporting for humanitarian and agricultural initiatives in Sudan.</li>
+            <li>Contribute to fundraising communications supporting more than $80,100 in campaign fundraising.</li>
+          </ul>
+        </div>
+        <div class="date">AUG 2024 – PRESENT</div>
+      </div>
+
+      <div class="job">
+        <div>
+          <h3>Art Director | Content Strategist | Project Manager</h3>
+          <div class="company">Harlem 2032</div>
+          <ul>
+            <li>Supported creative direction, promotional communications, event marketing, and project coordination.</li>
+            <li>Contributed to an initiative developed with the CCNY Office of Community Engagement and Greater Harlem Chamber of Commerce.</li>
+            <li>Supported an event that attracted 53 attendees, generated 281 new Instagram followers, and collected 50+ canned food donations.</li>
+          </ul>
+        </div>
+        <div class="date">AUG 2023 – JAN 2025</div>
+      </div>
+
+      <div class="job">
+        <div>
+          <h3>Host &amp; Moderator</h3>
+          <div class="company">Exit Escape Room NYC</div>
+          <ul>
+            <li>Manage guest experiences, reservations, and day-to-day operational responsibilities.</li>
+            <li>Train and mentor staff while maintaining organized operational records and customer information.</li>
+          </ul>
+        </div>
+        <div class="date">MAY 2021 – PRESENT</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">03 / Education</div>
+      <div class="education-card">
+        <h3>City College of New York</h3>
+        <p>Bachelor of Arts, Advertising &amp; Public Relations</p>
+        <p>Conferred June 2026 · Dean's List, Fall 2025 · 4.0 Term GPA</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">04 / Certifications</div>
+      <div class="skills">
+        <span>Google Ads Search</span>
+        <span>Google Ads Display</span>
+        <span>Google Analytics 4</span>
+        <span>Google AI-Powered Performance</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">05 / Skills &amp; tools</div>
+      <div class="skills">
+        <span>Integrated Marketing</span>
+        <span>Campaign Strategy</span>
+        <span>Content Marketing</span>
+        <span>Brand Development</span>
+        <span>Creative Direction</span>
+        <span>Copywriting</span>
+        <span>Audience Research</span>
+        <span>Social Media Strategy</span>
+        <span>Performance Analytics</span>
+        <span>Campaign Optimization</span>
+        <span>Event Marketing</span>
+        <span>Project Management</span>
+        <span>Google Ads</span>
+        <span>GA4</span>
+        <span>Squarespace</span>
+        <span>Adobe Creative Suite</span>
+        <span>Canva</span>
+        <span>Microsoft Office</span>
+        <span>Notion</span>
+        <span>Excel</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Nazir Abdulkareem · Integrated Marketing Professional
+  </div>
+</footer>
+
+</body>
+</html>
