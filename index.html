@@ -38,8 +38,9 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
-
 button, a { -webkit-tap-highlight-color: transparent; }
+
+/* NAVIGATION */
 
 .topbar {
   position: fixed;
@@ -72,6 +73,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .nav a { opacity: .8; transition: opacity .2s; }
 .nav a:hover { opacity: 1; }
+
+/* HERO */
 
 .hero {
   min-height: 100svh;
@@ -207,6 +210,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: #8098ff;
 }
 
+/* INTRODUCTION */
+
 .intro {
   min-height: 82vh;
   display: flex;
@@ -245,6 +250,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-size: 15px;
 }
 
+/* EXPERTISE MARQUEE */
+
 .marquee {
   overflow: hidden;
   background: var(--blue);
@@ -268,8 +275,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
   color: #c7d1ff;
 }
 
+/* SELECTED WORK */
+
 .work {
-  padding: 120px 7% 140px;
+  padding: 105px 7% 115px;
   background: #e9edf3;
 }
 
@@ -278,7 +287,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   justify-content: space-between;
   align-items: end;
   gap: 25px;
-  margin-bottom: 65px;
+  margin-bottom: 48px;
 }
 
 .work-heading h2 {
@@ -295,29 +304,52 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-size: 13px;
 }
 
+/* COMPACT PROJECT GRID */
+
 .project-list {
   display: grid;
-  gap: 30px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .project-card {
-  min-height: 440px;
+  grid-column: span 2;
+  min-width: 0;
+  min-height: 355px;
   border-radius: 5px;
   overflow: hidden;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   position: relative;
-  transition: transform .35s;
+  transition: transform .3s ease, box-shadow .3s ease;
 }
 
-.project-card:hover { transform: translateY(-6px); }
+.project-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
 
-.project-card.furaha { background: #111; color: white; }
+.project-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(17,19,24,.13);
+}
+
+/* INDIVIDUAL PROJECT COLORS */
+
+.project-card.furaha { background: #171717; color: white; }
+.project-card.plant { background: #173d32; color: white; }
+.project-card.harlem { background: #111d35; color: white; }
 .project-card.redbull { background: #101b39; color: white; }
 .project-card.pret { background: #5a1828; color: white; }
 
+/* PROJECT VISUALS */
+
 .project-art {
-  min-height: 400px;
+  height: 145px;
+  min-height: 145px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -326,138 +358,107 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 .furaha .project-art {
-  background: radial-gradient(circle at 50% 50%, #373000, #111 70%);
+  background: radial-gradient(circle, #494000, #171717 75%);
+}
+
+.plant .project-art {
+  background: radial-gradient(circle, #376c4e, #173d32 75%);
+}
+
+.harlem .project-art {
+  background: radial-gradient(circle, #283e68, #111d35 75%);
 }
 
 .redbull .project-art {
-  background: radial-gradient(circle at 55% 45%, #244b9a, #101b39 70%);
+  background: radial-gradient(circle, #244b9a, #101b39 75%);
 }
 
 .pret .project-art {
-  background: radial-gradient(circle at 50% 45%, #923b4e, #5a1828 72%);
+  background: radial-gradient(circle, #923b4e, #5a1828 75%);
 }
 
 .art-circle {
-  width: min(65%, 330px);
-  aspect-ratio: 1;
-  border: 1px solid rgba(255,255,255,.3);
+  width: 105px;
+  height: 105px;
+  border: 1px solid rgba(255,255,255,.45);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(35px, 5vw, 65px);
+  font-size: 23px;
   font-weight: 700;
-  letter-spacing: -.08em;
-  position: relative;
-  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+  letter-spacing: -.07em;
+  transition: transform .5s ease;
 }
 
-.project-card:hover .art-circle { transform: scale(1.12) rotate(-8deg); }
+.project-card:hover .art-circle {
+  transform: scale(1.1) rotate(-6deg);
+}
 
 .furaha .art-circle { color: #f3df37; border-color: #f3df37; }
+.plant .art-circle { color: #e6d28a; border-color: #e6d28a; }
+.harlem .art-circle { color: #ff914d; border-color: #ff914d; }
 .redbull .art-circle { color: #e8edff; border-color: #8ba8ff; }
 .pret .art-circle { color: #f7e5d2; border-color: #e7c1a8; }
 
+/* PROJECT TEXT */
+
 .project-info {
-  padding: 55px;
+  padding: 24px 25px 27px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  flex: 1;
 }
 
 .project-number {
   font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: .13em;
+  font-size: 9px;
+  letter-spacing: .1em;
   opacity: .65;
-  margin-bottom: 30px;
+  margin-bottom: 15px;
 }
 
 .project-info h3 {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(34px, 4vw, 56px);
-  letter-spacing: -.065em;
-  line-height: 1;
+  font-size: clamp(23px, 2.1vw, 31px);
+  letter-spacing: -.055em;
+  line-height: 1.08;
 }
 
 .project-info p {
-  max-width: 410px;
-  color: rgba(255,255,255,.72);
-  line-height: 1.8;
-  font-size: 13px;
-  margin-top: 22px;
+  color: rgba(255,255,255,.73);
+  line-height: 1.65;
+  font-size: 12px;
+  margin-top: 13px;
 }
 
 .project-meta {
   font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: .08em;
-  margin-top: 28px;
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: .06em;
+  margin-top: auto;
+  padding-top: 18px;
   opacity: .75;
 }
 
 .project-cta {
-  margin-top: 30px;
-  font-size: 12px;
+  margin-top: 16px;
+  font-size: 11px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .project-cta span { transition: transform .2s; }
-.project-card:hover .project-cta span { transform: translateX(7px); }
 
-.other-work {
-  padding: 100px 9%;
-  background: var(--bg);
+.project-card:hover .project-cta span {
+  transform: translate(4px, -3px);
 }
 
-.other-work h2 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(38px, 6vw, 70px);
-  letter-spacing: -.07em;
-  margin-bottom: 40px;
-}
-
-.other-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-
-.other-card {
-  padding: 35px;
-  border: 1px solid var(--line);
-  min-height: 180px;
-  transition: background .25s, transform .25s;
-}
-
-.other-card:hover {
-  background: white;
-  transform: translateY(-4px);
-}
-
-.other-card small {
-  font-family: 'DM Mono', monospace;
-  color: var(--blue);
-  font-size: 10px;
-  letter-spacing: .1em;
-}
-
-.other-card h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 27px;
-  letter-spacing: -.04em;
-  margin: 18px 0 8px;
-}
-
-.other-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
+/* ABOUT */
 
 .about {
   background: var(--dark);
@@ -515,6 +516,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-size: 12px;
 }
 
+/* IMPACT */
+
 .impact {
   padding: 110px 9%;
   background: #e5eaff;
@@ -549,6 +552,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   color: #606979;
   font-size: 12px;
 }
+
+/* EXPERIENCE */
 
 .experience {
   padding: 120px 9%;
@@ -589,6 +594,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   text-align: right;
 }
 
+/* EDUCATION */
+
 .education {
   background: #e9edf3;
   padding: 75px 9%;
@@ -606,6 +613,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-size: 13px;
   line-height: 1.9;
 }
+
+/* CONTACT */
 
 .contact {
   min-height: 75vh;
@@ -644,6 +653,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-weight: 700;
 }
 
+/* FOOTER */
+
 footer {
   background: var(--dark);
   color: #a4aab5;
@@ -655,6 +666,8 @@ footer {
 }
 
 footer a { color: white; }
+
+/* SCROLL REVEALS */
 
 .reveal {
   opacity: 0;
@@ -676,6 +689,8 @@ footer a { color: white; }
 .hero-content .hero-copy { animation-delay: .45s; }
 .hero-content .hero-actions { animation-delay: .6s; }
 
+/* ANIMATIONS */
+
 @keyframes enter {
   from { opacity: 0; transform: translateY(35px); }
   to { opacity: 1; transform: translateY(0); }
@@ -689,33 +704,77 @@ footer a { color: white; }
   to { transform: translateX(-50%); }
 }
 
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+  .project-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-card,
+  .project-card:nth-child(4),
+  .project-card:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .project-card:nth-child(5) {
+    grid-column: 1 / -1;
+    width: calc(50% - 9px);
+    justify-self: center;
+  }
+
+  .project-info { padding: 22px 20px 25px; }
+}
+
 @media (max-width: 760px) {
   .topbar { height: 65px; padding: 0 6%; }
   .nav { gap: 14px; font-size: 10px; }
+
   .hero { padding: 130px 7% 110px; }
   .hero::before { width: 420px; height: 420px; right: -240px; }
   .hero-bottom { left: 7%; right: 7%; }
+
   .intro { padding: 100px 8%; min-height: auto; }
+
   .work { padding: 85px 5%; }
   .work-heading { display: block; }
   .work-heading p { margin-top: 22px; }
-  .project-card { grid-template-columns: 1fr; }
-  .project-art { min-height: 270px; }
-  .project-info { padding: 35px 28px 42px; }
-  .other-work { padding: 80px 7%; }
-  .other-grid { grid-template-columns: 1fr; }
+
   .about { padding: 90px 8%; }
   .about-grid { grid-template-columns: 1fr; gap: 35px; }
   .capabilities { margin-top: 45px; }
+
   .impact { padding: 85px 8%; }
   .stats { grid-template-columns: 1fr; gap: 35px; }
+
   .experience { padding: 85px 8%; }
   .experience-row { grid-template-columns: 1fr; gap: 8px; }
   .experience-row small { text-align: left; }
+
   .education { padding: 65px 8%; }
   .contact { min-height: 65vh; padding: 90px 8%; }
+
   footer { padding: 25px 8%; flex-direction: column; }
 }
+
+@media (max-width: 520px) {
+  .project-list { grid-template-columns: 1fr; }
+
+  .project-card,
+  .project-card:nth-child(4),
+  .project-card:nth-child(5) {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .project-art { height: 155px; }
+
+  .project-info { padding: 25px 23px 27px; }
+
+  .project-info h3 { font-size: 29px; }
+}
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -724,6 +783,7 @@ footer a { color: white; }
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
+
   .reveal { opacity: 1; transform: none; }
 }
 </style>
@@ -784,7 +844,6 @@ footer a { color: white; }
   </div>
 </div>
 
-
 <section class="work" id="work">
   <div class="work-heading reveal">
     <div>
@@ -809,27 +868,27 @@ footer a { color: white; }
       </div>
     </a>
 
-    <a class="project-card reveal" href="projects/we-must-plant.html" style="background:#173d32;color:white;">
-      <div class="project-art" style="background:radial-gradient(circle at 50% 50%,#496b4d,#102b24 70%);">
-        <div class="art-circle" style="color:#d3a64b;border-color:#d3a64b;">PLANT.</div>
+    <a class="project-card plant reveal" href="projects/we-must-plant.html">
+      <div class="project-art">
+        <div class="art-circle">WMP</div>
       </div>
       <div class="project-info">
-        <div class="project-number">PROJECT 02 · CAMPAIGN COMMUNICATIONS</div>
+        <div class="project-number">PROJECT 02 · FUNDRAISING & BRAND IDENTITY</div>
         <h3>We Must Plant</h3>
-        <p>Creative communications, visual identity, and fundraising storytelling supporting agricultural recovery and community-led initiatives in Sudan.</p>
-        <div class="project-meta">ART DIRECTION · COPYWRITING · FUNDRAISING</div>
+        <p>Creative communications, visual identity, and fundraising storytelling supporting community-led initiatives in Sudan.</p>
+        <div class="project-meta">BRAND DEVELOPMENT · COPYWRITING · ART DIRECTION</div>
         <div class="project-cta">EXPLORE PROJECT <span>↗</span></div>
       </div>
     </a>
 
-    <a class="project-card reveal" href="projects/harlem-2032.html" style="background:#111d35;color:white;">
-      <div class="project-art" style="background:radial-gradient(circle at 50% 45%,#344c70,#111d35 70%);">
-        <div class="art-circle" style="color:#f36b3f;border-color:#f36b3f;">2032</div>
+    <a class="project-card harlem reveal" href="projects/harlem-2032.html">
+      <div class="project-art">
+        <div class="art-circle">H2032</div>
       </div>
       <div class="project-info">
         <div class="project-number">PROJECT 03 · COMMUNITY & EVENTS</div>
         <h3>Harlem 2032</h3>
-        <p>Creative direction, content strategy, and project management supporting community engagement and a shared vision for Harlem.</p>
+        <p>Community engagement and event communications developed with CCNY and the Greater Harlem Chamber of Commerce.</p>
         <div class="project-meta">CREATIVE STRATEGY · EVENTS · PROJECT MANAGEMENT</div>
         <div class="project-cta">EXPLORE PROJECT <span>↗</span></div>
       </div>
@@ -864,28 +923,10 @@ footer a { color: white; }
   </div>
 </section>
 
-
-<section class="other-work">
-  <div class="section-label reveal">03 / Beyond the featured work</div>
-  <h2 class="reveal">More ways to make<br>an impact.</h2>
-  <div class="other-grid">
-    <article class="other-card reveal">
-      <small>COMMUNITY · FUNDRAISING · BRAND IDENTITY</small>
-      <h3>We Must Plant / Hope For Sudan</h3>
-      <p>Creative communications, visual identity, and fundraising storytelling supporting community-led initiatives.</p>
-    </article>
-    <article class="other-card reveal">
-      <small>EVENTS · CREATIVE STRATEGY · PROJECT MANAGEMENT</small>
-      <h3>Harlem 2032</h3>
-      <p>Community engagement and event communications developed with the CCNY Office of Community Engagement and the Greater Harlem Chamber of Commerce.</p>
-    </article>
-  </div>
-</section>
-
 <section class="about" id="about">
   <div class="about-grid">
     <div class="reveal">
-      <div class="section-label">04 / A little about me</div>
+      <div class="section-label">03 / A little about me</div>
       <h2>Strategy<br>with a <span>human</span><br>perspective.</h2>
     </div>
     <div class="about-copy reveal">
@@ -923,7 +964,7 @@ footer a { color: white; }
 </section>
 
 <section class="impact">
-  <div class="section-label reveal">05 / Selected impact</div>
+  <div class="section-label reveal">04 / Selected impact</div>
   <h2 class="reveal">Work that moves<br>beyond the screen.</h2>
   <div class="stats">
     <div class="stat reveal">
@@ -942,7 +983,7 @@ footer a { color: white; }
 </section>
 
 <section class="experience" id="experience">
-  <div class="section-label reveal">06 / Experience</div>
+  <div class="section-label reveal">05 / Experience</div>
   <h2 class="reveal">Where I've<br>made a difference.</h2>
 
   <div class="experience-row reveal">
@@ -950,16 +991,19 @@ footer a { color: white; }
     <p>Content Strategist & Event Coordinator<br>Integrated content, event storytelling, and digital communications.</p>
     <small>JAN 2026 – PRESENT</small>
   </div>
+
   <div class="experience-row reveal">
     <strong>We Must Plant / Hope For Sudan</strong>
     <p>Copywriter & Art Director<br>Fundraising communications, visual identity, and campaign storytelling.</p>
     <small>AUG 2024 – PRESENT</small>
   </div>
+
   <div class="experience-row reveal">
     <strong>Harlem 2032</strong>
     <p>Art Director · Content Strategist · Project Manager<br>Community event communications and creative development.</p>
     <small>AUG 2023 – JAN 2025</small>
   </div>
+
   <div class="experience-row reveal">
     <strong>Exit Escape Room NYC</strong>
     <p>Host & Moderator<br>Guest experience, operations, staff mentoring, and reservations.</p>
@@ -968,7 +1012,7 @@ footer a { color: white; }
 </section>
 
 <section class="education">
-  <div class="section-label">07 / Education & credentials</div>
+  <div class="section-label">06 / Education & credentials</div>
   <h2>Education</h2>
   <p>
     City College of New York · B.A. Advertising & Public Relations · June 2026<br>
@@ -983,7 +1027,7 @@ footer a { color: white; }
 </section>
 
 <section class="contact" id="contact">
-  <div class="section-label reveal">08 / Let's connect</div>
+  <div class="section-label reveal">07 / Let's connect</div>
   <h2 class="reveal">Let's make<br>something<br>meaningful.</h2>
   <p class="reveal">Interested in working together? I'd love to hear from you.</p>
   <a class="reveal" href="https://www.linkedin.com/in/nazirabdulkareem/" target="_blank" rel="noopener">CONNECT ON LINKEDIN ↗</a>
