@@ -1,0 +1,760 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pret Perks | Nazir Abdulkareem</title>
+  <meta name="description" content="A conceptual Pret A Manger loyalty campaign exploring audience strategy, integrated media planning, and creative development.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --burgundy: #97002f;
+      --burgundy-dark: #680020;
+      --cream: #f8f4ed;
+      --paper: #fffdf9;
+      --ink: #292725;
+      --muted: #77716b;
+      --line: #e5ddd3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 7%;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-name {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .back-link {
+      font-size: 13px;
+      color: var(--muted);
+      transition: color .2s;
+    }
+
+    .back-link:hover {
+      color: var(--burgundy);
+    }
+
+    .hero {
+      background: var(--burgundy);
+      color: white;
+      padding: 105px 9% 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "PRET";
+      position: absolute;
+      right: -20px;
+      bottom: -105px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(180px, 32vw, 440px);
+      font-weight: 700;
+      color: rgba(255,255,255,.045);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      margin: 26px 0;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 8vw, 100px);
+      font-weight: 500;
+      line-height: 1.04;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 em {
+      font-weight: 500;
+    }
+
+    .hero-description {
+      max-width: 590px;
+      color: rgba(255,255,255,.84);
+      font-size: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 35px;
+      margin-top: 55px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255,255,255,.25);
+      position: relative;
+      z-index: 1;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+    }
+
+    .meta-value {
+      display: block;
+      margin-top: 5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: auto;
+      padding: 0 7%;
+    }
+
+    section {
+      padding: 95px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-label {
+      color: var(--burgundy);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(35px, 5vw, 56px);
+      line-height: 1.15;
+      font-weight: 500;
+      margin-bottom: 25px;
+    }
+
+    .intro {
+      max-width: 760px;
+      color: #625d57;
+      font-size: 16px;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: start;
+    }
+
+    .detail-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 30px;
+    }
+
+    .detail-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .detail-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .audience-card {
+      padding: 28px;
+      background: var(--paper);
+      border-top: 3px solid var(--burgundy);
+    }
+
+    .audience-card h3 {
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .audience-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .strategy-panel {
+      margin-top: 40px;
+      background: var(--burgundy);
+      color: white;
+      padding: 55px;
+    }
+
+    .strategy-panel .quote {
+      max-width: 850px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1.2;
+    }
+
+    .strategy-panel p {
+      margin-top: 20px;
+      color: rgba(255,255,255,.75);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 38px;
+    }
+
+    .media-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 25px;
+    }
+
+    .media-card span {
+      color: var(--burgundy);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .media-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      font-weight: 500;
+      margin: 12px 0 8px;
+    }
+
+    .media-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .creative-intro {
+      margin-bottom: 35px;
+    }
+
+    .creative-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .creative-panel {
+      min-height: 320px;
+      background: var(--burgundy);
+      color: white;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .creative-panel.light {
+      background: #eee6dc;
+      color: var(--ink);
+    }
+
+    .creative-panel.dark {
+      background: #292725;
+      color: white;
+    }
+
+    .creative-panel .creative-number {
+      font-size: 10px;
+      letter-spacing: 2px;
+      opacity: .7;
+    }
+
+    .creative-panel h3 {
+      max-width: 400px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.12;
+      font-weight: 500;
+    }
+
+    .creative-panel p {
+      margin-top: 15px;
+      font-size: 13px;
+      opacity: .8;
+    }
+
+    .creative-panel .star {
+      position: absolute;
+      right: 20px;
+      top: 5px;
+      font-size: 115px;
+      opacity: .12;
+    }
+
+    .contribution {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .contribution-item {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .disclaimer {
+      margin-top: 35px;
+      padding: 20px;
+      background: #eee6dc;
+      color: #665e55;
+      font-size: 12px;
+    }
+
+    .closing {
+      background: var(--burgundy-dark);
+      color: white;
+      padding: 75px 9%;
+      text-align: center;
+    }
+
+    .closing h2 {
+      font-size: clamp(35px, 5vw, 58px);
+    }
+
+    .closing p {
+      color: rgba(255,255,255,.75);
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .closing a {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,.65);
+      padding: 12px 24px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all .2s;
+    }
+
+    .closing a:hover {
+      background: white;
+      color: var(--burgundy-dark);
+    }
+
+    footer {
+      padding: 25px 7%;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        padding: 75px 7%;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .two-column,
+      .audience-grid,
+      .media-grid,
+      .creative-grid,
+      .contribution {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .strategy-panel {
+        padding: 32px;
+      }
+
+      .hero-meta {
+        gap: 20px;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <a class="nav-name" href="../index.html">Nazir Abdulkareem</a>
+    <a class="back-link" href="../index.html#work">← Back to Selected Work</a>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Advertising Campaign / Media Strategy</div>
+
+    <h1>Pret Perks:<br><em>The More You Pret,<br>the More You Get.</em></h1>
+
+    <p class="hero-description">
+      A conceptual loyalty campaign built around turning everyday
+      purchases into rewarding brand experiences through strategic
+      messaging, integrated media planning, and creative development.
+    </p>
+
+    <div class="hero-meta">
+      <div>
+        <span class="meta-label">Brand</span>
+        <span class="meta-value">Pret A Manger</span>
+      </div>
+
+      <div>
+        <span class="meta-label">Project</span>
+        <span class="meta-value">Pret Perks</span>
+      </div>
+
+      <div>
+        <span class="meta-label">Focus</span>
+        <span class="meta-value">Loyalty & Engagement</span>
+      </div>
+
+      <div>
+        <span class="meta-label">Year</span>
+        <span class="meta-value">2025</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="section-label">01 / The Brief</div>
+
+      <div class="two-column">
+        <div>
+          <h2>Making every visit more rewarding.</h2>
+        </div>
+
+        <div>
+          <p class="intro">
+            This campaign explores how Pret A Manger could use its
+            Pret Perks rewards program to strengthen customer loyalty
+            and encourage repeat engagement.
+          </p>
+
+          <br>
+
+          <p class="intro">
+            Rather than focusing solely on the convenience of grabbing
+            a coffee or meal, the concept positions every purchase as
+            an opportunity to receive something extra.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">02 / Audience & Insight</div>
+
+      <h2>Understanding the everyday customer.</h2>
+
+      <p class="intro">
+        The proposal examined Pret's urban customer base, focusing
+        on consumers who value quality, convenience, and experiences
+        that fit naturally into their routines.
+      </p>
+
+      <div class="audience-grid">
+        <div class="audience-card">
+          <h3>Young Professionals</h3>
+          <p>
+            Urban consumers balancing busy schedules who appreciate
+            convenient, quality food and coffee.
+          </p>
+        </div>
+
+        <div class="audience-card">
+          <h3>Students</h3>
+          <p>
+            Consumers looking for accessible food options and
+            additional value from their everyday purchases.
+          </p>
+        </div>
+
+        <div class="audience-card">
+          <h3>Convenience-Driven Consumers</h3>
+          <p>
+            Customers who value efficient service, digital
+            experiences, and meaningful rewards.
+          </p>
+        </div>
+      </div>
+
+      <div class="detail-card" style="margin-top:20px;">
+        <h3>Research & Competitive Analysis</h3>
+        <p>
+          The proposal incorporated demographic and psychographic
+          research alongside a SWOT analysis and a competitive
+          comparison involving Starbucks, Panera Bread, and
+          Paris Baguette.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">03 / Creative Strategy</div>
+
+      <h2>Turning loyalty into an experience.</h2>
+
+      <p class="intro">
+        The central strategy was to make the value of Pret Perks
+        tangible at every customer touchpoint. The campaign
+        connects everyday purchases with the anticipation of
+        exclusive perks, free treats, and rewards.
+      </p>
+
+      <div class="strategy-panel">
+        <div class="eyebrow">The Campaign Message</div>
+
+        <div class="quote">
+          “The more you Pret, the more you get!”
+        </div>
+
+        <p>
+          EVERY SIP. EVERY BITE. EVERY VISIT.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">04 / Integrated Media Plan</div>
+
+      <h2>Meeting customers throughout their day.</h2>
+
+      <p class="intro">
+        The proposed media strategy used a combination of digital,
+        traditional, and out-of-home placements to build awareness
+        and encourage loyalty program engagement.
+      </p>
+
+      <div class="media-grid">
+        <div class="media-card">
+          <span>01 / Digital</span>
+          <h3>Social Media</h3>
+          <p>
+            Instagram, TikTok, and X to maintain visibility and
+            communicate campaign messaging.
+          </p>
+        </div>
+
+        <div class="media-card">
+          <span>02 / Print</span>
+          <h3>Print Advertising</h3>
+          <p>
+            Proposed placements in The New York Times and
+            The New York Post.
+          </p>
+        </div>
+
+        <div class="media-card">
+          <span>03 / Broadcast</span>
+          <h3>Radio & Television</h3>
+          <p>
+            Proposed radio spots and local television placements
+            to broaden campaign reach.
+          </p>
+        </div>
+
+        <div class="media-card">
+          <span>04 / Out of Home</span>
+          <h3>Transit & Billboards</h3>
+          <p>
+            Subway carts and billboards to reinforce campaign
+            awareness in high-traffic environments.
+          </p>
+        </div>
+
+        <div class="media-card">
+          <span>05 / Owned Media</span>
+          <h3>Pret Website</h3>
+          <p>
+            Website presence as an ongoing destination for
+            campaign information and customer engagement.
+          </p>
+        </div>
+
+        <div class="media-card">
+          <span>06 / In-Store</span>
+          <h3>Customer Touchpoints</h3>
+          <p>
+            Promotional materials throughout the customer
+            experience, from purchase to takeaway.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">05 / Creative Development</div>
+
+      <div class="creative-intro">
+        <h2>Bringing Pret Perks to life.</h2>
+
+        <p class="intro">
+          The creative direction translated the loyalty concept
+          into promotional messaging and visual applications
+          designed to keep rewards top of mind.
+        </p>
+      </div>
+
+      <div class="creative-grid">
+
+        <div class="creative-panel">
+          <span class="creative-number">CONCEPT 01 / PROMOTIONAL MESSAGING</span>
+          <span class="star">✦</span>
+          <div>
+            <h3>Chasing Stars.<br>Never Tasted So Sweet.</h3>
+            <p>
+              Connecting the anticipation of rewards with
+              Pret's everyday food and coffee experience.
+            </p>
+          </div>
+        </div>
+
+        <div class="creative-panel light">
+          <span class="creative-number">CONCEPT 02 / LOYALTY ENGAGEMENT</span>
+          <span class="star">✦</span>
+          <div>
+            <h3>Good Things Come to Those Who Wait.</h3>
+            <p>
+              A promotional concept emphasizing the value
+              of continued participation in Pret Perks.
+            </p>
+          </div>
+        </div>
+
+        <div class="creative-panel dark">
+          <span class="creative-number">CONCEPT 03 / IN-STORE</span>
+          <span class="star">✦</span>
+          <div>
+            <h3>Every Visit Is an Opportunity.</h3>
+            <p>
+              Table tents, digital menu boards, flyers,
+              napkin holders, and other in-store materials.
+            </p>
+          </div>
+        </div>
+
+        <div class="creative-panel">
+          <span class="creative-number">CONCEPT 04 / TAKEAWAY BRANDING</span>
+          <span class="star">✦</span>
+          <div>
+            <h3>Take the Rewards With You.</h3>
+            <p>
+              Coffee sleeves, receipts, promotional cups,
+              and branded packaging as recurring reminders.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">06 / My Contribution</div>
+
+      <h2>Strategy meets creative execution.</h2>
+
+      <p class="intro">
+        Developed as a comprehensive advertising and media plan
+        proposal, the project brought together research,
+        strategic planning, messaging, and creative development.
+      </p>
+
+      <div class="contribution">
+        <div class="contribution-item">Campaign Concept Development</div>
+        <div class="contribution-item">Audience & Consumer Research</div>
+        <div class="contribution-item">Competitive Analysis</div>
+        <div class="contribution-item">Creative Strategy & Messaging</div>
+        <div class="contribution-item">Integrated Media Planning</div>
+        <div class="contribution-item">Advertising Concepts & Mockups</div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Project context:</strong> This is an independent
+        conceptual campaign proposal. It was not commissioned by
+        or executed for Pret A Manger. Media placements and budget
+        figures represent proposed recommendations, not actual
+        campaign spending or performance results.
+      </div>
+    </section>
+
+  </main>
+
+  <div class="closing">
+    <div class="eyebrow">More Selected Work</div>
+    <h2>Explore more projects.</h2>
+    <p>Discover more of my work across strategy, marketing, and creative development.</p>
+    <a href="../index.html#work">Return to Portfolio</a>
+  </div>
+
+  <footer>
+    <span>© 2026 Nazir Abdulkareem</span>
+    <span>Campaign Strategy · Creative Direction · Integrated Marketing</span>
+  </footer>
+
+</body>
+</html>
