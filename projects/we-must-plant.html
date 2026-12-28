@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#173b2d">
+
   <meta name="description" content="We Must Plant / Hope For Sudan: creative direction, fundraising communications, and storytelling rooted in food sovereignty and community resilience.">
+
   <title>We Must Plant | Nazir Abdulkareem</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,158 +15,1058 @@
 
   <style>
     :root {
-      --forest: #173b2d;
-      --forest-light: #28533e;
-      --leaf: #78936b;
-      --cream: #f4f0e5;
-      --paper: #fffdf7;
-      --earth: #b58a60;
-      --red: #a83d36;
-      --black: #20231f;
-      --muted: #77786d;
-      --line: rgba(32,35,31,.15);
+      --forest: #173d30;
+      --forest-dark: #102c23;
+      --green: #53745a;
+      --sage: #a6b39a;
+      --cream: #f3efe3;
+      --paper: #faf8f1;
+      --earth: #b18a60;
+      --gold: #d6b76c;
+      --ink: #202820;
+      --muted: #687267;
+      --line: rgba(32, 40, 32, .16);
+      --red: #a83c37;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      background: var(--paper);
-      color: var(--black);
-      font-family: "DM Sans", sans-serif;
-      line-height: 1.7;
+      padding: 0;
     }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1160px, calc(100% - 48px)); margin: auto; }
 
-    nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 max(24px, calc((100vw - 1160px)/2));
-      border-bottom: 1px solid var(--line);
-      background: rgba(255,253,247,.96);
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .topline {
+      height: 5px;
+      background: linear-gradient(
+        90deg,
+        #bd443d 0 25%,
+        #f5f0e5 25% 50%,
+        #242a25 50% 75%,
+        #496d4d 75% 100%
+      );
+    }
+
+    header {
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(12px);
+      background: rgba(250, 248, 241, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
-    .brand {
-      font-weight: 700;
-      letter-spacing: -.04em;
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
       color: var(--forest);
-      font-size: 15px;
-    }
-    .nav-links { display: flex; gap: 26px; font-size: 13px; color: #55594f; }
-    .nav-links a:hover { color: var(--red); }
-
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: .19em;
-      text-transform: uppercase;
       font-weight: 700;
+      font-size: 21px;
+      letter-spacing: -.08em;
     }
-    h1, h2, h3, p { margin-top: 0; }
 
-    .hero {
-      background: var(--forest);
-      color: var(--cream);
-      min-height: 690px;
-      position: relative;
-      overflow: hidden;
+    .nav {
       display: flex;
       align-items: center;
-      padding: 105px 0;
+      gap: 27px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
     }
-    .hero:before {
+
+    .nav a {
+      transition: color .2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--earth);
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--forest);
+      color: var(--cream);
+      padding: 112px 0 100px;
+    }
+
+    .hero::before {
       content: "";
       position: absolute;
-      width: 620px;
-      height: 620px;
-      right: -100px;
-      top: 35px;
-      border: 1px solid rgba(244,240,229,.18);
+      width: 590px;
+      height: 590px;
+      border: 1px solid rgba(214, 183, 108, .2);
       border-radius: 50%;
-      box-shadow: 0 0 0 45px rgba(244,240,229,.025),
-                  0 0 0 90px rgba(244,240,229,.025),
-                  0 0 0 135px rgba(244,240,229,.025);
+      right: -140px;
+      top: -230px;
+      box-shadow:
+        0 0 0 35px rgba(214, 183, 108, .035),
+        0 0 0 75px rgba(214, 183, 108, .025),
+        0 0 0 120px rgba(214, 183, 108, .018);
     }
-    .hero:after {
-      content: "نزرع";
+
+    .hero::after {
+      content: "";
       position: absolute;
-      right: 8%;
-      bottom: 2%;
-      font-size: clamp(120px, 20vw, 260px);
-      line-height: 1;
-      color: rgba(244,240,229,.045);
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(214, 183, 108, .17);
+      transform: rotate(45deg);
+      right: 13%;
+      bottom: -210px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold);
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
     }
-    .hero-content { max-width: 790px; position: relative; z-index: 1; }
-    .hero .eyebrow { color: #d5b17e; }
-    h1 {
-      font: 600 clamp(58px, 9vw, 112px)/.98 "Playfair Display", serif;
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      max-width: 800px;
+      margin: 27px 0 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(54px, 8vw, 100px);
+      font-weight: 500;
       letter-spacing: -.055em;
-      margin: 25px 0;
+      line-height: .99;
     }
-    .hero-copy {
-      color: rgba(244,240,229,.8);
-      max-width: 580px;
-      font-size: 18px;
+
+    .hero h1 span {
+      display: block;
+      color: var(--gold);
+      font-style: italic;
     }
+
+    .hero-description {
+      max-width: 590px;
+      color: rgba(243, 239, 227, .77);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
     .hero-meta {
       display: flex;
-      gap: 38px;
       flex-wrap: wrap;
-      margin-top: 50px;
-      color: rgba(244,240,229,.7);
+      gap: 28px;
+      margin-top: 48px;
+      padding-top: 23px;
+      border-top: 1px solid rgba(243, 239, 227, .2);
+      color: rgba(243, 239, 227, .72);
       font-size: 12px;
     }
+
     .hero-meta strong {
       display: block;
-      color: var(--cream);
-      font-size: 13px;
       margin-bottom: 4px;
-    }
-    .flag-line {
-      display: flex;
-      width: 110px;
-      height: 5px;
-      margin-top: 35px;
-    }
-    .flag-line span { flex: 1; }
-    .flag-line span:nth-child(1) { background: #bd4239; }
-    .flag-line span:nth-child(2) { background: #f5f0e4; }
-    .flag-line span:nth-child(3) { background: #252721; }
-    .flag-line span:nth-child(4) { background: #658b58; }
-
-    .section-label { color: var(--red); margin-bottom: 18px; }
-    h2 {
-      font: 600 clamp(36px, 5vw, 58px)/1.08 "Playfair Display", serif;
-      letter-spacing: -.04em;
-      color: var(--forest);
-      margin-bottom: 25px;
+      color: var(--cream);
+      font-size: 11px;
+      letter-spacing: .09em;
+      text-transform: uppercase;
     }
 
-    .intro {
-      padding: 120px 0;
+    .section {
+      padding: 105px 0;
+    }
+
+    .section-dark {
+      background: var(--forest-dark);
+      color: var(--cream);
+    }
+
+    .section-cream {
+      background: var(--cream);
+    }
+
+    .section-label {
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .section-dark .section-label {
+      color: var(--gold);
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 26px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 5vw, 58px);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+
+    .section-heading em {
+      color: var(--green);
+    }
+
+    .section-dark .section-heading em {
+      color: var(--gold);
+    }
+
+    .lead {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    .section-dark .lead {
+      color: rgba(243, 239, 227, .7);
+    }
+
+    .two-column {
       display: grid;
-      grid-template-columns: .8fr 1.2fr;
+      grid-template-columns: 1.05fr .95fr;
       gap: 90px;
       align-items: start;
     }
-    .intro p { font-size: 17px; color: #55594f; }
-    .intro .lead { font-size: 22px; color: var(--black); line-height: 1.55; }
 
-    .purpose {
-      background: var(--cream);
-      padding: 105px 0;
+    .statement {
+      padding: 34px;
+      border-left: 3px solid var(--earth);
+      background: rgba(177, 138, 96, .09);
     }
-    .purpose-grid {
+
+    .statement p {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      line-height: 1.45;
+    }
+
+    .statement small {
+      display: block;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 65px;
+      background: rgba(243, 239, 227, .16);
+      border: 1px solid rgba(243, 239, 227, .16);
+    }
+
+    .principle {
+      min-height: 190px;
+      padding: 29px;
+      background: var(--forest-dark);
+    }
+
+    .principle-number {
+      margin-bottom: 25px;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+    }
+
+    .principle h3 {
+      margin-bottom: 9px;
+      font-size: 16px;
+    }
+
+    .principle p {
+      color: rgba(243, 239, 227, .63);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .impact-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 58px;
+      padding-top: 35px;
+      border-top: 1px solid var(--line);
+    }
+
+    .impact-number {
+      color: var(--forest);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 5vw, 58px);
+      letter-spacing: -.04em;
+      line-height: 1.1;
+    }
+
+    .impact-label {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .work-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .work-intro .lead {
+      max-width: 390px;
+      font-size: 14px;
+    }
+
+    .campaign-list {
+      border-top: 1px solid rgba(243, 239, 227, .2);
+    }
+
+    .campaign {
+      display: grid;
+      grid-template-columns: 90px 1fr 1fr;
+      gap: 35px;
+      padding: 35px 0;
+      border-bottom: 1px solid rgba(243, 239, 227, .2);
+    }
+
+    .campaign-index {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+    }
+
+    .campaign h3 {
+      margin-bottom: 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .campaign p {
+      color: rgba(243, 239, 227, .68);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .campaign-type {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .campaign-detail {
+      align-self: center;
+      padding-left: 25px;
+      border-left: 1px solid rgba(243, 239, 227, .2);
+    }
+
+    .campaign-detail strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--cream);
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .campaign-detail span {
+      color: rgba(243, 239, 227, .6);
+      font-size: 12px;
+    }
+
+    .role-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
+      gap: 55px;
+      margin-top: 50px;
     }
-    .purpose-art {
-      min-height: 420px
+
+    .role-card {
+      padding: 32px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .role-card h3 {
+      margin-bottom: 20px;
+      color: var(--forest);
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 500;
+    }
+
+    .role-card ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .role-card li {
+      margin: 11px 0;
+      padding-left: 5px;
+    }
+
+    .closing {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0;
+      background: var(--forest);
+      color: var(--cream);
+      text-align: center;
+    }
+
+    .closing::before {
+      content: "و";
+      position: absolute;
+      top: -110px;
+      right: 7%;
+      color: rgba(214, 183, 108, .07);
+      font-family: serif;
+      font-size: 440px;
+      line-height: 1;
+    }
+
+    .closing-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .closing h2 {
+      max-width: 780px;
+      margin: 0 auto 22px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 62px);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .closing p {
+      max-width: 550px;
+      margin: 0 auto;
+      color: rgba(243, 239, 227, .7);
+      font-size: 15px;
+    }
+
+    .closing-link {
+      display: inline-flex;
+      margin-top: 35px;
+      padding: 14px 23px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .closing-link:hover {
+      background: var(--gold);
+      color: var(--forest-dark);
+    }
+
+    footer {
+      padding: 25px 0;
+      background: var(--forest-dark);
+      border-top: 1px solid rgba(243, 239, 227, .15);
+      color: rgba(243, 239, 227, .55);
+      font-size: 11px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 36px, 1160px);
+      }
+
+      .header-inner {
+        min-height: 66px;
+      }
+
+      .nav {
+        gap: 13px;
+        font-size: 9px;
+      }
+
+      .back-link {
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 85px 0 75px;
+      }
+
+      .hero-meta {
+        gap: 20px;
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .two-column {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .principles {
+        grid-template-columns: 1fr;
+      }
+
+      .principle {
+        min-height: auto;
+      }
+
+      .impact-strip {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .work-intro {
+        display: block;
+      }
+
+      .work-intro .lead {
+        margin-top: 18px;
+      }
+
+      .campaign {
+        grid-template-columns: 40px 1fr;
+        gap: 15px;
+      }
+
+      .campaign-detail {
+        grid-column: 2;
+        padding: 17px 0 0;
+        border-left: 0;
+        border-top: 1px solid rgba(243, 239, 227, .2);
+      }
+
+      .role-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .closing {
+        padding: 75px 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .nav {
+        gap: 9px;
+        font-size: 8px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .back-link {
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="topline"></div>
+
+<header>
+  <div class="container header-inner">
+    <a class="logo" href="../index.html">NA.</a>
+
+    <nav class="nav" aria-label="Page navigation">
+      <a href="#story">Story</a>
+      <a href="#approach">Approach</a>
+      <a href="#work">Work</a>
+      <a href="#contribution">Role</a>
+    </nav>
+
+    <a class="back-link" href="../index.html">← Portfolio</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="eyebrow">Selected Work / 2024–Present</div>
+
+      <h1>
+        We Must
+        <span>Plant.</span>
+      </h1>
+
+      <p class="hero-description">
+        Communications, creative direction, and fundraising storytelling
+        supporting community-led initiatives in Sudan. A project grounded
+        in the belief that food sovereignty is inseparable from dignity,
+        resilience, and the ability to shape one's future.
+      </p>
+
+      <div class="hero-meta">
+        <div>
+          <strong>Organization</strong>
+          We Must Plant / Hope For Sudan
+        </div>
+        <div>
+          <strong>My Role</strong>
+          Copywriter & Art Director
+        </div>
+        <div>
+          <strong>Period</strong>
+          August 2024 – Present
+        </div>
+        <div>
+          <strong>Focus</strong>
+          Fundraising & Communications
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="story">
+    <div class="container two-column">
+
+      <div class="reveal">
+        <div class="section-label">01 / The Context</div>
+
+        <h2 class="section-heading">
+          Beyond aid. Toward <em>food sovereignty.</em>
+        </h2>
+
+        <p class="lead">
+          We Must Plant, also known as Hope For Sudan, supports initiatives
+          centered on agricultural development, local food systems, and
+          community resilience.
+        </p>
+
+        <p class="lead" style="margin-top:20px;">
+          Its work includes supporting the Farm Alliance in Gezira and
+          Managil, with an emphasis on seeds, irrigation canals, and the
+          conditions communities need to sustain food production.
+        </p>
+      </div>
+
+      <div class="statement reveal">
+        <p>
+          Food sovereignty is about more than access to food. It is about
+          the ability of communities to cultivate, sustain, and shape
+          their own futures.
+        </p>
+        <small>Central communications theme</small>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section-dark" id="approach">
+    <div class="container">
+
+      <div class="reveal">
+        <div class="section-label">02 / The Approach</div>
+
+        <h2 class="section-heading">
+          Storytelling with <em>purpose.</em>
+        </h2>
+
+        <p class="lead">
+          The communications approach connects organizational identity,
+          fundraising, and public engagement. Rather than treating each
+          initiative as an isolated appeal, the work builds a broader
+          narrative around community-led development.
+        </p>
+      </div>
+
+      <div class="principles reveal">
+
+        <article class="principle">
+          <div class="principle-number">01</div>
+          <h3>Identity</h3>
+          <p>
+            Develop a recognizable visual identity and a consistent
+            communications voice across initiatives.
+          </p>
+        </article>
+
+        <article class="principle">
+          <div class="principle-number">02</div>
+          <h3>Storytelling</h3>
+          <p>
+            Translate organizational priorities into accessible,
+            meaningful narratives that connect with audiences.
+          </p>
+        </article>
+
+        <article class="principle">
+          <div class="principle-number">03</div>
+          <h3>Engagement</h3>
+          <p>
+            Support fundraising and public participation through
+            campaign communications and community-centered messaging.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+
+      <div class="reveal">
+        <div class="section-label">03 / Impact</div>
+
+        <h2 class="section-heading">
+          Communications that support <em>collective action.</em>
+        </h2>
+
+        <p class="lead">
+          The organization has raised more than $80,100 through its
+          fundraising efforts. This figure reflects the broader
+          organizational fundraising effort, not solely work attributable
+          to any single campaign or contributor.
+        </p>
+      </div>
+
+      <div class="impact-strip reveal">
+
+        <div>
+          <div class="impact-number">$80,100+</div>
+          <div class="impact-label">
+            Overall organizational fundraising
+          </div>
+        </div>
+
+        <div>
+          <div class="impact-number">$15,000</div>
+          <div class="impact-label">
+            Raised through the 2025 Ramadan Fundraiser
+          </div>
+        </div>
+
+        <div>
+          <div class="impact-number">2024–Now</div>
+          <div class="impact-label">
+            Ongoing communications and creative contributions
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="work">
+    <div class="container">
+
+      <div class="work-intro reveal">
+        <div>
+          <div class="section-label">04 / Selected Work</div>
+
+          <h2 class="section-heading">
+            Building the story, <em>campaign by campaign.</em>
+          </h2>
+        </div>
+
+        <p class="lead">
+          A selection of communications, creative direction, and
+          fundraising initiatives contributing to the organization's
+          public identity and mission.
+        </p>
+      </div>
+
+      <div class="campaign-list">
+
+        <article class="campaign reveal">
+          <div class="campaign-index">01</div>
+
+          <div>
+            <span class="campaign-type">Fundraising Campaign / 2025</span>
+            <h3>Ramadan Fundraiser</h3>
+            <p>
+              A fundraising initiative centered on communicating the
+              organization's mission and encouraging meaningful
+              community participation during Ramadan.
+            </p>
+          </div>
+
+          <div class="campaign-detail">
+            <strong>$15,000 raised</strong>
+            <span>
+              Copywriting, data analysis, and campaign reporting.
+            </span>
+          </div>
+        </article>
+
+        <article class="campaign reveal">
+          <div class="campaign-index">02</div>
+
+          <div>
+            <span class="campaign-type">Community Engagement / 2025</span>
+            <h3>Taste of Sudan</h3>
+            <p>
+              A community-centered initiative connecting food,
+              culture, and conversation. The event included a speaker
+              from Gezira, bringing attention to the agricultural
+              context behind the organization's work.
+            </p>
+          </div>
+
+          <div class="campaign-detail">
+            <strong>Community storytelling</strong>
+            <span>
+              Highlighting the connection between culture,
+              agriculture, and food sovereignty.
+            </span>
+          </div>
+        </article>
+
+        <article class="campaign reveal">
+          <div class="campaign-index">03</div>
+
+          <div>
+            <span class="campaign-type">Brand Development / Ongoing</span>
+            <h3>Visual Identity & Rebrand</h3>
+            <p>
+              Contributed to the organization's rebrand through
+              logo development, visual identity, and creative
+              direction intended to create a more recognizable
+              and cohesive public presence.
+            </p>
+          </div>
+
+          <div class="campaign-detail">
+            <strong>Identity development</strong>
+            <span>
+              Logo, visual direction, and communications consistency.
+            </span>
+          </div>
+        </article>
+
+        <article class="campaign reveal">
+          <div class="campaign-index">04</div>
+
+          <div>
+            <span class="campaign-type">Agricultural Development / Ongoing</span>
+            <h3>Farm Alliance</h3>
+            <p>
+              Communications supporting the Farm Alliance in
+              Gezira and Managil, including the broader mission
+              around seeds, irrigation infrastructure, and
+              locally sustained food production.
+            </p>
+          </div>
+
+          <div class="campaign-detail">
+            <strong>Food sovereignty</strong>
+            <span>
+              Communicating the importance of agricultural
+              infrastructure and community resilience.
+            </span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contribution">
+    <div class="container">
+
+      <div class="reveal">
+        <div class="section-label">05 / My Contribution</div>
+
+        <h2 class="section-heading">
+          Creative thinking. <em>Meaningful execution.</em>
+        </h2>
+
+        <p class="lead">
+          My contribution brings together writing, visual identity,
+          campaign communications, and analytical support.
+          The objective is to make the organization's work easier
+          to understand, communicate, and engage with.
+        </p>
+      </div>
+
+      <div class="role-grid reveal">
+
+        <article class="role-card">
+          <h3>Creative & Communications</h3>
+          <ul>
+            <li>Copywriting and campaign messaging</li>
+            <li>Brand identity and logo development</li>
+            <li>Art direction and visual communication</li>
+            <li>Fundraising and community-centered storytelling</li>
+            <li>Communications materials and campaign content</li>
+          </ul>
+        </article>
+
+        <article class="role-card">
+          <h3>Strategy & Support</h3>
+          <ul>
+            <li>Fundraising campaign support</li>
+            <li>Data analysis and reporting</li>
+            <li>Organizational storytelling and positioning</li>
+            <li>Communications planning</li>
+            <li>Project organization through Notion</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="container closing-content">
+
+      <div class="eyebrow" style="justify-content:center;">
+        The Work Continues
+      </div>
+
+      <h2>
+        Supporting communities in cultivating their own futures.
+      </h2>
+
+      <p>
+        We Must Plant represents the role communications can play
+        in connecting people to a mission, strengthening public
+        understanding, and supporting collective action.
+      </p>
+
+      <a class="closing-link" href="../index.html">
+        Explore More Work →
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© 2026 Nazir Abdulkareem</span>
+    <span>Creative Direction · Communications · Campaign Strategy</span>
+  </div>
+</footer>
+
+<script>
+  const revealElements = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    revealElements.forEach((element) => observer.observe(element));
+  } else {
+    revealElements.forEach((element) => {
+      element.classList.add('visible');
+    });
+  }
+</script>
+
+</body>
+</html>
