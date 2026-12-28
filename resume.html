@@ -15,7 +15,7 @@
 <style>
 :root {
   --bg: #f4f5f7;
-  --surface: #ffffff;
+  --surface: #fff;
   --ink: #17191f;
   --muted: #707784;
   --blue: #4263eb;
@@ -23,30 +23,18 @@
   --dark: #111318;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-
 body {
   background: var(--bg);
   color: var(--ink);
   font-family: "DM Sans", sans-serif;
   line-height: 1.65;
 }
-
 a { color: inherit; text-decoration: none; }
-
-.container {
-  width: min(1080px, 88%);
-  margin: auto;
-}
+.container { width: min(1080px, 88%); margin: auto; }
 
 /* NAVIGATION */
-
 .topbar {
   position: sticky;
   top: 0;
@@ -55,7 +43,6 @@ a { color: inherit; text-decoration: none; }
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
 }
-
 .nav-inner {
   width: min(1080px, 88%);
   height: 72px;
@@ -64,28 +51,19 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   justify-content: space-between;
 }
-
 .logo {
   font-family: "Space Grotesk", sans-serif;
   font-size: 21px;
   font-weight: 700;
   letter-spacing: -.08em;
 }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 27px;
-}
-
+.nav-links { display: flex; align-items: center; gap: 27px; }
 .nav-links a {
   font-size: 12px;
   font-weight: 600;
   color: #555c68;
 }
-
 .nav-links a:hover { color: var(--blue); }
-
 .menu-toggle {
   display: none;
   border: 0;
@@ -94,14 +72,12 @@ a { color: inherit; text-decoration: none; }
   cursor: pointer;
 }
 
-/* PAGE INTRO */
-
+/* HERO */
 .page-hero {
   background: var(--dark);
   color: white;
   padding: 75px 0 85px;
 }
-
 .eyebrow {
   color: #aab5d1;
   font-family: "DM Mono", monospace;
@@ -110,16 +86,13 @@ a { color: inherit; text-decoration: none; }
   text-transform: uppercase;
   margin-bottom: 20px;
 }
-
 .page-hero h1 {
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(48px, 7vw, 82px);
   line-height: .98;
   letter-spacing: -.075em;
 }
-
 .page-hero h1 span { color: #8098ff; }
-
 .page-hero p {
   max-width: 620px;
   color: #b9bfcc;
@@ -127,14 +100,12 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.9;
   margin-top: 22px;
 }
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 30px;
 }
-
 .action-button {
   display: inline-block;
   border: 0;
@@ -148,36 +119,28 @@ a { color: inherit; text-decoration: none; }
   border-radius: 3px;
   transition: background .2s, transform .2s;
 }
-
 .action-button:hover {
   background: #5877ff;
   transform: translateY(-2px);
 }
-
 .action-button.secondary {
   background: transparent;
   border: 1px solid rgba(255,255,255,.35);
 }
-
-.action-button.secondary:hover {
-  background: rgba(255,255,255,.1);
-}
+.action-button.secondary:hover { background: rgba(255,255,255,.1); }
 
 /* DOCUMENT NAVIGATION */
-
 .document-nav {
   padding: 22px 0;
   border-bottom: 1px solid var(--line);
   background: white;
 }
-
 .document-nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
 }
-
 .document-nav-label {
   font-family: "DM Mono", monospace;
   font-size: 10px;
@@ -185,24 +148,15 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: .12em;
   color: var(--muted);
 }
-
-.document-nav-links {
-  display: flex;
-  gap: 22px;
-}
-
+.document-nav-links { display: flex; gap: 22px; }
 .document-nav-links a {
   color: var(--blue);
   font-size: 11px;
   font-weight: 700;
 }
 
-/* RESUME SECTION */
-
-.resume-section {
-  padding: 90px 0 100px;
-}
-
+/* SHARED SECTION STYLES */
+.resume-section { padding: 90px 0 100px; }
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -210,7 +164,6 @@ a { color: inherit; text-decoration: none; }
   gap: 25px;
   margin-bottom: 35px;
 }
-
 .section-label {
   color: var(--blue);
   font-family: "DM Mono", monospace;
@@ -219,14 +172,12 @@ a { color: inherit; text-decoration: none; }
   text-transform: uppercase;
   margin-bottom: 12px;
 }
-
 .section-heading h2 {
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(38px, 5vw, 58px);
   letter-spacing: -.07em;
   line-height: 1;
 }
-
 .section-heading p {
   max-width: 290px;
   color: var(--muted);
@@ -234,33 +185,24 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.8;
 }
 
-/* RESUME DOCUMENT */
-
+/* ONE-PAGE RESUME */
 .resume-paper {
   background: white;
   padding: 65px 70px;
   box-shadow: 0 15px 50px rgba(20,25,35,.06);
   border: 1px solid rgba(23,25,31,.06);
 }
-
 .resume-header {
   padding-bottom: 24px;
   border-bottom: 2px solid var(--ink);
 }
-
 .resume-header h1 {
   font-family: "Space Grotesk", sans-serif;
   font-size: 38px;
   line-height: 1.1;
   letter-spacing: -.06em;
 }
-
-.resume-title {
-  font-size: 14px;
-  font-weight: 700;
-  margin-top: 8px;
-}
-
+.resume-title { font-size: 14px; font-weight: 700; margin-top: 8px; }
 .resume-headline {
   color: var(--blue);
   font-size: 10px;
@@ -268,21 +210,14 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: .04em;
   margin-top: 8px;
 }
-
 .resume-contact {
   color: var(--muted);
   font-size: 10px;
   margin-top: 13px;
   line-height: 1.8;
 }
-
 .resume-contact a { color: var(--blue); }
-
-.resume-block {
-  margin-top: 25px;
-  break-inside: avoid;
-}
-
+.resume-block { margin-top: 25px; break-inside: avoid; }
 .resume-block h2 {
   font-family: "DM Mono", monospace;
   color: var(--blue);
@@ -293,77 +228,57 @@ a { color: inherit; text-decoration: none; }
   border-bottom: 1px solid var(--line);
   margin-bottom: 12px;
 }
-
 .resume-summary {
   color: #454b56;
   font-size: 11px;
   line-height: 1.85;
 }
-
-.resume-job {
-  margin-bottom: 17px;
-  break-inside: avoid;
-}
-
+.resume-job { margin-bottom: 17px; break-inside: avoid; }
 .resume-job-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 15px;
 }
-
 .resume-job h3 {
   font-family: "Space Grotesk", sans-serif;
   font-size: 13px;
 }
-
 .resume-job time {
   color: var(--muted);
   font-family: "DM Mono", monospace;
   font-size: 9px;
   white-space: nowrap;
 }
-
 .resume-role {
   color: #555c68;
   font-size: 10px;
   font-weight: 700;
   margin: 2px 0 5px;
 }
-
 .resume-job ul {
   padding-left: 16px;
   color: #454b56;
   font-size: 10px;
   line-height: 1.7;
 }
-
 .resume-job li { margin-bottom: 3px; }
-
 .resume-education h3 {
   font-family: "Space Grotesk", sans-serif;
   font-size: 13px;
 }
-
 .resume-education p {
   color: #555c68;
   font-size: 10px;
   line-height: 1.8;
 }
+.resume-skills { color: #454b56; font-size: 10px; line-height: 1.9; }
 
-.resume-skills {
-  color: #454b56;
-  font-size: 10px;
-  line-height: 1.9;
-}
-
-/* CV INTRODUCTION */
-
+/* EXPANDED CV */
 .cv-section {
   padding: 95px 0 110px;
   background: #e9ecf2;
 }
-
 .cv-intro {
   display: grid;
   grid-template-columns: 1fr .8fr;
@@ -371,22 +286,18 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   margin-bottom: 45px;
 }
-
 .cv-intro h2 {
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(40px, 5.5vw, 65px);
   line-height: 1;
   letter-spacing: -.075em;
 }
-
 .cv-intro h2 span { color: var(--blue); }
-
 .cv-intro p {
   color: #626b79;
   font-size: 13px;
   line-height: 1.9;
 }
-
 .cv-feature {
   background: var(--dark);
   color: white;
@@ -397,73 +308,45 @@ a { color: inherit; text-decoration: none; }
   gap: 30px;
   margin-bottom: 28px;
 }
-
 .cv-feature h3 {
   font-family: "Space Grotesk", sans-serif;
   font-size: 25px;
   letter-spacing: -.04em;
 }
-
-.cv-feature p {
-  color: #b9bfcc;
-  font-size: 11px;
-  margin-top: 5px;
-}
-
-.cv-feature-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  flex-shrink: 0;
-}
+.cv-feature p { color: #b9bfcc; font-size: 11px; margin-top: 5px; }
+.cv-feature-actions { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
 
 /* EXPANDED CV DOCUMENT */
-
 .cv-paper {
   background: white;
   padding: 65px 70px;
   box-shadow: 0 15px 50px rgba(20,25,35,.06);
 }
-
 .cv-document-header {
   padding-bottom: 25px;
   border-bottom: 2px solid var(--ink);
 }
-
 .cv-document-header h2 {
   font-family: "Space Grotesk", sans-serif;
   font-size: 38px;
   line-height: 1.1;
   letter-spacing: -.06em;
 }
-
-.cv-document-header .cv-title {
-  font-size: 14px;
-  font-weight: 700;
-  margin-top: 7px;
-}
-
+.cv-document-header .cv-title { font-size: 14px; font-weight: 700; margin-top: 7px; }
 .cv-document-header .cv-headline {
   color: var(--blue);
   font-size: 10px;
   font-weight: 700;
   margin-top: 7px;
 }
-
 .cv-document-header .cv-contact {
   color: var(--muted);
   font-size: 10px;
   margin-top: 12px;
   line-height: 1.8;
 }
-
 .cv-document-header a { color: var(--blue); }
-
-.cv-block {
-  margin-top: 28px;
-  break-inside: auto;
-}
-
+.cv-block { margin-top: 28px; }
 .cv-block > h3 {
   color: var(--blue);
   font-family: "DM Mono", monospace;
@@ -474,68 +357,50 @@ a { color: inherit; text-decoration: none; }
   padding-bottom: 8px;
   margin-bottom: 15px;
 }
-
 .cv-block p {
   color: #454b56;
   font-size: 10px;
   line-height: 1.85;
   margin-bottom: 8px;
 }
-
-.cv-role {
-  margin-top: 19px;
-  break-inside: avoid;
-}
-
+.cv-role { margin-top: 19px; break-inside: avoid; }
 .cv-role:first-of-type { margin-top: 0; }
-
 .cv-role h4 {
   font-family: "Space Grotesk", sans-serif;
   font-size: 14px;
   line-height: 1.3;
 }
-
 .cv-role .role-title {
   font-size: 10px;
   color: #555c68;
   font-weight: 700;
   margin: 3px 0;
 }
-
 .cv-role .role-date {
   color: var(--muted);
   font-family: "DM Mono", monospace;
   font-size: 9px;
   margin-bottom: 7px;
 }
-
 .cv-role ul {
   padding-left: 17px;
   color: #454b56;
   font-size: 10px;
   line-height: 1.8;
 }
-
 .cv-role li { margin-bottom: 4px; }
-
 .cv-subheading {
   font-family: "Space Grotesk", sans-serif;
   font-size: 12px;
   margin: 18px 0 5px;
 }
-
 .cv-campaign {
   margin: 15px 0;
   padding-left: 15px;
   border-left: 2px solid #dce2f8;
   break-inside: avoid;
 }
-
-.cv-campaign h4 {
-  font-size: 11px;
-  font-weight: 700;
-}
-
+.cv-campaign h4 { font-size: 11px; font-weight: 700; }
 .cv-campaign .campaign-role {
   color: var(--blue);
   font-family: "DM Mono", monospace;
@@ -543,90 +408,106 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: .04em;
   margin: 3px 0 5px;
 }
-
-.cv-campaign p {
-  margin: 0;
-}
-
+.cv-campaign p { margin: 0; }
 .cv-simple-list {
   list-style: none;
   color: #454b56;
   font-size: 10px;
   line-height: 1.9;
 }
-
 .cv-simple-list li { margin-bottom: 3px; }
-
-.cv-skills-category {
-  margin-bottom: 12px;
-}
-
+.cv-skills-category { margin-bottom: 12px; }
 .cv-skills-category strong {
   display: block;
   font-size: 10px;
   margin-bottom: 3px;
 }
+.cv-skills-category p { margin: 0; }
 
-.cv-skills-category p {
-  margin: 0;
+/* COLLAPSIBLE CV SECTIONS */
+.cv-accordion {
+  margin-top: 15px;
+  border: 1px solid #e3e6ed;
+  background: #fff;
+  break-inside: auto;
 }
+.cv-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 17px 20px;
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .2s;
+}
+.cv-accordion summary::-webkit-details-marker { display: none; }
+.cv-accordion summary:hover { background: #f7f8fb; }
+.cv-accordion summary::after {
+  content: "+";
+  color: var(--blue);
+  font-family: "DM Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+.cv-accordion[open] summary::after { content: "−"; }
+.cv-accordion[open] summary { border-bottom: 1px solid var(--line); }
+.cv-accordion-content { padding: 5px 22px 22px; }
+.cv-accordion-content .cv-block { margin-top: 22px; }
+.cv-accordion-content .cv-block:first-child { margin-top: 18px; }
+
+.cv-expand-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 0 0 15px;
+}
+.cv-text-button {
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  cursor: pointer;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 0;
+}
+.cv-text-button:hover { text-decoration: underline; }
 
 /* FOOTER */
-
 footer {
   background: var(--dark);
   color: #a4aab5;
   padding: 25px 0;
   font-size: 10px;
 }
-
 .footer-inner {
   display: flex;
   justify-content: space-between;
   gap: 20px;
 }
-
 footer a { color: white; }
 
 /* MOBILE */
-
 @media (max-width: 760px) {
-  .resume-paper,
-  .cv-paper { padding: 35px 28px; }
-
+  .resume-paper, .cv-paper { padding: 35px 28px; }
   .cv-intro { grid-template-columns: 1fr; gap: 20px; }
-
-  .cv-feature {
-    display: block;
-    padding: 28px;
-  }
-
+  .cv-feature { display: block; padding: 28px; }
   .cv-feature-actions { margin-top: 20px; }
-
   .section-heading { display: block; }
   .section-heading p { margin-top: 15px; }
-
-  .document-nav-inner {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
+  .document-nav-inner { align-items: flex-start; flex-direction: column; }
   .document-nav-links { flex-wrap: wrap; }
-
-  .resume-job-header {
-    display: block;
-  }
-
-  .resume-job time {
-    display: block;
-    margin-top: 2px;
-  }
+  .resume-job-header { display: block; }
+  .resume-job time { display: block; margin-top: 2px; }
 }
-
 @media (max-width: 620px) {
   .nav-inner { height: 65px; }
   .menu-toggle { display: block; }
-
   .nav-links {
     display: none;
     position: absolute;
@@ -640,29 +521,20 @@ footer a { color: white; }
     align-items: flex-start;
     gap: 18px;
   }
-
   .nav-links.open { display: flex; }
-
   .page-hero { padding: 60px 0 70px; }
-  .resume-section,
-  .cv-section { padding: 65px 0; }
-
-  .resume-paper,
-  .cv-paper { padding: 28px 20px; }
-
-  .resume-header h1,
-  .cv-document-header h2 { font-size: 30px; }
-
+  .resume-section, .cv-section { padding: 65px 0; }
+  .resume-paper, .cv-paper { padding: 28px 20px; }
+  .resume-header h1, .cv-document-header h2 { font-size: 30px; }
   .footer-inner { flex-direction: column; }
+  .cv-accordion summary { padding: 15px; }
+  .cv-accordion-content { padding: 5px 15px 18px; }
+  .cv-expand-controls { justify-content: flex-start; }
 }
 
-/* PRINT: RESUME ONLY */
-
+/* PRINT */
 @media print {
-  @page {
-    size: letter;
-    margin: .48in;
-  }
+  @page { size: letter; margin: .48in; }
 
   body {
     background: white !important;
@@ -676,16 +548,14 @@ footer a { color: white; }
   body.print-cv > * { display: none !important; }
   body.print-cv #cv-print-area { display: block !important; }
 
-  #resume-print-area,
-  #cv-print-area {
+  #resume-print-area, #cv-print-area {
     width: 100%;
     margin: 0;
     padding: 0;
     background: white !important;
   }
 
-  .resume-paper,
-  .cv-paper {
+  .resume-paper, .cv-paper {
     padding: 0 !important;
     margin: 0 !important;
     border: 0 !important;
@@ -693,52 +563,41 @@ footer a { color: white; }
     width: 100% !important;
   }
 
-  .resume-header h1,
-  .cv-document-header h2 {
-    font-size: 25px;
-  }
-
+  .resume-header h1, .cv-document-header h2 { font-size: 25px; }
   .resume-block { margin-top: 13px; }
   .resume-job { margin-bottom: 9px; }
 
-  .resume-block h2,
-  .cv-block > h3 {
+  .resume-block h2, .cv-block > h3 {
     color: #222 !important;
     border-color: #999 !important;
   }
 
-  .resume-summary,
-  .resume-job ul,
-  .resume-education p,
-  .resume-skills,
-  .cv-block p,
-  .cv-role ul,
-  .cv-simple-list,
-  .cv-skills-category p {
+  .resume-summary, .resume-job ul, .resume-education p,
+  .resume-skills, .cv-block p, .cv-role ul,
+  .cv-simple-list, .cv-skills-category p {
     color: #222 !important;
   }
 
-  .resume-job,
-  .resume-block,
-  .cv-role,
-  .cv-campaign,
-  .cv-skills-category {
+  .resume-job, .resume-block, .cv-role,
+  .cv-campaign, .cv-skills-category {
     break-inside: avoid;
   }
 
-  a {
-    color: #222 !important;
-    text-decoration: none !important;
-  }
+  a { color: #222 !important; text-decoration: none !important; }
 
-  .cv-block {
-    break-inside: auto;
+  /* Always include all CV content in the full-CV PDF,
+     even when the visitor has left sections collapsed. */
+  body.print-cv .cv-accordion { border: 0 !important; }
+  body.print-cv .cv-accordion > summary { display: none !important; }
+  body.print-cv .cv-accordion:not([open]) > .cv-accordion-content,
+  body.print-cv .cv-accordion[open] > .cv-accordion-content {
+    display: block !important;
   }
-
-  .cv-role,
-  .cv-campaign {
-    break-inside: avoid;
-  }
+  body.print-cv .cv-expand-controls,
+  body.print-cv .no-print { display: none !important; }
+  body.print-cv .cv-block { break-inside: auto; }
+  body.print-cv .cv-role,
+  body.print-cv .cv-campaign { break-inside: avoid; }
 }
 </style>
 </head>
@@ -748,9 +607,7 @@ footer a { color: white; }
 <header class="topbar">
   <div class="nav-inner">
     <a class="logo" href="index.html">NA.</a>
-
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
-
     <nav class="nav-links" id="navigation">
       <a href="index.html#work" onclick="closeMenu()">Work</a>
       <a href="index.html#about" onclick="closeMenu()">About</a>
@@ -764,498 +621,519 @@ footer a { color: white; }
 
 <main>
 
-  <section class="page-hero">
-    <div class="container">
-      <div class="eyebrow">Professional background · Qualifications</div>
-
-      <h1>Experience.<br><span>Perspective.</span><br>Possibility.</h1>
-
-      <p>
-        A closer look at my professional experience, education,
-        certifications, and work across integrated marketing,
-        campaign strategy, creative development, and communications.
-      </p>
-
-      <div class="hero-actions">
-        <a class="action-button" href="#resume">Explore my resume ↓</a>
-        <a class="action-button secondary" href="#full-cv">Explore the full CV ↓</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="document-nav">
-    <div class="container document-nav-inner">
-      <span class="document-nav-label">Explore the documents</span>
-      <div class="document-nav-links">
-        <a href="#resume">01 / Professional Resume</a>
-        <a href="#full-cv">02 / Expanded CV</a>
-      </div>
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">Professional background · Qualifications</div>
+    <h1>Experience.<br><span>Perspective.</span><br>Possibility.</h1>
+    <p>
+      A closer look at my professional experience, education,
+      certifications, and work across integrated marketing,
+      campaign strategy, creative development, and communications.
+    </p>
+    <div class="hero-actions">
+      <a class="action-button" href="#resume">Explore my resume ↓</a>
+      <a class="action-button secondary" href="#full-cv">Explore the full CV ↓</a>
     </div>
   </div>
+</section>
 
-  <!-- ONE-PAGE PROFESSIONAL RESUME -->
-
-  <section class="resume-section" id="resume">
-    <div class="container">
-
-      <div class="section-heading">
-        <div>
-          <div class="section-label">01 / Professional resume</div>
-          <h2>The concise overview.</h2>
-        </div>
-        <p>
-          A focused overview of professional experience,
-          qualifications, and core capabilities.
-        </p>
-      </div>
-
-      <div id="resume-print-area">
-        <article class="resume-paper">
-
-          <header class="resume-header">
-            <h1>Nazir Abdulkareem</h1>
-            <div class="resume-title">Integrated Marketing Professional</div>
-            <div class="resume-headline">
-              Campaign Strategy · Content Marketing · Brand Storytelling · Creative Direction
-            </div>
-            <div class="resume-contact">
-              New York, NY<br>
-              (929) 267-6777 ·
-              <a href="mailto:abdulkareem.nazir02@gmail.com">abdulkareem.nazir02@gmail.com</a><br>
-              <a href="https://www.linkedin.com/in/nazirabdulkareem/">LinkedIn</a> ·
-              <a href="https://www.nazirabdulkareem.com/">Portfolio</a>
-            </div>
-          </header>
-
-          <section class="resume-block">
-            <h2>Professional Summary</h2>
-            <p class="resume-summary">
-              Integrated marketing professional with experience developing
-              campaigns, brand messaging, and digital content that strengthen
-              audience engagement and organizational growth. Skilled in campaign
-              strategy, content marketing, copywriting, creative direction,
-              audience research, and performance analytics. Developed marketing
-              initiatives across nonprofit, community, and independent projects
-              generating 84,000+ cumulative views, 3,100+ interactions, and
-              contributing to fundraising campaigns exceeding $80,100.
-            </p>
-          </section>
-
-          <section class="resume-block">
-            <h2>Professional Experience</h2>
-
-            <div class="resume-job">
-              <div class="resume-job-header">
-                <h3>Furaha NYC</h3>
-                <time>JAN 2026 – PRESENT</time>
-              </div>
-              <div class="resume-role">Content Strategist &amp; Event Coordinator</div>
-              <ul>
-                <li>Develop integrated marketing strategies across social media, editorial platforms, websites, and live events to increase brand awareness and audience engagement.</li>
-                <li>Create branded newsletters, editorial content, photography, video, and promotional materials while maintaining a consistent brand voice.</li>
-                <li>Analyze audience and campaign performance to inform content strategy and improve engagement.</li>
-                <li>Manage website updates, digital assets, campaign messaging, event promotion, and partnership communications.</li>
-              </ul>
-            </div>
-
-            <div class="resume-job">
-              <div class="resume-job-header">
-                <h3>We Must Plant / Hope For Sudan</h3>
-                <time>AUG 2024 – PRESENT</time>
-              </div>
-              <div class="resume-role">Copywriter &amp; Art Director</div>
-              <ul>
-                <li>Lead creative strategy, campaign messaging, and brand development supporting advocacy, fundraising, and public education initiatives.</li>
-                <li>Led organizational rebrand, including logo redesign, visual identity development, and updated brand communications.</li>
-                <li>Develop fundraising communications and campaign storytelling supporting humanitarian initiatives that generated $80,100+.</li>
-              </ul>
-            </div>
-
-            <div class="resume-job">
-              <div class="resume-job-header">
-                <h3>Harlem 2032</h3>
-                <time>AUG 2023 – JAN 2025</time>
-              </div>
-              <div class="resume-role">Art Director · Content Strategist · Project Manager</div>
-              <ul>
-                <li>Conducted research, audience analysis, stakeholder engagement, and strategic planning for an integrated community campaign.</li>
-                <li>Developed campaign messaging, presentations, photography, and visual storytelling materials.</li>
-                <li>Supported event execution with 53 attendees, increased Instagram audience by 281 followers, and collected 50+ canned food donations.</li>
-              </ul>
-            </div>
-
-            <div class="resume-job">
-              <div class="resume-job-header">
-                <h3>Exit Escape Room NYC</h3>
-                <time>MAY 2021 – PRESENT</time>
-              </div>
-              <div class="resume-role">Host &amp; Moderator</div>
-              <ul>
-                <li>Support guest experience and daily operations serving 100+ guests.</li>
-                <li>Train and mentor employees while maintaining service standards and supporting team collaboration.</li>
-              </ul>
-            </div>
-          </section>
-
-          <section class="resume-block resume-education">
-            <h2>Education</h2>
-            <h3>The City College of New York (CUNY)</h3>
-            <p>
-              Bachelor of Arts, Advertising &amp; Public Relations<br>
-              Degree conferred June 2026<br>
-              Dean's List, Fall 2025 · 4.0 Semester GPA
-            </p>
-          </section>
-
-          <section class="resume-block">
-            <h2>Certifications</h2>
-            <p class="resume-skills">
-              Google Ads Search · Google Ads Display · Google Analytics 4 (GA4) ·
-              Google AI-Powered Performance · 2026
-            </p>
-          </section>
-
-          <section class="resume-block">
-            <h2>Core Skills &amp; Tools</h2>
-            <p class="resume-skills">
-              Integrated Marketing · Campaign Strategy · Content Marketing ·
-              Brand Development · Creative Direction · Copywriting · Audience
-              Research · Performance Analytics · Campaign Optimization ·
-              Event Marketing · Project Management · Google Ads · GA4 ·
-              Performance Max · Squarespace · Meta Business Suite ·
-              Adobe Creative Suite · Canva · Microsoft Office
-            </p>
-          </section>
-
-        </article>
-      </div>
-
-      <div class="hero-actions" style="margin-top:25px;">
-        <button class="action-button" onclick="printResume()">Print / Save Resume as PDF ↓</button>
-      </div>
-
+<div class="document-nav">
+  <div class="container document-nav-inner">
+    <span class="document-nav-label">Explore the documents</span>
+    <div class="document-nav-links">
+      <a href="#resume">01 / Professional Resume</a>
+      <a href="#full-cv">02 / Expanded CV</a>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- EXPANDED CV -->
+<!-- ONE-PAGE PROFESSIONAL RESUME -->
 
-  <section class="cv-section" id="full-cv">
-    <div class="container">
-
-      <div class="cv-intro">
-        <div>
-          <div class="section-label">02 / Expanded professional record</div>
-          <h2>The full <span>picture.</span></h2>
-        </div>
-        <p>
-          Beyond the concise resume, this expanded record documents
-          selected campaigns, project contributions, editorial work,
-          digital and web projects, professional development, and
-          technical capabilities. It provides additional context
-          around the breadth of my experience.
-        </p>
+<section class="resume-section" id="resume">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-label">01 / Professional resume</div>
+        <h2>The concise overview.</h2>
       </div>
+      <p>A focused overview of professional experience, qualifications, and core capabilities.</p>
+    </div>
 
-      <div class="cv-feature">
-        <div>
-          <h3>Expanded Curriculum Vitae</h3>
-          <p>Four-page professional record · Experience, campaigns, publications and skills</p>
-        </div>
-        <div class="cv-feature-actions">
-          <button class="action-button" onclick="printCV()">Print / Save Full CV as PDF ↓</button>
-        </div>
+    <div id="resume-print-area">
+      <article class="resume-paper">
+        <header class="resume-header">
+          <h1>Nazir Abdulkareem</h1>
+          <div class="resume-title">Integrated Marketing Professional</div>
+          <div class="resume-headline">Campaign Strategy · Content Marketing · Brand Storytelling · Creative Direction</div>
+          <div class="resume-contact">
+            New York, NY<br>
+            (929) 267-6777 ·
+            <a href="mailto:abdulkareem.nazir02@gmail.com">abdulkareem.nazir02@gmail.com</a><br>
+            <a href="https://www.linkedin.com/in/nazirabdulkareem/">LinkedIn</a> ·
+            <a href="https://www.nazirabdulkareem.com/">Portfolio</a>
+          </div>
+        </header>
+
+        <section class="resume-block">
+          <h2>Professional Summary</h2>
+          <p class="resume-summary">
+            Integrated marketing professional with experience developing
+            campaigns, brand messaging, and digital content that strengthen
+            audience engagement and organizational growth. Skilled in campaign
+            strategy, content marketing, copywriting, creative direction,
+            audience research, and performance analytics. Developed marketing
+            initiatives across nonprofit, community, and independent projects
+            generating 84,000+ cumulative views, 3,100+ interactions, and
+            contributing to fundraising campaigns exceeding $80,100.
+          </p>
+        </section>
+
+        <section class="resume-block">
+          <h2>Professional Experience</h2>
+
+          <div class="resume-job">
+            <div class="resume-job-header">
+              <h3>Furaha NYC</h3>
+              <time>JAN 2026 – PRESENT</time>
+            </div>
+            <div class="resume-role">Content Strategist &amp; Event Coordinator</div>
+            <ul>
+              <li>Develop integrated marketing strategies across social media, editorial platforms, websites, and live events to increase brand awareness and audience engagement.</li>
+              <li>Create branded newsletters, editorial content, photography, video, and promotional materials while maintaining a consistent brand voice.</li>
+              <li>Analyze audience and campaign performance to inform content strategy and improve engagement.</li>
+              <li>Manage website updates, digital assets, campaign messaging, event promotion, and partnership communications.</li>
+            </ul>
+          </div>
+
+          <div class="resume-job">
+            <div class="resume-job-header">
+              <h3>We Must Plant / Hope For Sudan</h3>
+              <time>AUG 2024 – PRESENT</time>
+            </div>
+            <div class="resume-role">Copywriter &amp; Art Director</div>
+            <ul>
+              <li>Lead creative strategy, campaign messaging, and brand development supporting advocacy, fundraising, and public education initiatives.</li>
+              <li>Led organizational rebrand, including logo redesign, visual identity development, and updated brand communications.</li>
+              <li>Develop fundraising communications and campaign storytelling supporting humanitarian initiatives that generated $80,100+.</li>
+            </ul>
+          </div>
+
+          <div class="resume-job">
+            <div class="resume-job-header">
+              <h3>Harlem 2032</h3>
+              <time>AUG 2023 – JAN 2025</time>
+            </div>
+            <div class="resume-role">Art Director · Content Strategist · Project Manager</div>
+            <ul>
+              <li>Conducted research, audience analysis, stakeholder engagement, and strategic planning for an integrated community campaign.</li>
+              <li>Developed campaign messaging, presentations, photography, and visual storytelling materials.</li>
+              <li>Supported event execution with 53 attendees, increased Instagram audience by 281 followers, and collected 50+ canned food donations.</li>
+            </ul>
+          </div>
+
+          <div class="resume-job">
+            <div class="resume-job-header">
+              <h3>Exit Escape Room NYC</h3>
+              <time>MAY 2021 – PRESENT</time>
+            </div>
+            <div class="resume-role">Host &amp; Moderator</div>
+            <ul>
+              <li>Support guest experience and daily operations serving 100+ guests.</li>
+              <li>Train and mentor employees while maintaining service standards and supporting team collaboration.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-block resume-education">
+          <h2>Education</h2>
+          <h3>The City College of New York (CUNY)</h3>
+          <p>
+            Bachelor of Arts, Advertising &amp; Public Relations<br>
+            Degree conferred June 2026<br>
+            Dean's List, Fall 2025 · 4.0 Semester GPA
+          </p>
+        </section>
+
+        <section class="resume-block">
+          <h2>Certifications</h2>
+          <p class="resume-skills">
+            Google Ads Search · Google Ads Display · Google Analytics 4 (GA4) ·
+            Google AI-Powered Performance · 2026
+          </p>
+        </section>
+
+        <section class="resume-block">
+          <h2>Core Skills &amp; Tools</h2>
+          <p class="resume-skills">
+            Integrated Marketing · Campaign Strategy · Content Marketing ·
+            Brand Development · Creative Direction · Copywriting · Audience
+            Research · Performance Analytics · Campaign Optimization ·
+            Event Marketing · Project Management · Google Ads · GA4 ·
+            Performance Max · Squarespace · Meta Business Suite ·
+            Adobe Creative Suite · Canva · Microsoft Office
+          </p>
+        </section>
+      </article>
+    </div>
+
+    <div class="hero-actions no-print" style="margin-top:25px;">
+      <button class="action-button" onclick="printResume()">Print / Save Resume as PDF ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- EXPANDED CV -->
+
+<section class="cv-section" id="full-cv">
+  <div class="container">
+
+    <div class="cv-intro">
+      <div>
+        <div class="section-label">02 / Expanded professional record</div>
+        <h2>The full <span>picture.</span></h2>
       </div>
+      <p>
+        Beyond the concise resume, this expanded record documents
+        selected campaigns, project contributions, editorial work,
+        digital and web projects, professional development, and
+        technical capabilities. Explore the sections below for
+        additional context around the breadth of my experience.
+      </p>
+    </div>
 
-      <div id="cv-print-area">
-        <article class="cv-paper">
+    <div class="cv-feature">
+      <div>
+        <h3>Expanded Curriculum Vitae</h3>
+        <p>Additional experience, campaigns, publications, projects and skills</p>
+      </div>
+      <div class="cv-feature-actions">
+        <button class="action-button" onclick="printCV()">Print / Save Full CV as PDF ↓</button>
+      </div>
+    </div>
 
-          <header class="cv-document-header">
-            <h2>Nazir Abdulkareem</h2>
-            <div class="cv-title">Integrated Marketing Professional</div>
-            <div class="cv-headline">
-              Campaign Strategy · Brand Storytelling · Content Marketing · Creative Direction
-            </div>
-            <div class="cv-contact">
-              New York, NY<br>
-              (929) 267-6777 ·
-              <a href="mailto:abdulkareem.nazir02@gmail.com">abdulkareem.nazir02@gmail.com</a><br>
-              <a href="https://www.linkedin.com/in/nazirabdulkareem/">linkedin.com/in/nazirabdulkareem/</a> ·
-              <a href="https://www.nazirabdulkareem.com/">nazirabdulkareem.com</a>
-            </div>
-          </header>
+    <div id="cv-print-area">
+      <article class="cv-paper">
 
-          <section class="cv-block">
-            <h3>Professional Summary</h3>
-            <p>
-              Integrated marketing professional with experience developing
-              campaigns, brand messaging, and digital content that strengthen
-              audience engagement and organizational growth. Skilled in
-              campaign strategy, content marketing, copywriting, creative
-              direction, audience research, and performance analytics.
-            </p>
-            <p>
-              Developed marketing initiatives across nonprofit, community,
-              and independent projects generating 84,000+ cumulative views,
-              3,100+ interactions, and contributing to fundraising campaigns
-              exceeding $80,100. Experienced creating brand storytelling
-              across social media, editorial platforms, websites, and
-              experiential marketing campaigns.
-            </p>
-            <p>
-              Combines audience insight, strategic planning, and creative
-              execution to develop marketing initiatives that connect
-              organizations with their communities and drive measurable results.
-            </p>
-          </section>
+        <header class="cv-document-header">
+          <h2>Nazir Abdulkareem</h2>
+          <div class="cv-title">Integrated Marketing Professional</div>
+          <div class="cv-headline">Campaign Strategy · Brand Storytelling · Content Marketing · Creative Direction</div>
+          <div class="cv-contact">
+            New York, NY<br>
+            (929) 267-6777 ·
+            <a href="mailto:abdulkareem.nazir02@gmail.com">abdulkareem.nazir02@gmail.com</a><br>
+            <a href="https://www.linkedin.com/in/nazirabdulkareem/">linkedin.com/in/nazirabdulkareem/</a> ·
+            <a href="https://www.nazirabdulkareem.com/">nazirabdulkareem.com</a>
+          </div>
+        </header>
 
-          <section class="cv-block">
-            <h3>Professional Experience</h3>
+        <div class="cv-expand-controls no-print">
+          <button class="cv-text-button" type="button" onclick="expandAllCV()">Expand all sections +</button>
+          <button class="cv-text-button" type="button" onclick="collapseAllCV()">Collapse all sections −</button>
+        </div>
 
-            <div class="cv-role">
-              <h4>Furaha NYC | New York, NY</h4>
-              <div class="role-title">Content Strategist &amp; Event Coordinator</div>
-              <div class="role-date">January 2026 – Present</div>
+        <!-- PROFESSIONAL SUMMARY -->
+        <details class="cv-accordion" open>
+          <summary>Professional Summary</summary>
+          <div class="cv-accordion-content">
+            <section class="cv-block">
               <p>
-                Lead integrated marketing initiatives supporting Furaha NYC's
-                community programming, digital communications, and
+                Integrated marketing professional with experience developing
+                campaigns, brand messaging, and digital content that strengthen
+                audience engagement and organizational growth. Skilled in
+                campaign strategy, content marketing, copywriting, creative
+                direction, audience research, and performance analytics.
+              </p>
+              <p>
+                Developed marketing initiatives across nonprofit, community,
+                and independent projects generating 84,000+ cumulative views,
+                3,100+ interactions, and contributing to fundraising campaigns
+                exceeding $80,100. Experienced creating brand storytelling
+                across social media, editorial platforms, websites, and
                 experiential marketing campaigns.
               </p>
-              <ul>
-                <li>Develop integrated marketing strategies across social media, editorial platforms, websites, and live events to increase brand awareness and audience engagement.</li>
-                <li>Create branded content including newsletters, editorial articles, photography, videography, and promotional materials while maintaining a consistent brand voice.</li>
-                <li>Conduct audience research and analyze campaign performance to optimize content strategy and improve engagement.</li>
-                <li>Manage website updates, digital assets, campaign messaging, and promotional communications across organizational platforms.</li>
-                <li>Coordinate event marketing efforts including attendee engagement, sponsorship outreach, and promotional planning.</li>
-              </ul>
+              <p>
+                Combines audience insight, strategic planning, and creative
+                execution to develop marketing initiatives that connect
+                organizations with their communities and drive measurable results.
+              </p>
+            </section>
+          </div>
+        </details>
 
-              <h5 class="cv-subheading">Selected Campaigns</h5>
+        <!-- PROFESSIONAL EXPERIENCE -->
+        <details class="cv-accordion">
+          <summary>Professional Experience</summary>
+          <div class="cv-accordion-content">
+            <section class="cv-block">
 
-              <div class="cv-campaign">
-                <h4>Furaha Book Swap | March 2026</h4>
-                <div class="campaign-role">Marketing Strategy · Content Creation · Videography · Audience Engagement</div>
+              <div class="cv-role">
+                <h4>Furaha NYC | New York, NY</h4>
+                <div class="role-title">Content Strategist &amp; Event Coordinator</div>
+                <div class="role-date">January 2026 – Present</div>
+                <p>
+                  Lead integrated marketing initiatives supporting Furaha NYC's
+                  community programming, digital communications, and
+                  experiential marketing campaigns.
+                </p>
                 <ul>
-                  <li>Developed campaign content and promotional materials supporting event awareness and community participation.</li>
-                  <li>Generated 15,710 campaign views and 766 audience interactions.</li>
+                  <li>Develop integrated marketing strategies across social media, editorial platforms, websites, and live events to increase brand awareness and audience engagement.</li>
+                  <li>Create branded content including newsletters, editorial articles, photography, videography, and promotional materials while maintaining a consistent brand voice.</li>
+                  <li>Conduct audience research and analyze campaign performance to optimize content strategy and improve engagement.</li>
+                  <li>Manage website updates, digital assets, campaign messaging, and promotional communications across organizational platforms.</li>
+                  <li>Coordinate event marketing efforts including attendee engagement, sponsorship outreach, and promotional planning.</li>
+                </ul>
+
+                <h5 class="cv-subheading">Selected Campaigns</h5>
+
+                <div class="cv-campaign">
+                  <h4>Furaha Book Swap | March 2026</h4>
+                  <div class="campaign-role">Marketing Strategy · Content Creation · Videography · Audience Engagement</div>
+                  <ul>
+                    <li>Developed campaign content and promotional materials supporting event awareness and community participation.</li>
+                    <li>Generated 15,710 campaign views and 766 audience interactions.</li>
+                  </ul>
+                </div>
+
+                <div class="cv-campaign">
+                  <h4>Furaha Skills Exchange | April 2026</h4>
+                  <div class="campaign-role">Campaign Strategy · Marketing Rollout · Videography</div>
+                  <ul>
+                    <li>Executed promotional strategy and content development supporting event visibility and audience growth.</li>
+                    <li>Generated 32,000 views, increased audience by 83+ followers, and achieved 1,394 post interactions.</li>
+                  </ul>
+                </div>
+
+                <div class="cv-campaign">
+                  <h4>Furaha Circuit | May 2026</h4>
+                  <div class="campaign-role">Integrated Marketing Strategy · Videography · Audience Engagement</div>
+                  <ul>
+                    <li>Developed campaign messaging and content supporting event promotion and partnership activation.</li>
+                    <li>Generated 36,708 campaign views, increased audience by 110+ followers, and achieved 1,030 post interactions.</li>
+                    <li>Coordinated promotional collaboration with OakBerry Açaí to enhance event visibility.</li>
+                  </ul>
+                </div>
+
+                <div class="cv-campaign">
+                  <h4>Furaha Beach Day | July 2026</h4>
+                  <div class="campaign-role">Marketing Strategy · Sponsorship Outreach · Event Promotion</div>
+                  <ul>
+                    <li>Led promotional strategy and partnership communications, securing a partnership with Caracas Arepa Bar that provided food and beverage services and an exclusive 15% discount for attendees.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="cv-role">
+                <h4>We Must Plant Campaign | New York, NY</h4>
+                <div class="role-title">Copywriter &amp; Art Director</div>
+                <div class="role-date">August 2024 – Present</div>
+                <p>
+                  Develop creative strategy and integrated communications
+                  supporting advocacy, fundraising, and public education initiatives.
+                </p>
+                <ul>
+                  <li>Direct creative strategy, campaign messaging, and brand development across organizational initiatives.</li>
+                  <li>Led organizational rebrand, including logo redesign, visual identity development, and updated brand communications.</li>
+                  <li>Developed fundraising communications, campaign materials, and storytelling initiatives supporting humanitarian efforts that generated $80,100+.</li>
+                  <li>Collaborate across committees to maintain consistent messaging across campaigns, events, and public-facing communications.</li>
+                </ul>
+
+                <h5 class="cv-subheading">Selected Campaigns</h5>
+                <div class="cv-campaign">
+                  <h4>Ramadan Fundraiser | 2025</h4>
+                  <div class="campaign-role">Copywriter · Data Analyst · Report Writer</div>
+                  <ul>
+                    <li>Developed campaign communications and analyzed fundraising performance supporting a campaign that generated $15,000.</li>
+                  </ul>
+                </div>
+                <div class="cv-campaign">
+                  <h4>Taste of Sudan | 2025</h4>
+                  <div class="campaign-role">Guest Speaker</div>
+                  <ul>
+                    <li>Presented educational content exploring Sudanese agriculture, the Gezira region, humanitarian challenges, and sustainable farming initiatives.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="cv-role">
+                <h4>Harlem 2032 Campaign | New York, NY</h4>
+                <div class="role-title">Art Director | Content Strategist | Project Manager</div>
+                <div class="role-date">August 2023 – January 2025</div>
+                <p>
+                  Developed an integrated marketing campaign supporting
+                  community engagement, neighborhood partnerships, and
+                  urban equity initiatives.
+                </p>
+                <ul>
+                  <li>Conducted market research, audience analysis, stakeholder engagement, and strategic planning to guide integrated campaign development and execution.</li>
+                  <li>Developed campaign messaging, presentations, photography, and visual storytelling materials.</li>
+                  <li>Managed project timelines, stakeholder collaboration, and campaign execution from concept development through launch.</li>
+                  <li>Built a partnership with the Greater Harlem Chamber of Commerce and contributed to establishing The City College of New York's Office of Engagement.</li>
+                  <li>Supported campaign event execution with 53 attendees, strengthening community engagement.</li>
+                  <li>Increased Instagram audience by 281 followers and collected 50+ canned food donations.</li>
                 </ul>
               </div>
 
-              <div class="cv-campaign">
-                <h4>Furaha Skills Exchange | April 2026</h4>
-                <div class="campaign-role">Campaign Strategy · Marketing Rollout · Videography</div>
+              <div class="cv-role">
+                <h4>Exit Escape Room NYC | New York, NY</h4>
+                <div class="role-title">Host &amp; Moderator</div>
+                <div class="role-date">May 2021 – Present</div>
                 <ul>
-                  <li>Executed promotional strategy and content development supporting event visibility and audience growth.</li>
-                  <li>Generated 32,000 views, increased audience by 83+ followers, and achieved 1,394 post interactions.</li>
+                  <li>Deliver engaging customer experiences while supporting daily operations serving 100+ guests.</li>
+                  <li>Train and mentor employees while maintaining service standards in a fast-paced environment.</li>
+                  <li>Developed communication, problem-solving, and relationship-building skills through high-volume customer interaction and team collaboration.</li>
                 </ul>
               </div>
+            </section>
+          </div>
+        </details>
 
-              <div class="cv-campaign">
-                <h4>Furaha Circuit | May 2026</h4>
-                <div class="campaign-role">Integrated Marketing Strategy · Videography · Audience Engagement</div>
+        <!-- SELECTED CAMPAIGNS -->
+        <details class="cv-accordion">
+          <summary>Selected Integrated Marketing Campaigns</summary>
+          <div class="cv-accordion-content">
+            <section class="cv-block">
+              <div class="cv-role">
+                <h4>Red Bull Campaign | 2025</h4>
+                <div class="role-title">Independent Integrated Marketing Campaign</div>
+                <div class="campaign-role">Copywriter · Consumer Research · Campaign Strategist · Creative Developer</div>
                 <ul>
-                  <li>Developed campaign messaging and content supporting event promotion and partnership activation.</li>
-                  <li>Generated 36,708 campaign views, increased audience by 110+ followers, and achieved 1,030 post interactions.</li>
-                  <li>Coordinated promotional collaboration with OakBerry Açaí to enhance event visibility.</li>
+                  <li>Developed an integrated marketing campaign including consumer research, audience segmentation, messaging strategy, media planning, creative concept development, and three original advertisements.</li>
                 </ul>
               </div>
-
-              <div class="cv-campaign">
-                <h4>Furaha Beach Day | July 2026</h4>
-                <div class="campaign-role">Marketing Strategy · Sponsorship Outreach · Event Promotion</div>
+              <div class="cv-role">
+                <h4>Pret A Manger Campaign | 2025</h4>
+                <div class="role-title">Independent Integrated Marketing Campaign</div>
+                <div class="campaign-role">Copywriter · Consumer Research · Creative Strategist</div>
                 <ul>
-                  <li>Led promotional strategy and partnership communications, securing a partnership with Caracas Arepa Bar that provided food and beverage services and an exclusive 15% discount for attendees.</li>
+                  <li>Developed a comprehensive integrated marketing campaign supported by consumer research, audience insights, campaign planning, budget development, and three original advertising executions designed to strengthen customer retention and brand loyalty.</li>
                 </ul>
               </div>
-            </div>
+            </section>
+          </div>
+        </details>
 
-            <div class="cv-role">
-              <h4>We Must Plant Campaign | New York, NY</h4>
-              <div class="role-title">Copywriter &amp; Art Director</div>
-              <div class="role-date">August 2024 – Present</div>
-              <p>
-                Develop creative strategy and integrated communications
-                supporting advocacy, fundraising, and public education initiatives.
-              </p>
-              <ul>
-                <li>Direct creative strategy, campaign messaging, and brand development across organizational initiatives.</li>
-                <li>Led organizational rebrand, including logo redesign, visual identity development, and updated brand communications.</li>
-                <li>Developed fundraising communications, campaign materials, and storytelling initiatives supporting humanitarian efforts that generated $80,100+.</li>
-                <li>Collaborate across committees to maintain consistent messaging across campaigns, events, and public-facing communications.</li>
+        <!-- PUBLICATIONS -->
+        <details class="cv-accordion">
+          <summary>Publications &amp; Writing</summary>
+          <div class="cv-accordion-content">
+            <section class="cv-block">
+              <p><strong>Author | Furaha NYC Substack</strong></p>
+              <ul class="cv-simple-list">
+                <li>Why Reading Still Matters</li>
+                <li>The Use of You</li>
+                <li>Get Up and Go Outside</li>
               </ul>
+            </section>
+          </div>
+        </details>
 
-              <h5 class="cv-subheading">Selected Campaigns</h5>
-
-              <div class="cv-campaign">
-                <h4>Ramadan Fundraiser | 2025</h4>
-                <div class="campaign-role">Copywriter · Data Analyst · Report Writer</div>
+        <!-- DIGITAL PROJECTS -->
+        <details class="cv-accordion">
+          <summary>Digital &amp; Web Projects</summary>
+          <div class="cv-accordion-content">
+            <section class="cv-block">
+              <div class="cv-role">
+                <h4>Furaha NYC Website</h4>
+                <div class="role-title">Website Administrator</div>
                 <ul>
-                  <li>Developed campaign communications and analyzed fundraising performance supporting a campaign that generated $15,000.</li>
+                  <li>Maintain website content, update organizational information, and support digital communications.</li>
                 </ul>
               </div>
-
-              <div class="cv-campaign">
-                <h4>Taste of Sudan | 2025</h4>
-                <div class="campaign-role">Guest Speaker</div>
+              <div class="cv-role">
+                <h4>BoroBase Website</h4>
+                <div class="role-title">Website Designer</div>
                 <ul>
-                  <li>Presented educational content exploring Sudanese agriculture, the Gezira region, humanitarian challenges, and sustainable farming initiatives.</li>
+                  <li>Developed website structure highlighting artists, events, organizational identity, and written content.</li>
                 </ul>
               </div>
-            </div>
+            </section>
+          </div>
+        </details>
 
-            <div class="cv-role">
-              <h4>Harlem 2032 Campaign | New York, NY</h4>
-              <div class="role-title">Art Director | Content Strategist | Project Manager</div>
-              <div class="role-date">August 2023 – January 2025</div>
-              <p>
-                Developed an integrated marketing campaign supporting
-                community engagement, neighborhood partnerships, and
-                urban equity initiatives.
-              </p>
-              <ul>
-                <li>Conducted market research, audience analysis, stakeholder engagement, and strategic planning to guide integrated campaign development and execution.</li>
-                <li>Developed campaign messaging, presentations, photography, and visual storytelling materials.</li>
-                <li>Managed project timelines, stakeholder collaboration, and campaign execution from concept development through launch.</li>
-                <li>Built a partnership with the Greater Harlem Chamber of Commerce and contributed to establishing The City College of New York's Office of Engagement.</li>
-                <li>Supported campaign event execution with 53 attendees, strengthening community engagement.</li>
-                <li>Increased Instagram audience by 281 followers and collected 50+ canned food donations.</li>
+        <!-- EDUCATION -->
+        <details class="cv-accordion">
+          <summary>Education</summary>
+          <div class="cv-accordion-content">
+            <section class="cv-block">
+              <div class="cv-role">
+                <h4>The City College of New York (CUNY)</h4>
+                <p>
+                  Bachelor of Arts (B.A.), Advertising &amp; Public Relations<br>
+                  Degree Conferred: June 2026<br>
+                  Dean's List (Fall 2025) | 4.0 Semester GPA
+                </p>
+              </div>
+            </section>
+          </div>
+        </details>
+
+        <!-- CERTIFICATIONS -->
+        <details class="cv-accordion">
+          <summary>Professional Certifications</summary>
+          <div class="cv-accordion-content">
+            <section class="cv-block">
+              <ul class="cv-simple-list">
+                <li>Google Ads Search Certification (2026)</li>
+                <li>Google Ads Display Certification (2026)</li>
+                <li>Google Analytics 4 (GA4) Certification (2026)</li>
+                <li>Google AI-Powered Performance Certification (2026)</li>
               </ul>
-            </div>
+            </section>
+          </div>
+        </details>
 
-            <div class="cv-role">
-              <h4>Exit Escape Room NYC | New York, NY</h4>
-              <div class="role-title">Host &amp; Moderator</div>
-              <div class="role-date">May 2021 – Present</div>
-              <ul>
-                <li>Deliver engaging customer experiences while supporting daily operations serving 100+ guests.</li>
-                <li>Train and mentor employees while maintaining service standards in a fast-paced environment.</li>
-                <li>Developed communication, problem-solving, and relationship-building skills through high-volume customer interaction and team collaboration.</li>
-              </ul>
-            </div>
-          </section>
+        <!-- SKILLS -->
+        <details class="cv-accordion">
+          <summary>Technical Skills &amp; Competencies</summary>
+          <div class="cv-accordion-content">
+            <section class="cv-block">
+              <div class="cv-skills-category">
+                <strong>Marketing</strong>
+                <p>
+                  Integrated Marketing · Campaign Strategy · Consumer Research ·
+                  Audience Research · Brand Development · Content Marketing ·
+                  Creative Direction · Copywriting · Performance Analytics ·
+                  Campaign Optimization
+                </p>
+              </div>
+              <div class="cv-skills-category">
+                <strong>Platforms</strong>
+                <p>
+                  Google Ads · Google Analytics 4 · Performance Max · Squarespace ·
+                  Content Management Tools · Microsoft Office · Meta Business Suite
+                </p>
+              </div>
+              <div class="cv-skills-category">
+                <strong>Creative</strong>
+                <p>
+                  Adobe Illustrator · Adobe Photoshop · Adobe InDesign · Canva ·
+                  Adobe Express · Photography · Videography
+                </p>
+              </div>
+              <div class="cv-skills-category">
+                <strong>Professional</strong>
+                <p>
+                  Strategic Communications · Cross-Functional Collaboration ·
+                  Project Management · Campaign Planning · Event Marketing ·
+                  Partnership Development · Stakeholder Engagement ·
+                  Relationship Building · Public Speaking
+                </p>
+              </div>
+            </section>
+          </div>
+        </details>
 
-          <section class="cv-block">
-            <h3>Selected Integrated Marketing Campaigns</h3>
-
-            <div class="cv-role">
-              <h4>Red Bull Campaign | 2025</h4>
-              <div class="role-title">Independent Integrated Marketing Campaign</div>
-              <div class="campaign-role">Copywriter · Consumer Research · Campaign Strategist · Creative Developer</div>
-              <ul>
-                <li>Developed an integrated marketing campaign including consumer research, audience segmentation, messaging strategy, media planning, creative concept development, and three original advertisements.</li>
-              </ul>
-            </div>
-
-            <div class="cv-role">
-              <h4>Pret A Manger Campaign | 2025</h4>
-              <div class="role-title">Independent Integrated Marketing Campaign</div>
-              <div class="campaign-role">Copywriter · Consumer Research · Creative Strategist</div>
-              <ul>
-                <li>Developed a comprehensive integrated marketing campaign supported by consumer research, audience insights, campaign planning, budget development, and three original advertising executions designed to strengthen customer retention and brand loyalty.</li>
-              </ul>
-            </div>
-          </section>
-
-          <section class="cv-block">
-            <h3>Publications</h3>
-            <p><strong>Author | Furaha NYC Substack</strong></p>
-            <ul class="cv-simple-list">
-              <li>Why Reading Still Matters</li>
-              <li>The Use of You</li>
-              <li>Get Up and Go Outside</li>
-            </ul>
-          </section>
-
-          <section class="cv-block">
-            <h3>Digital &amp; Web Projects</h3>
-
-            <div class="cv-role">
-              <h4>Furaha NYC Website</h4>
-              <div class="role-title">Website Administrator</div>
-              <ul>
-                <li>Maintain website content, update organizational information, and support digital communications.</li>
-              </ul>
-            </div>
-
-            <div class="cv-role">
-              <h4>BoroBase Website</h4>
-              <div class="role-title">Website Designer</div>
-              <ul>
-                <li>Developed website structure highlighting artists, events, organizational identity, and written content.</li>
-              </ul>
-            </div>
-          </section>
-
-          <section class="cv-block">
-            <h3>Education</h3>
-            <div class="cv-role">
-              <h4>The City College of New York (CUNY)</h4>
-              <p>
-                Bachelor of Arts (B.A.), Advertising &amp; Public Relations<br>
-                Degree Conferred: June 2026<br>
-                Dean's List (Fall 2025) | 4.0 Semester GPA
-              </p>
-            </div>
-          </section>
-
-          <section class="cv-block">
-            <h3>Professional Certifications</h3>
-            <ul class="cv-simple-list">
-              <li>Google Ads Search Certification (2026)</li>
-              <li>Google Ads Display Certification (2026)</li>
-              <li>Google Analytics 4 (GA4) Certification (2026)</li>
-              <li>Google AI-Powered Performance Certification (2026)</li>
-            </ul>
-          </section>
-
-          <section class="cv-block">
-            <h3>Technical Skills</h3>
-
-            <div class="cv-skills-category">
-              <strong>Marketing</strong>
-              <p>
-                Integrated Marketing · Campaign Strategy · Consumer Research ·
-                Audience Research · Brand Development · Content Marketing ·
-                Creative Direction · Copywriting · Performance Analytics ·
-                Campaign Optimization
-              </p>
-            </div>
-
-            <div class="cv-skills-category">
-              <strong>Platforms</strong>
-              <p>
-                Google Ads · Google Analytics 4 · Performance Max · Squarespace ·
-                Content Management Tools · Microsoft Office · Meta Business Suite
-              </p>
-            </div>
-
-            <div class="cv-skills-category">
-              <strong>Creative</strong>
-              <p>
-                Adobe Illustrator · Adobe Photoshop · Adobe InDesign · Canva ·
-                Adobe Express · Photography · Videography
-              </p>
-            </div>
-
-            <div class="cv-skills-category">
-              <strong>Professional</strong>
-              <p>
-                Strategic Communications · Cross-Functional Collaboration ·
-                Project Management · Campaign Planning · Event Marketing ·
-                Partnership Development · Stakeholder Engagement ·
-                Relationship Building · Public Speaking
-              </p>
-            </div>
-          </section>
-
-        </article>
-      </div>
-
-      <div class="hero-actions" style="margin-top:25px;">
-        <button class="action-button" onclick="printCV()">Print / Save Full CV as PDF ↓</button>
-        <a class="action-button" href="#resume">Back to professional resume ↑</a>
-      </div>
-
+      </article>
     </div>
-  </section>
+
+    <div class="hero-actions no-print" style="margin-top:25px;">
+      <button class="action-button" onclick="printCV()">Print / Save Full CV as PDF ↓</button>
+      <a class="action-button" href="#resume">Back to professional resume ↑</a>
+    </div>
+
+  </div>
+</section>
 
 </main>
 
@@ -1286,6 +1164,18 @@ function closeMenu() {
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-label", "Open navigation");
   button.textContent = "☰";
+}
+
+function expandAllCV() {
+  document.querySelectorAll(".cv-accordion").forEach(section => {
+    section.open = true;
+  });
+}
+
+function collapseAllCV() {
+  document.querySelectorAll(".cv-accordion").forEach(section => {
+    section.open = false;
+  });
 }
 
 function printResume() {
