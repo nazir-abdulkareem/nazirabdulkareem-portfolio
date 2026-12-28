@@ -4,29 +4,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Harlem 2032 - Art direction, content strategy, and project management by Nazir Abdulkareem.">
+  <meta name="description" content="Harlem 2032: Art direction, content strategy, and project management by Nazir Abdulkareem.">
   <title>Harlem 2032 | Nazir Abdulkareem</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --navy: #111d35;
-      --navy-light: #1d3152;
-      --orange: #f36b3f;
-      --cream: #f5f2eb;
+      --purple: #482477;
+      --purple-dark: #291344;
+      --purple-light: #7652a5;
+      --orange: #f07836;
+      --cream: #f7f3eb;
       --white: #fffefa;
-      --ink: #182238;
-      --muted: #697386;
-      --line: #d9dce1;
+      --ink: #211d25;
+      --muted: #716b76;
+      --line: rgba(41, 19, 68, 0.16);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
     }
 
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     html {
@@ -36,8 +39,9 @@
     body {
       background: var(--cream);
       color: var(--ink);
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--sans);
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -46,383 +50,545 @@
     }
 
     .nav {
-      position: absolute;
-      z-index: 5;
+      position: sticky;
       top: 0;
-      left: 0;
-      width: 100%;
-      padding: 25px 7%;
+      z-index: 20;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      color: var(--white);
+      justify-content: space-between;
+      padding: 18px 7%;
+      background: rgba(247, 243, 235, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .nav-brand {
+    .brand {
       font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    .nav-link {
+    .nav a.back {
       font-size: 13px;
-      border-bottom: 1px solid rgba(255,255,255,.6);
-      padding-bottom: 4px;
+      font-weight: 700;
+      color: var(--purple);
+    }
+
+    .nav a.back:hover {
+      color: var(--orange);
     }
 
     .hero {
-      min-height: 92vh;
-      padding: 150px 9% 90px;
-      background: var(--navy);
-      color: var(--white);
       position: relative;
       overflow: hidden;
+      min-height: 690px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      align-items: center;
+      padding: 100px 10% 110px;
+      color: var(--white);
+      background: var(--purple-dark);
     }
 
     .hero::before {
-      content: "2032";
+      content: "";
       position: absolute;
-      right: -3%;
-      bottom: -18%;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(230px, 43vw, 600px);
-      line-height: 1;
-      font-weight: 700;
-      color: rgba(255,255,255,.035);
-      letter-spacing: -35px;
+      width: 590px;
+      height: 590px;
+      right: -100px;
+      top: 45px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 45px rgba(255,255,255,0.035),
+        0 0 0 95px rgba(255,255,255,0.025),
+        0 0 0 150px rgba(255,255,255,0.018);
     }
 
     .hero::after {
-      content: "";
+      content: "HARLEM";
       position: absolute;
-      width: 420px;
-      height: 420px;
-      border: 1px solid rgba(243,107,63,.45);
-      border-radius: 50%;
-      right: 10%;
-      top: 17%;
-      box-shadow: 0 0 0 35px rgba(243,107,63,.04),
-                  0 0 0 70px rgba(243,107,63,.025);
+      right: -10px;
+      bottom: -80px;
+      font-size: clamp(130px, 23vw, 330px);
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.09em;
+      color: rgba(255,255,255,0.045);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
     }
 
     .eyebrow {
-      color: var(--orange);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+      color: #ffc18f;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 3px;
+      font-weight: 800;
+      letter-spacing: 0.19em;
       text-transform: uppercase;
-      margin-bottom: 25px;
-      position: relative;
-      z-index: 1;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 2px;
+      background: var(--orange);
     }
 
     .hero h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(70px, 13vw, 160px);
-      line-height: .85;
-      letter-spacing: -9px;
-      font-weight: 700;
-      position: relative;
-      z-index: 1;
+      max-width: 850px;
+      font-family: var(--serif);
+      font-size: clamp(66px, 10vw, 132px);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.065em;
     }
 
     .hero h1 span {
-      color: var(--orange);
-      display: block;
+      color: #f49a5d;
+      font-style: italic;
     }
 
     .hero-description {
       max-width: 570px;
-      font-size: 16px;
-      color: rgba(255,255,255,.75);
-      margin-top: 38px;
-      position: relative;
-      z-index: 1;
+      margin-top: 35px;
+      color: rgba(255,255,255,0.76);
+      font-size: 17px;
+      line-height: 1.8;
     }
 
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 40px;
+      gap: 35px;
       margin-top: 55px;
-      font-size: 11px;
-      letter-spacing: 1.5px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .hero-meta div {
+      display: grid;
+      gap: 4px;
+    }
+
+    .hero-meta small {
+      color: rgba(255,255,255,0.55);
+      font-size: 10px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255,255,255,.6);
-      position: relative;
-      z-index: 1;
     }
 
     .hero-meta strong {
-      display: block;
-      color: var(--white);
       font-size: 13px;
-      letter-spacing: 0;
-      margin-top: 6px;
+      font-weight: 600;
     }
 
-    .section {
-      padding: 110px 10%;
+    .orange-rule {
+      height: 8px;
+      background: var(--orange);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 90px;
+      padding: 125px 10%;
+      background: var(--white);
     }
 
     .section-label {
       color: var(--orange);
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
+      font-weight: 800;
+      letter-spacing: 0.17em;
       text-transform: uppercase;
-      margin-bottom: 24px;
     }
 
-    .section h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(38px, 5vw, 65px);
-      line-height: 1.08;
-      letter-spacing: -2px;
-      max-width: 850px;
-      margin-bottom: 28px;
+    .intro h2,
+    .section-heading {
+      margin-top: 17px;
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.04em;
     }
 
-    .section p {
-      max-width: 750px;
-      color: var(--muted);
+    .intro-copy {
+      max-width: 650px;
+      color: #5e5862;
       font-size: 16px;
-      line-height: 1.9;
-      margin-bottom: 18px;
+      line-height: 1.95;
     }
 
-    .brief {
+    .intro-copy p + p {
+      margin-top: 20px;
+    }
+
+    .context {
+      padding: 110px 10%;
+      background: var(--cream);
+    }
+
+    .context-top {
       display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 75px;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 80px;
       align-items: start;
     }
 
-    .brief h2 {
-      font-size: clamp(36px, 4vw, 50px);
+    .context-copy {
+      padding-top: 8px;
+      color: #625c65;
+      font-size: 16px;
+      line-height: 1.9;
     }
 
-    .brief-copy p {
-      max-width: none;
+    .context-copy p + p {
+      margin-top: 18px;
     }
 
-    .dark-section {
-      background: var(--navy);
-      color: var(--white);
-    }
-
-    .dark-section h2 {
-      color: var(--white);
-    }
-
-    .dark-section p {
-      color: rgba(255,255,255,.7);
-    }
-
-    .dark-section .section-label {
-      color: var(--orange);
-    }
-
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 75px;
+    .context-banner {
+      position: relative;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      overflow: hidden;
+      margin-top: 75px;
+      padding: 48px 55px;
+      background: var(--purple);
+      color: white;
     }
 
-    .quote {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(28px, 4vw, 45px);
-      line-height: 1.2;
-      font-weight: 600;
-      border-left: 3px solid var(--orange);
-      padding-left: 28px;
+    .context-banner::after {
+      content: "2032";
+      position: absolute;
+      right: 20px;
+      bottom: -52px;
+      color: rgba(255,255,255,0.08);
+      font-size: 150px;
+      font-weight: 800;
+      letter-spacing: -0.09em;
     }
 
-    .stats {
+    .context-banner p {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      font-family: var(--serif);
+      font-size: clamp(25px, 3vw, 39px);
+      line-height: 1.3;
+    }
+
+    .context-banner span {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      color: #ffc18f;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .approach {
+      padding: 120px 10%;
+      background: var(--purple-dark);
+      color: white;
+    }
+
+    .approach .section-label {
+      color: #f49a5d;
+    }
+
+    .approach .section-heading {
+      max-width: 700px;
+    }
+
+    .approach-intro {
+      max-width: 620px;
+      margin-top: 22px;
+      color: rgba(255,255,255,0.67);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .approach-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1px;
-      margin-top: 60px;
-      background: rgba(255,255,255,.15);
-      border: 1px solid rgba(255,255,255,.15);
+      margin-top: 70px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.18);
     }
 
-    .stat {
-      padding: 35px 25px;
-      background: var(--navy);
+    .approach-card {
+      min-height: 255px;
+      padding: 34px 30px;
+      background: var(--purple-dark);
     }
 
-    .stat strong {
-      display: block;
-      color: var(--orange);
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 43px;
-      line-height: 1.1;
-      margin-bottom: 12px;
+    .approach-card .number {
+      color: #f49a5d;
+      font-family: var(--serif);
+      font-size: 36px;
     }
 
-    .stat span {
-      color: rgba(255,255,255,.75);
-      font-size: 13px;
-    }
-
-    .execution {
-      background: #e9e8e2;
-    }
-
-    .execution-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      margin-top: 50px;
-    }
-
-    .execution-card {
-      min-height: 290px;
-      padding: 38px;
-      background: var(--orange);
-      color: var(--navy);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .execution-card:nth-child(2) {
-      background: var(--navy-light);
-      color: var(--white);
-    }
-
-    .execution-card:nth-child(3) {
-      background: var(--white);
-      color: var(--navy);
-    }
-
-    .execution-card:nth-child(4) {
-      background: #d8dce5;
-      color: var(--navy);
-    }
-
-    .execution-card .number {
-      font-size: 11px;
-      letter-spacing: 2px;
+    .approach-card h3 {
+      margin-top: 24px;
+      font-size: 18px;
       font-weight: 700;
     }
 
-    .execution-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 32px;
-      line-height: 1.15;
-      max-width: 380px;
-    }
-
-    .execution-card p {
+    .approach-card p {
+      margin-top: 12px;
+      color: rgba(255,255,255,0.62);
       font-size: 13px;
-      color: inherit;
-      opacity: .75;
-      margin: 13px 0 0;
-      max-width: 380px;
+      line-height: 1.85;
     }
 
-    .contribution {
+    .execution {
+      padding: 120px 10%;
+      background: var(--white);
+    }
+
+    .execution-header {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 70px;
+      align-items: end;
+      margin-bottom: 65px;
     }
 
-    .contribution-list {
-      list-style: none;
+    .execution-header p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .work-list {
       border-top: 1px solid var(--line);
     }
 
-    .contribution-list li {
+    .work-item {
+      display: grid;
+      grid-template-columns: 70px 1fr 1.1fr;
+      gap: 35px;
+      padding: 36px 0;
       border-bottom: 1px solid var(--line);
-      padding: 18px 0;
-      font-size: 15px;
+    }
+
+    .work-number {
+      color: var(--orange);
+      font-family: var(--serif);
+      font-size: 27px;
+    }
+
+    .work-item h3 {
+      color: var(--purple);
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 600;
+    }
+
+    .work-item p {
+      color: #6a646d;
+      font-size: 14px;
+      line-height: 1.85;
     }
 
     .results {
-      background: var(--navy);
-      color: var(--white);
+      padding: 115px 10%;
+      background: var(--orange);
+      color: var(--purple-dark);
     }
 
     .results .section-label {
-      color: var(--orange);
+      color: var(--purple-dark);
     }
 
-    .results h2 {
-      color: var(--white);
-    }
-
-    .results p {
-      color: rgba(255,255,255,.7);
+    .results .section-heading {
+      max-width: 650px;
     }
 
     .results-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-      margin-top: 50px;
+      gap: 45px;
+      margin-top: 75px;
     }
 
-    .result-item {
-      border-top: 1px solid rgba(255,255,255,.3);
+    .result {
       padding-top: 25px;
+      border-top: 1px solid rgba(41,19,68,0.35);
     }
 
-    .result-item strong {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 58px;
-      color: var(--orange);
+    .result strong {
       display: block;
-      line-height: 1;
-      margin-bottom: 12px;
+      font-family: var(--serif);
+      font-size: clamp(52px, 7vw, 82px);
+      line-height: 1.1;
+      letter-spacing: -0.06em;
     }
 
-    .result-item span {
+    .result span {
+      display: block;
+      max-width: 220px;
+      margin-top: 15px;
       font-size: 13px;
-      color: rgba(255,255,255,.75);
+      font-weight: 700;
+      line-height: 1.6;
     }
 
-    .disclaimer {
-      background: #e9e8e2;
-      padding: 30px 10%;
-      color: var(--muted);
+    .results-note {
+      max-width: 650px;
+      margin-top: 50px;
+      color: rgba(41,19,68,0.72);
       font-size: 12px;
       line-height: 1.8;
     }
 
-    .footer {
-      background: #0b1427;
-      color: var(--white);
-      padding: 65px 9%;
+    .contribution {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 85px;
+      padding: 120px 10%;
+      background: var(--cream);
+    }
+
+    .contribution-copy {
+      color: #625c65;
+      font-size: 15px;
+      line-height: 1.95;
+    }
+
+    .contribution-copy p + p {
+      margin-top: 18px;
+    }
+
+    .role-panel {
+      padding: 40px;
+      background: var(--white);
+      border-left: 5px solid var(--purple);
+    }
+
+    .role-panel h3 {
+      color: var(--purple);
+      font-family: var(--serif);
+      font-size: 29px;
+    }
+
+    .role-panel ul {
+      display: grid;
+      gap: 15px;
+      margin-top: 25px;
+      list-style: none;
+    }
+
+    .role-panel li {
+      display: flex;
+      gap: 13px;
+      align-items: baseline;
+      color: #5f5963;
+      font-size: 14px;
+    }
+
+    .role-panel li::before {
+      content: "↗";
+      color: var(--orange);
+      font-weight: 800;
+    }
+
+    .partners {
+      padding: 70px 10%;
+      background: var(--purple);
+      color: white;
+    }
+
+    .partners p {
+      color: rgba(255,255,255,0.62);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .partner-names {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px 55px;
+      margin-top: 25px;
+      font-family: var(--serif);
+      font-size: clamp(21px, 3vw, 32px);
+    }
+
+    .closing {
+      padding: 100px 10%;
+      text-align: center;
+      background: var(--white);
+    }
+
+    .closing p {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .closing h2 {
+      max-width: 750px;
+      margin: 20px auto 35px;
+      color: var(--purple-dark);
+      font-family: var(--serif);
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.12;
+      letter-spacing: -0.045em;
+    }
+
+    .closing a {
+      display: inline-block;
+      padding: 14px 23px;
+      background: var(--purple);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .closing a:hover {
+      background: var(--orange);
+      color: var(--purple-dark);
+      transform: translateY(-3px);
+    }
+
+    footer {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 30px;
+      gap: 20px;
+      padding: 25px 7%;
+      background: var(--purple-dark);
+      color: rgba(255,255,255,0.65);
+      font-size: 11px;
     }
 
-    .footer h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 30px;
-    }
-
-    .footer a {
-      font-size: 13px;
-      border-bottom: 1px solid var(--orange);
-      padding-bottom: 5px;
+    footer a {
+      color: white;
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(25px);
-      transition: opacity .8s ease, transform .8s ease;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
     }
 
     .reveal.visible {
@@ -430,46 +596,94 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 800px) {
       .hero {
-        min-height: 82vh;
-        padding: 130px 7% 85px;
+        min-height: 620px;
+        padding: 90px 7%;
       }
 
-      .hero h1 {
-        letter-spacing: -4px;
-      }
-
-      .hero::after {
-        width: 240px;
-        height: 240px;
-        right: -100px;
-      }
-
-      .section {
-        padding: 75px 7%;
-      }
-
-      .brief,
-      .split,
+      .intro,
+      .context-top,
+      .execution-header,
       .contribution {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .intro,
+      .context,
+      .approach,
+      .execution,
+      .results,
+      .contribution {
+        padding: 85px 7%;
+      }
+
+      .approach-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-card {
+        min-height: auto;
+      }
+
+      .work-item {
+        grid-template-columns: 45px 1fr;
+        gap: 15px;
+      }
+
+      .work-item p {
+        grid-column: 2;
+      }
+
+      .results-grid {
         grid-template-columns: 1fr;
         gap: 30px;
       }
 
-      .stats,
-      .results-grid {
-        grid-template-columns: 1fr;
+      .result strong {
+        font-size: 65px;
       }
 
-      .execution-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .footer {
-        flex-direction: column;
+      .context-banner {
         align-items: flex-start;
-        padding: 50px 7%;
+        flex-direction: column;
+        padding: 35px;
+      }
+
+      .hero-meta {
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav {
+        padding: 16px 6%;
+      }
+
+      .brand {
+        font-size: 11px;
+      }
+
+      .hero h1 {
+        font-size: 64px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .hero-meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .role-panel {
+        padding: 28px;
+      }
+
+      footer {
+        flex-direction: column;
       }
     }
 
@@ -478,10 +692,14 @@
         scroll-behavior: auto;
       }
 
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
       .reveal {
         opacity: 1;
         transform: none;
-        transition: none;
       }
     }
   </style>
@@ -490,222 +708,308 @@
 <body>
 
   <nav class="nav">
-    <a class="nav-brand" href="../index.html">Nazir Abdulkareem</a>
-    <a class="nav-link" href="../index.html#work">← Back to selected work</a>
+    <a class="brand" href="../index.html">Nazir Abdulkareem</a>
+    <a class="back" href="../index.html#work">← Back to Selected Work</a>
   </nav>
 
   <header class="hero">
-    <div class="eyebrow">Community Engagement · Art Direction · Content Strategy</div>
-    <h1>HARLEM <span>2032.</span></h1>
-    <p class="hero-description">
-      Bringing people together around a shared vision for Harlem through
-      community engagement, creative communications, and event coordination.
-    </p>
+    <div class="hero-content">
+      <div class="eyebrow">Community · Culture · Collaboration</div>
 
-    <div class="hero-meta">
-      <div>Partners<strong>CCNY & Greater Harlem Chamber of Commerce</strong></div>
-      <div>Role<strong>Art Director · Content Strategist · Project Manager</strong></div>
-      <div>Timeline<strong>August 2023 – January 2025</strong></div>
+      <h1>Harlem <span>2032.</span></h1>
+
+      <p class="hero-description">
+        A community-centered initiative bringing people together through
+        creative programming, strategic storytelling, and neighborhood
+        engagement.
+      </p>
+
+      <div class="hero-meta">
+        <div>
+          <small>Role</small>
+          <strong>Art Direction · Content Strategy · Project Management</strong>
+        </div>
+        <div>
+          <small>Organization</small>
+          <strong>CCNY & Greater Harlem Chamber of Commerce</strong>
+        </div>
+        <div>
+          <small>Timeline</small>
+          <strong>August 2023 – January 2025</strong>
+        </div>
+      </div>
     </div>
   </header>
 
+  <div class="orange-rule"></div>
+
   <main>
 
-    <section class="section brief reveal">
+    <section class="intro reveal">
       <div>
         <div class="section-label">01 / The Project</div>
-        <h2>A vision shaped by community.</h2>
+        <h2>Rooted in community. Designed to bring people together.</h2>
       </div>
 
-      <div class="brief-copy">
+      <div class="intro-copy">
         <p>
-          Harlem 2032 was a community-focused initiative connected to the
-          City College of New York Office of Community Engagement and the
+          Harlem 2032 was a collaborative initiative connected to City
+          College of New York's Office of Community Engagement and the
           Greater Harlem Chamber of Commerce.
         </p>
+
         <p>
-          The project brought together creative communication, event planning,
-          and community participation to help create visibility around a shared
-          vision for Harlem's future.
+          The project created an opportunity to connect institutional
+          engagement with the surrounding community through event
+          coordination, communications, and creative direction.
         </p>
+
         <p>
-          My role involved supporting the project's creative direction,
-          communications, and coordination, helping translate its goals into
-          an engaging public-facing experience.
+          My work focused on helping translate the initiative's goals into
+          a cohesive public-facing experience, supporting the planning,
+          promotion, and execution of community programming.
         </p>
       </div>
     </section>
 
-    <section class="section dark-section reveal">
-      <div class="split">
+    <section class="context reveal">
+      <div class="context-top">
         <div>
-          <div class="section-label">02 / The Approach</div>
-          <h2>Make participation part of the message.</h2>
-          <p>
-            Community engagement requires more than simply communicating an
-            initiative. It requires creating opportunities for people to
-            participate, connect, and see how their contributions fit into
-            a broader effort.
-          </p>
-          <p>
-            The project brought together content strategy, event promotion,
-            creative development, and on-the-ground coordination.
-          </p>
+          <div class="section-label">02 / The Context</div>
+          <h2 class="section-heading">A neighborhood deserves more than a message.</h2>
         </div>
 
-        <div class="quote">
-          A stronger vision for a neighborhood begins with the people who
-          make it what it is.
+        <div class="context-copy">
+          <p>
+            Community engagement requires more than simply getting
+            information in front of an audience. It requires creating
+            opportunities for people to participate, connect, and feel
+            included.
+          </p>
+
+          <p>
+            Harlem 2032 called for an approach that brought together
+            communication, event planning, and community participation.
+            The challenge was to support that experience through clear
+            messaging and coordinated execution.
+          </p>
         </div>
       </div>
 
-      <div class="stats">
-        <div class="stat">
+      <div class="context-banner">
+        <p>
+          Building connections between institutions, local organizations,
+          and the people who make a community.
+        </p>
+        <span>Community first</span>
+      </div>
+    </section>
+
+    <section class="approach reveal">
+      <div class="section-label">03 / The Approach</div>
+      <h2 class="section-heading">Strategy, creativity, and execution working together.</h2>
+
+      <p class="approach-intro">
+        I approached the project through three interconnected areas:
+        developing a recognizable visual direction, supporting
+        communications, and coordinating the details that brought the
+        initiative to life.
+      </p>
+
+      <div class="approach-grid">
+        <article class="approach-card">
+          <div class="number">01</div>
+          <h3>Creative Direction</h3>
+          <p>
+            Supported the visual and creative direction of the initiative,
+            helping establish a consistent identity across its
+            communications and promotional materials.
+          </p>
+        </article>
+
+        <article class="approach-card">
+          <div class="number">02</div>
+          <h3>Content Strategy</h3>
+          <p>
+            Contributed to messaging and content development designed
+            to communicate the initiative clearly and encourage
+            community participation.
+          </p>
+        </article>
+
+        <article class="approach-card">
+          <div class="number">03</div>
+          <h3>Project Management</h3>
+          <p>
+            Helped coordinate project activities and event-related
+            details, supporting collaboration and the delivery of
+            community programming.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="execution reveal">
+      <div class="execution-header">
+        <div>
+          <div class="section-label">04 / Execution</div>
+          <h2 class="section-heading">Turning the idea into an experience.</h2>
+        </div>
+
+        <p>
+          The project brought together creative development, communications,
+          and on-the-ground coordination. Each area contributed to a more
+          connected and organized community experience.
+        </p>
+      </div>
+
+      <div class="work-list">
+        <article class="work-item">
+          <div class="work-number">01</div>
+          <h3>Visual Communication</h3>
+          <p>
+            Supported art direction and the development of promotional
+            communications, helping give the initiative a recognizable
+            public-facing presence.
+          </p>
+        </article>
+
+        <article class="work-item">
+          <div class="work-number">02</div>
+          <h3>Audience Engagement</h3>
+          <p>
+            Contributed to content and social media efforts intended
+            to increase awareness, communicate event information,
+            and encourage participation.
+          </p>
+        </article>
+
+        <article class="work-item">
+          <div class="work-number">03</div>
+          <h3>Event Coordination</h3>
+          <p>
+            Supported planning and project coordination for a community
+            event, helping connect communications with the actual
+            attendee experience.
+          </p>
+        </article>
+
+        <article class="work-item">
+          <div class="work-number">04</div>
+          <h3>Community Participation</h3>
+          <p>
+            Helped support an initiative that brought together community
+            members and encouraged participation through an accessible,
+            shared experience.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="results reveal">
+      <div class="section-label">05 / Project Outcomes</div>
+      <h2 class="section-heading">A measurable community response.</h2>
+
+      <div class="results-grid">
+        <div class="result">
           <strong>53</strong>
           <span>Event attendees</span>
         </div>
-        <div class="stat">
+
+        <div class="result">
           <strong>+281</strong>
-          <span>Instagram followers</span>
+          <span>Instagram followers gained</span>
         </div>
-        <div class="stat">
+
+        <div class="result">
           <strong>50+</strong>
-          <span>Canned food donations</span>
+          <span>Canned food donations collected</span>
         </div>
       </div>
-    </section>
 
-    <section class="section execution reveal">
-      <div class="section-label">03 / Creative & Execution</div>
-      <h2>From communication to community action.</h2>
-      <p>
-        The work combined creative development and practical coordination.
-        Each component contributed to the project's public presence and
-        engagement with the community.
+      <p class="results-note">
+        These figures reflect reported project outcomes and community
+        engagement during the initiative. They are presented as project
+        results, not as outcomes attributable to any single activity.
       </p>
-
-      <div class="execution-grid">
-        <article class="execution-card">
-          <div class="number">01 / CREATIVE DIRECTION</div>
-          <div>
-            <h3>Building a recognizable identity.</h3>
-            <p>
-              Art direction and visual communication supporting the
-              project's overall presentation.
-            </p>
-          </div>
-        </article>
-
-        <article class="execution-card">
-          <div class="number">02 / CONTENT STRATEGY</div>
-          <div>
-            <h3>Giving the initiative a voice.</h3>
-            <p>
-              Content strategy and messaging designed to communicate the
-              project's purpose and encourage engagement.
-            </p>
-          </div>
-        </article>
-
-        <article class="execution-card">
-          <div class="number">03 / EVENT COORDINATION</div>
-          <div>
-            <h3>Bringing people together.</h3>
-            <p>
-              Project management and event coordination supporting
-              community participation.
-            </p>
-          </div>
-        </article>
-
-        <article class="execution-card">
-          <div class="number">04 / COMMUNITY ENGAGEMENT</div>
-          <div>
-            <h3>Turning participation into impact.</h3>
-            <p>
-              Supporting an event that brought attendees together and
-              collected food donations for the community.
-            </p>
-          </div>
-        </article>
-      </div>
     </section>
 
-    <section class="section reveal">
-      <div class="contribution">
-        <div>
-          <div class="section-label">04 / My Contribution</div>
-          <h2>Creative thinking backed by execution.</h2>
+    <section class="contribution reveal">
+      <div>
+        <div class="section-label">06 / My Contribution</div>
+        <h2 class="section-heading">Connecting the creative and operational sides of a project.</h2>
+      </div>
+
+      <div>
+        <div class="contribution-copy">
           <p>
-            I worked across creative, communications, and organizational
-            responsibilities, contributing to both the project's public
-            presentation and its execution.
+            Harlem 2032 gave me the opportunity to work across multiple
+            functions rather than approach communications as an isolated
+            task. I contributed to the creative direction while also
+            supporting the planning and coordination required to execute
+            the initiative.
+          </p>
+
+          <p>
+            Working across these areas strengthened my ability to connect
+            visual storytelling, audience engagement, and project
+            management within a community-focused environment.
           </p>
         </div>
 
-        <ul class="contribution-list">
-          <li>Art direction and visual communication</li>
-          <li>Content strategy and messaging</li>
-          <li>Creative project development</li>
-          <li>Project management and coordination</li>
-          <li>Event planning and execution</li>
-          <li>Community engagement initiatives</li>
-        </ul>
+        <div class="role-panel">
+          <h3>Areas of responsibility</h3>
+          <ul>
+            <li>Art direction and creative development</li>
+            <li>Content strategy and communications</li>
+            <li>Social media audience engagement</li>
+            <li>Event planning and coordination</li>
+            <li>Project organization and execution</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="section results reveal">
-      <div class="section-label">05 / Project Outcomes</div>
-      <h2>Engagement that extended beyond the event.</h2>
-      <p>
-        The project generated measurable participation across event attendance,
-        social media growth, and community contributions.
-      </p>
-
-      <div class="results-grid">
-        <div class="result-item">
-          <strong>53</strong>
-          <span>People attended the event.</span>
-        </div>
-        <div class="result-item">
-          <strong>281+</strong>
-          <span>Instagram followers gained.</span>
-        </div>
-        <div class="result-item">
-          <strong>50+</strong>
-          <span>Canned food donations collected.</span>
-        </div>
+    <section class="partners reveal">
+      <p>Institutional collaborators</p>
+      <div class="partner-names">
+        <span>City College of New York</span>
+        <span>Greater Harlem Chamber of Commerce</span>
       </div>
+    </section>
+
+    <section class="closing">
+      <p>More selected work</p>
+      <h2>Explore more of my work in strategy, storytelling, and creative direction.</h2>
+      <a href="../index.html#work">Return to Selected Work ↗</a>
     </section>
 
   </main>
 
-  <div class="disclaimer">
-    Harlem 2032 was a collaborative initiative involving the City College of
-    New York Office of Community Engagement and the Greater Harlem Chamber
-    of Commerce. The outcomes displayed reflect the project figures provided
-    for this portfolio. Contributions are described at the project level and
-    do not imply sole ownership of collective results.
-  </div>
-
-  <footer class="footer">
-    <h2>Community is built together.</h2>
-    <a href="../index.html#work">← Return to portfolio</a>
+  <footer>
+    <span>© 2026 Nazir Abdulkareem</span>
+    <a href="https://www.linkedin.com/in/nazirabdulkareem/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
   </footer>
 
   <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+    const revealElements = document.querySelectorAll(".reveal");
 
-    document.querySelectorAll('.reveal').forEach(element => {
-      observer.observe(element);
-    });
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      revealElements.forEach((element) => observer.observe(element));
+    } else {
+      revealElements.forEach((element) => element.classList.add("visible"));
+    }
   </script>
 
 </body>
